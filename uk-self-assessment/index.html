@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31 January 2027 Self Assessment Worksheet for UK Sole Traders (2025/26) | Tax, Class 4 NIC, Payments on Account</title>
+<meta name="description" content="Free worksheet for UK sole traders filing the 2025/26 Self Assessment by 31 January 2027. Sets out Income Tax (England, Wales, NI or Scottish rates), Class 4 NIC, the £1,000 trading allowance test, the balancing payment, the first payment on account for 2026/27 and the total due by 23:59 on 31 January 2027. Runs in your browser, no account.">
+<meta name="theme-color" content="#FAF8F3">
+<!-- DEPLOY: https://stephenbrown.github.io/small-desk-tools is replaced by ops/configure_and_verify.py --domain -->
+<link rel="canonical" href="https://stephenbrown.github.io/small-desk-tools/uk-self-assessment/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What you owe HMRC on 31 January 2027: free sole trader worksheet (2025/26)">
+<meta property="og:description" content="Balancing payment plus first payment on account, worked out line by line. Trading allowance test, Scottish rates, SA103S box map. No signup, nothing leaves your browser.">
+<meta property="og:image" content="https://stephenbrown.github.io/small-desk-tools/assets/uk-sa-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UK Sole Trader Self Assessment Worksheet 2025/26 (31 January 2027)","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in browser)","inLanguage":"en-GB","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Works out 2025/26 Income Tax for England, Wales and Northern Ireland or Scotland, the Personal Allowance taper above £100,000, Class 4 National Insurance at 6% and 2%, the £1,000 trading allowance comparison, the balancing payment and first payment on account due 31 January 2027, and the second payment on account due 31 July 2027.","publisher":{"@type":"Organization","name":"Small Desk Tools"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is my 31 January 2027 bill bigger than my 2025/26 tax?","acceptedAnswer":{"@type":"Answer","text":"If your 2025/26 Income Tax and Class 4 National Insurance came to £1,000 or more and 80% or less was taken at source, HMRC also asks for a first payment on account towards 2026/27 on the same day. It is half of your 2025/26 bill. In your first year this can mean paying about 150% of a year's tax in one go."}},
+{"@type":"Question","name":"Should I claim the £1,000 trading allowance or my actual expenses?","acceptedAnswer":{"@type":"Answer","text":"You can deduct either the £1,000 trading allowance or your actual allowable expenses, not both. If your expenses, mileage and use of home add up to more than £1,000, actual expenses give a lower profit. The worksheet works out the tax under both and marks the lower one."}},
+{"@type":"Question","name":"Do I use SA103S or SA103F?","acceptedAnswer":{"@type":"Answer","text":"For 2025/26 the short page SA103S is for annual business turnover below £90,000 with simple affairs. At £90,000 or more, or if other conditions in the notes apply, use the full page SA103F."}},
+{"@type":"Question","name":"Can a spreadsheet file Making Tax Digital updates?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. From 6 April 2027 sole traders with qualifying income over £30,000 must keep digital records and send quarterly updates through software that works with HMRC. A spreadsheet can be the record if you pair it with HMRC recognised bridging software that sends the figures."}}
+]}
+</script>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}
+</style>
+<style>
+/* Page: UK Self Assessment worksheet */
+.intro h1{max-width:20ch}
+.duebar{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+.duebar .fig{font:600 15px/1.3 var(--mono)}
+.duebar .lbl{display:block;font:12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em}
+
+.ws{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);gap:0 36px;align-items:start}
+.inputs{background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.part{border:0;margin:0;padding:0}
+.part legend{display:block;width:100%;font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--graphite);background:var(--wash);padding:8px 12px;border-bottom:1px solid var(--rule)}
+.line{display:grid;grid-template-columns:2.4em minmax(0,1fr) 8.6rem;gap:2px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule-soft)}
+.line:last-child{border-bottom:0}
+.line .ln{font:13px var(--mono);color:var(--graphite)}
+.line label,.line .lab{font-size:15px;line-height:1.3}
+.line .hint{grid-column:2/4;font-size:13px;color:var(--graphite);line-height:1.35}
+.line input[type=text],.line select{width:100%;font:15px/1.2 var(--mono);text-align:right;padding:8px 8px;background:var(--paper);border:1px solid var(--rule);border-bottom:1px solid var(--ink);border-radius:2px;color:var(--ink)}
+.line select{text-align:left;font-family:var(--sans)}
+.line input[type=text]:focus,.line select:focus{outline:2px solid var(--green);outline-offset:0;background:#fff}
+.line.wide{grid-template-columns:2.4em minmax(0,1fr)}
+.choice{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.choice label{display:flex;gap:8px;align-items:flex-start;line-height:1.3;cursor:pointer}
+.choice input{margin:3px 0 0;accent-color:var(--ink)}
+.inputs .reset{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--wash);border-top:1px solid var(--rule)}
+.linkbtn{font:14px var(--sans);background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+.cash{position:sticky;top:12px}
+.cash h2{font-size:24px}
+.cash .when{font:13px/1.4 var(--mono);color:var(--graphite);margin:0 0 10px}
+table.ledger tr.grand td{font-size:19px;padding-top:12px;padding-bottom:12px}
+table.ledger tr.grand td.amt{font-size:22px}
+.setaside{margin:14px 0 0;font-size:15px;color:var(--graphite)}
+.setaside b{font-family:var(--mono);color:var(--ink)}
+
+.stmts{display:grid;gap:34px}
+.verdict-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);background:var(--sheet)}
+.verdict{padding:14px 16px 16px;border-bottom:1px solid var(--rule);border-left:3px solid transparent}
+.verdict + .verdict{border-left:1px solid var(--rule)}
+.verdict h3{font-size:18px;margin:0 0 6px}
+.verdict dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0 0;font-size:15px}
+.verdict dt{color:var(--graphite)}
+.verdict dd{margin:0;text-align:right;font-family:var(--mono)}
+.verdict dd.t{font-weight:700;border-top:1px solid var(--ink);padding-top:4px}
+.verdict dt.t{border-top:1px solid var(--ink);padding-top:4px;color:var(--ink);font-weight:600}
+.verdict .tag{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--rule);color:var(--graphite)}
+.verdict.win{border-left:3px solid var(--green);background:#fff}
+.verdict.win .tag{border-color:var(--green);color:var(--green)}
+.verdict + .verdict.win{border-left:3px solid var(--green)}
+.vline{margin:12px 0 0;font-size:15.5px;max-width:var(--measure)}
+.note-alert{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--crimson);background:var(--sheet);font-size:15px;display:none}
+.note-alert.on{display:block}
+
+.boxmap td:first-child{width:46%}
+.mtd-verdict{margin:14px 0 0;padding:12px 14px;border:1px solid var(--ink);background:var(--sheet);max-width:var(--measure)}
+.mtd-verdict b{font-family:var(--serif);font-size:18px}
+
+.offer{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:26px;align-items:start}
+.offer img{border:1px solid var(--rule)}
+.offer ol{margin:10px 0 0;padding-left:1.3em;font-size:15.5px}
+.offer ol li{margin:0 0 4px}
+.offer .sale{margin:14px 0 0;font-size:15px}
+
+.mbar{display:none}
+@media (max-width:980px){
+  .ws{grid-template-columns:minmax(0,1fr)}
+  .cash{position:static;margin-top:28px}
+}
+@media (max-width:640px){
+  .line{grid-template-columns:2em minmax(0,1fr) 7.4rem;padding:9px 10px}
+  .verdict-wrap{grid-template-columns:1fr}
+  .verdict + .verdict{border-left:3px solid transparent}
+  .verdict + .verdict.win{border-left:3px solid var(--green)}
+  .offer{grid-template-columns:1fr}
+  .offer img{max-width:15rem}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:10px 18px;font-size:14px}
+  .mbar b{font:700 17px var(--mono)}
+  .mbar a{color:var(--paper)}
+  body{padding-bottom:52px}
+}
+@media print{.mbar,.inputs .reset{display:none!important}.cash{position:static}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="../">Small Desk Tools</a>
+    <span class="folio">Ledger No. 07 · UK Self Assessment · tax year 2025/26</span>
+    <nav aria-label="Page sections">
+      <a href="#worksheet">Worksheet</a>
+      <a href="#boxes">Box map</a>
+      <a href="#mtd">MTD note</a>
+      <a href="#workbook">Workbook</a>
+      <a href="../">Catalogue</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+<section class="row intro" aria-labelledby="h1">
+  <div class="main">
+    <p class="kicker">Free worksheet · 6 April 2025 to 5 April 2026 · for UK sole traders</p>
+    <h1 id="h1">What you owe HMRC on 31 January 2027</h1>
+    <p class="lead">Enter your 2025/26 figures. The worksheet sets out your Income Tax and Class 4 National Insurance, tests the £1,000 trading allowance against your real costs, and adds the first payment on account for 2026/27, so you can see the full amount to have in the bank by 23:59 on 31 January 2027.</p>
+    <p class="prose muted">Everything runs locally in your browser and is saved only on this device so you can return to your figures later.</p>
+    <div class="duebar" aria-live="polite">
+      <span class="stamp" id="stamp">Due 23:59 · 31 Jan 2027</span>
+      <span><span class="lbl">Days left to file and pay</span><span class="fig" id="days-left">.</span></span>
+      <span><span class="lbl">Your total due that day</span><span class="fig" id="top-total">.</span></span>
+      <span><span class="lbl">Then on 31 July 2027</span><span class="fig" id="top-july">.</span></span>
+    </div>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Two deadlines, one day.</b> 31 January is both the online filing deadline for 2025/26 and the payment date for the balancing payment and the first 2026/27 payment on account. <cite>TMA 1970 s.59A, s.59B</cite></p>
+    <p class="sn"><b>Late by a day</b> costs a £100 penalty for the return, plus interest on unpaid tax at Bank of England base rate plus 4%. A further 5% of unpaid tax is charged at 30 days. <cite>FA 2009 Sch 55, Sch 56</cite></p>
+  </div>
+</section>
+
+<section class="row" id="worksheet" aria-labelledby="ws-h">
+  <div class="main">
+    <h2 id="ws-h">The worksheet</h2>
+    <p class="prose muted">Example figures are filled in: a sole trader with £42,500 turnover. Replace them with yours. Amounts in pounds, whole or with pence.</p>
+    <div class="ws">
+      <form class="inputs" id="form" autocomplete="off" onsubmit="return false" novalidate>
+        <fieldset class="part">
+          <legend>Part A · Business income</legend>
+          <div class="line"><span class="ln">A1</span><label for="turnover">Turnover for 2025/26</label><input type="text" id="turnover" inputmode="decimal" value="42,500"><span class="hint">Takings, fees and sales before costs. SA103S box 9.</span></div>
+        </fieldset>
+        <fieldset class="part">
+          <legend>Part B · Costs</legend>
+          <div class="line"><span class="ln">B1</span><label for="expenses">Allowable expenses</label><input type="text" id="expenses" inputmode="decimal" value="5,284"><span class="hint">Stock, software, phone, insurance, accountant. Leave out car costs if you use mileage, and leave out home costs.</span></div>
+          <div class="line"><span class="ln">B2</span><label for="miles">Business miles by car or van</label><input type="text" id="miles" inputmode="decimal" value="2,400"><span class="hint">45p a mile for the first 10,000, 25p after. <span id="miles-v" class="num"></span></span></div>
+          <div class="line"><span class="ln">B3</span><label for="wfhHours">Hours a month working at home</label><input type="text" id="wfhHours" inputmode="decimal" value="60"><span class="hint">Flat rate: 25 to 50 hours £10, 51 to 100 hours £18, 101 or more £26 a month. <span id="wfh-band" class="num"></span></span></div>
+          <div class="line"><span class="ln">B4</span><label for="wfhMonths">Months you worked from home</label><input type="text" id="wfhMonths" inputmode="decimal" value="12"><span class="hint">0 to 12 within the tax year.</span></div>
+          <div class="line wide"><span class="ln">B5</span><div class="choice" role="radiogroup" aria-label="Deduction method">
+            <span class="lab">Deduction to use</span>
+            <label><input type="radio" name="method" value="auto" checked> Whichever gives less tax (recommended)</label>
+            <label><input type="radio" name="method" value="actual"> My actual costs (B1 to B4)</label>
+            <label><input type="radio" name="method" value="allowance"> The £1,000 trading allowance</label>
+          </div></div>
+        </fieldset>
+        <fieldset class="part">
+          <legend>Part C · Already paid and other income</legend>
+          <div class="line"><span class="ln">C1</span><label for="poaPaid">Payments on account already made for 2025/26</label><input type="text" id="poaPaid" inputmode="decimal" value="0"><span class="hint">The two amounts paid by 31 January 2026 and 31 July 2025. Enter 0 in your first year.</span></div>
+          <div class="line"><span class="ln">C2</span><label for="paye">Employment pay taxed through PAYE</label><input type="text" id="paye" inputmode="decimal" value="0"><span class="hint">Gross pay from your P60. Tax on it is assumed to have been taken correctly.</span></div>
+          <div class="line"><span class="ln">C3</span><label for="other">Other untaxed income</label><input type="text" id="other" inputmode="decimal" value="0"><span class="hint">For example UK rental profit. Not savings interest or dividends, which have their own rates.</span></div>
+        </fieldset>
+        <fieldset class="part">
+          <legend>Part D · Where you live and options</legend>
+          <div class="line wide"><span class="ln">D1</span><div class="choice" role="radiogroup" aria-label="Income Tax rates">
+            <span class="lab">Income Tax rates</span>
+            <label><input type="radio" name="region" value="ruk" checked> England, Wales or Northern Ireland (20%, 40%, 45%)</label>
+            <label><input type="radio" name="region" value="scot"> Scotland (19% to 48%, six bands)</label>
+          </div></div>
+          <div class="line wide"><span class="ln">D2</span><div class="choice">
+            <label><input type="checkbox" id="volClass2"> Pay voluntary Class 2 (£3.50 a week, £182 a year) if profit is under £6,845</label>
+          </div></div>
+        </fieldset>
+        <div class="reset"><button type="button" class="linkbtn" id="reset">Reset to the example</button><button type="button" class="linkbtn" id="clear">Clear all figures</button></div>
+      </form>
+
+      <div class="cash" aria-labelledby="cash-h" aria-live="polite">
+        <h2 id="cash-h">Statement 3 · The 31 January cash table</h2>
+        <p class="when">Pay by 23:59, Sunday 31 January 2027</p>
+        <table class="ledger" id="cash-table">
+          <tbody>
+            <tr><td class="ln">3.1</td><td>2025/26 tax and Class 4 NIC (Statement 2)</td><td class="amt" id="c-liab">.</td></tr>
+            <tr class="quiet"><td class="ln">3.2</td><td>Less payments on account already made (C1)</td><td class="amt" id="c-paid">.</td></tr>
+            <tr class="sub"><td class="ln">3.3</td><td id="c-bal-l">Balancing payment for 2025/26</td><td class="amt" id="c-bal">.</td></tr>
+            <tr><td class="ln">3.4</td><td>Add first payment on account for 2026/27 <span class="muted" id="c-poa-why"></span></td><td class="amt" id="c-poa1">.</td></tr>
+            <tr class="total due grand"><td class="ln">3.5</td><td>Total to pay HMRC by 31 January 2027</td><td class="amt" id="c-total">.</td></tr>
+            <tr class="quiet"><td class="ln">3.6</td><td>Second payment on account, due 31 July 2027</td><td class="amt" id="c-july">.</td></tr>
+          </tbody>
+        </table>
+        <p class="setaside" id="setaside"></p>
+        <p class="note-alert" id="cash-alert"></p>
+        <div class="acts noprint"><button type="button" class="btn ghost" id="copy">Copy figures</button><button type="button" class="btn ghost" id="print">Print statement</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Payments on account</b> are due if last year's Income Tax and Class 4 NIC, after tax taken at source, was £1,000 or more, unless more than 80% of your tax was collected at source. Each is half the previous year's figure. Class 2 is not included. <cite>TMA 1970 s.59A; SI 2008/838</cite></p>
+    <p class="sn"><b>Mileage</b> at the simplified rates goes in box 12 and replaces actual running costs for that vehicle. You cannot switch methods for a car once chosen. <cite>HMRC SA103S Notes 2025–26</cite></p>
+    <p class="sn"><b>Use of home</b> flat rates need at least 25 hours a month of business work at home. <cite>ITTOIA 2005 s.94H</cite></p>
+    <p class="sn"><b>Can't pay it all?</b> If you have filed, HMRC's online Time to Pay plan covers Self Assessment debts up to £30,000 without a phone call. Interest still runs.</p>
+  </div>
+</section>
+
+<section class="row" id="statements" aria-labelledby="st-h">
+  <div class="main stmts">
+    <div>
+      <h2 id="st-h">Statement 1 · Trading allowance or actual costs</h2>
+      <p class="prose muted">You can deduct the £1,000 trading allowance or your real allowable costs. Not both, and the allowance cannot create a loss.</p>
+      <div class="verdict-wrap">
+        <div class="verdict" id="v-actual">
+          <span class="tag" id="v-actual-tag">Actual costs</span>
+          <h3>Actual costs (B1 to B4)</h3>
+          <dl>
+            <dt>Turnover</dt><dd id="va-turn">.</dd>
+            <dt>Less costs</dt><dd id="va-ded">.</dd>
+            <dt>Taxable profit</dt><dd id="va-profit">.</dd>
+            <dt class="t">Tax and NIC</dt><dd class="t" id="va-tax">.</dd>
+          </dl>
+        </div>
+        <div class="verdict" id="v-allow">
+          <span class="tag" id="v-allow-tag">Trading allowance</span>
+          <h3>£1,000 trading allowance</h3>
+          <dl>
+            <dt>Turnover</dt><dd id="vt-turn">.</dd>
+            <dt>Less allowance</dt><dd id="vt-ded">.</dd>
+            <dt>Taxable profit</dt><dd id="vt-profit">.</dd>
+            <dt class="t">Tax and NIC</dt><dd class="t" id="vt-tax">.</dd>
+          </dl>
+        </div>
+      </div>
+      <p class="vline" id="verdict-line"></p>
+      <p class="note-alert" id="loss-alert"></p>
+    </div>
+
+    <div>
+      <h2>Statement 2 · Tax computation for 2025/26</h2>
+      <p class="prose muted" id="st2-sub">Using the deduction chosen in B5.</p>
+      <table class="ledger" id="tax-table">
+        <thead><tr><th scope="col">Line</th><th scope="col">Item</th><th scope="col" class="amt">£</th></tr></thead>
+        <tbody id="tax-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Personal Allowance</b> is £12,570 and falls by £1 for every £2 of income over £100,000, so it is gone at £125,140. Between those figures the effective rate is 60%. <cite>ITA 2007 s.35</cite></p>
+    <p class="sn"><b>Class 4 NIC</b> for 2025/26 is 6% on profits between £12,570 and £50,270 and 2% above. It is charged on trading profit only, and the rates are the same in Scotland. <cite>SSCBA 1992 s.15</cite></p>
+    <p class="sn"><b>Scottish rates</b> apply to trading profit if you live in Scotland: starter 19%, basic 20%, intermediate 21%, higher 42%, advanced 45%, top 48%. <cite>Scottish Rate Resolution 2025</cite></p>
+    <p class="sn"><b>Class 2</b> is no longer charged. Profits of £6,845 or more get a credited year for State Pension. Below that you may pay £3.50 a week by choice, collected with the balancing payment. For 2026/27 the threshold is £7,105.</p>
+    <p class="sn"><b>Not included:</b> student loan repayments, the High Income Child Benefit Charge, pension or Gift Aid relief, capital allowances, losses brought forward, savings and dividend income. Each changes the bill.</p>
+  </div>
+</section>
+
+<section class="row" id="boxes" aria-labelledby="box-h">
+  <div class="main">
+    <h2 id="box-h">Statement 4 · Where your figures go on the return</h2>
+    <p class="prose">For 2025/26, use the short page <b>SA103S</b> if your turnover was below £90,000 and your affairs are simple. Otherwise use the full page <b>SA103F</b>. On your figures: <b id="form-pick">SA103S</b>.</p>
+    <table class="ledger boxmap">
+      <thead><tr><th scope="col">Item</th><th scope="col">SA103S box</th><th scope="col">SA103F box</th><th scope="col" class="amt">Your figure</th></tr></thead>
+      <tbody>
+        <tr><td>Turnover</td><td class="box">9</td><td class="box">15</td><td class="amt" id="b-turn">.</td></tr>
+        <tr><td>Trading income allowance (only if claimed)</td><td class="box">10.1</td><td class="box">16.1</td><td class="amt" id="b-tia">.</td></tr>
+        <tr><td>Car, van and travel, including 45p and 25p mileage</td><td class="box">12</td><td class="box">20</td><td class="amt" id="b-car">.</td></tr>
+        <tr><td>Use of home flat rate</td><td class="box">14 or 19</td><td class="box">21 or 30</td><td class="amt" id="b-home">.</td></tr>
+        <tr><td>Other allowable expenses, by category</td><td class="box">11, 13 to 19</td><td class="box">17 to 30</td><td class="amt" id="b-exp">.</td></tr>
+        <tr class="sub"><td>Total allowable expenses</td><td class="box">20</td><td class="box">31</td><td class="amt" id="b-total">.</td></tr>
+        <tr><td>Net profit (or net loss)</td><td class="box">21 (22)</td><td class="box">47 (48)</td><td class="amt" id="b-net">.</td></tr>
+        <tr class="total"><td>Total taxable profits from this business</td><td class="box">31</td><td class="box">76</td><td class="amt" id="b-taxable">.</td></tr>
+        <tr class="quiet"><td>Voluntary Class 2 (tick)</td><td class="box">36</td><td class="box">100</td><td class="amt" id="b-c2">.</td></tr>
+      </tbody>
+    </table>
+    <p class="prose muted" style="margin-top:12px">Below £90,000 turnover you may put one total in box 20 instead of filling boxes 11 to 19. If you claim the trading income allowance, leave boxes 11 to 20 empty. HMRC's online return asks the same questions in the same order; the box numbers are those on the paper pages.</p>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Source:</b> box numbers read from the HMRC paper pages <cite>SA103S 2026</cite> and <cite>SA103F 2026</cite> (both for 6 April 2025 to 5 April 2026, revised 12/25).</p>
+    <p class="sn"><b>Use of home:</b> HMRC does not fix a single box for the flat rate. Most people include it with rent, rates, power and insurance (box 14) or other expenses (box 19).</p>
+  </div>
+</section>
+
+<section class="row" id="mtd" aria-labelledby="mtd-h">
+  <div class="main">
+    <h2 id="mtd-h">A note on Making Tax Digital from April 2027</h2>
+    <div class="prose">
+      <p>The return you file this January decides whether Making Tax Digital for Income Tax applies to you next. If your <b>qualifying income</b> for 2025/26 (self employment turnover plus gross property income, before expenses) is over <b class="num">£30,000</b>, you must use it from <b>6 April 2027</b>. The first group, over <b class="num">£50,000</b>, started on 6 April 2026. Over <b class="num">£20,000</b> is due to follow from April 2028.</p>
+      <p>Under MTD you keep digital records and send four quarterly updates a year through software that works with HMRC, then a final declaration. <b>A spreadsheet cannot send those updates by itself.</b> It can be your record if you link it to HMRC recognised bridging software, which reads the totals and submits them. Our workbook is laid out so its quarterly totals are ready for that step. It does not connect to HMRC.</p>
+    </div>
+    <p class="mtd-verdict" id="mtd-verdict" aria-live="polite"></p>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Thresholds</b> are tested on gross qualifying income, not profit. A trader with £32,000 of sales and £20,000 profit is still in the April 2027 group. <cite>HMRC: Use Making Tax Digital for Income Tax</cite></p>
+    <p class="sn">If your income includes property, add gross rents to turnover when you read this note. The worksheet tests turnover only.</p>
+  </div>
+</section>
+
+<section class="row" id="workbook" aria-labelledby="wb-h">
+  <div class="main">
+    <h2 id="wb-h">The full workbook</h2>
+    <div class="offer">
+      <a href="https://www.etsy.com/listing/4647438271/uk-self-assessment-spreadsheet-2025-2026" tabindex="-1" aria-hidden="true"><picture><source srcset="../assets/uk-sa-hero-cover-900.webp" type="image/webp"><img src="../assets/uk-sa-hero-cover.png" width="900" height="720" alt="" loading="lazy"></picture></a>
+      <div class="prose">
+        <p>This page works on annual totals. The <b>UK Sole Trader Self Assessment &amp; MTD Workbook</b> (Excel and Google Sheets) holds the records behind them, in seven tabs:</p>
+        <ol>
+          <li>Start and settings: tax year, rates and region</li>
+          <li>Income log by date and source</li>
+          <li>Expense log sorted to SA103 categories</li>
+          <li>Mileage (45p in 2025/26, 55p in 2026/27, then 25p; 24p motorcycle) and use of home months</li>
+          <li>SA103S and SA103F box map with the £1,000 trading allowance test and 31 January cash bill</li>
+          <li>MTD quarterly summary (&gt;£50,000 Apr 2026, &gt;£30,000 Apr 2027, &gt;£20,000 Apr 2028)</li>
+          <li>MTD bridging export: cumulative year to date range (D10:G25) for HMRC recognised bridging software</li>
+        </ol>
+        <p class="sale"><b>January filing sale:</b> 25% off on Etsy until 31 January. The current price is shown on the listing.</p>
+        <div class="acts">
+          <a class="btn" href="https://www.etsy.com/listing/4647438271/uk-self-assessment-spreadsheet-2025-2026">See the workbook on Etsy →</a>
+          <a class="btn ghost" href="../guides/uk-making-tax-digital-2026-2027-sole-trader-guide.html">Read the MTD guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="margin">
+    <p class="sn">Instant download from Etsy. One payment, no subscription. Formulas are unlocked so you or your accountant can check each one.</p>
+    <p class="sn">Not HMRC software and not a filing service. You still file through HMRC online or your own software.</p>
+  </div>
+</section>
+
+<section class="row" id="faq" aria-labelledby="faq-h">
+  <div class="main prose">
+    <h2 id="faq-h">Questions people ask in January</h2>
+    <h3>Why is January bigger than my tax bill?</h3>
+    <p>Because the first payment on account for the next year falls on the same day. In your first year of self employment there is nothing paid in advance yet, so 31 January holds the whole 2025/26 bill plus half of it again. Line 3.5 shows this.</p>
+    <h3>Can I reduce my payments on account?</h3>
+    <p>Yes, if you expect 2026/27 profit to be lower, you can ask HMRC to reduce them online or with form SA303. If you reduce them too far you pay interest on the shortfall.</p>
+    <h3>I live in Wales. Which rates?</h3>
+    <p>Welsh rates of Income Tax are currently the same as England and Northern Ireland, so pick the first option in D1.</p>
+    <h3>Is this tax advice?</h3>
+    <p>No. It is arithmetic on the figures you enter using published 2025/26 rates. Check your return with HMRC's own calculation or a qualified adviser before you pay.</p>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Rates used:</b> Personal Allowance £12,570; basic band £37,700; additional rate over £125,140; Class 4 6% from £12,570 to £50,270, 2% above; mileage 45p and 25p; trading allowance £1,000.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="mbar noprint" aria-hidden="true"><span>Due 31 Jan 2027</span><b id="mbar-v">.</b><a href="#worksheet">Worksheet</a></div>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b> makes worksheets and workbooks for people who keep their own books. Built and checked by Stephen Brown.</p>
+      <p>Bookkeeping and arithmetic tools, not tax, legal or financial advice. Figures are estimates on published rates. Not affiliated with HMRC.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally in your browser without cookies, tracking scripts, or external web fonts. © <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="./">UK Self Assessment 2025/26</a>
+      <a href="../schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="../margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="../guides/rideshare-delivery-driver-2026-tax-deductions-guide.html">Rideshare driver deductions</a>
+      <a href="../guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>UK reading</h4>
+      <a href="../guides/uk-making-tax-digital-2026-2027-sole-trader-guide.html">Making Tax Digital 2026 and 2027</a>
+      <a href="../">All tools and guides</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* HMRC 2025/26 constants (6 April 2025 to 5 April 2026) */
+  var PA_STD = 12570, PA_TAPER_START = 100000, ADDL_THRESHOLD = 125140;
+  var RUK = [[37700, 0.20], [125140, 0.40], [Infinity, 0.45]];                 /* cumulative taxable income limits */
+  var SCOT = [[2827, 0.19], [14921, 0.20], [31092, 0.21], [62430, 0.42], [125140, 0.45], [Infinity, 0.48]];
+  var C4_LPL = 12570, C4_UPL = 50270, C4_MAIN = 0.06, C4_UPPER = 0.02;
+  var SPT_2526 = 6845, C2_WEEK_2526 = 3.50, SPT_2627 = 7105;
+  var TRADING_ALLOWANCE = 1000, POA_THRESHOLD = 1000, SA103S_LIMIT = 90000;
+  var MTD_2026 = 50000, MTD_2027 = 30000, MTD_2028 = 20000;
+  var MI_RATE1 = 0.45, MI_RATE2 = 0.25, MI_BAND = 10000;
+  var DUE = new Date(2027, 0, 31, 23, 59, 0), JULY = new Date(2027, 6, 31, 23, 59, 0);
+  var STORE_KEY = "sdt-uk-sa-ledger-2526-v2";
+  var EXAMPLE = { turnover: "42,500", expenses: "5,284", miles: "2,400", wfhHours: "60", wfhMonths: "12", poaPaid: "0", paye: "0", other: "0" };
+  var FIELDS = Object.keys(EXAMPLE);
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+  var fmt0 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
+  var r2 = function(n){ return Math.round((n + Number.EPSILON) * 100) / 100; };
+  var money = function(n){ return fmt.format(r2(n)); };
+  var neg = function(n){ return n > 0 ? "(" + fmt.format(r2(n)) + ")" : fmt.format(0); };
+
+  function num(v){ var n = parseFloat(String(v).replace(/[£,\s]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
+  function wfhRate(h){ return h >= 101 ? 26 : h >= 51 ? 18 : h >= 25 ? 10 : 0; }
+
+  function bands(taxable, scot){
+    var table = scot ? SCOT : RUK, out = [], prev = 0;
+    for (var k = 0; k < table.length; k++){
+      var cap = table[k][0], rate = table[k][1];
+      var slice = Math.max(0, Math.min(taxable, cap) - prev);
+      out.push({ from: prev, to: cap, rate: rate, amount: slice, tax: r2(slice * rate) });
+      prev = cap;
+      if (taxable <= cap) { for (var j = k + 1; j < table.length; j++) out.push({ from: table[j-1][0], to: table[j][0], rate: table[j][1], amount: 0, tax: 0 }); break; }
+    }
+    return out;
+  }
+  function incomeTax(income, scot){
+    var pa = r2(Math.max(0, PA_STD - Math.max(0, Math.floor((income - PA_TAPER_START) / 2))));
+    if (income <= PA_TAPER_START) pa = PA_STD;
+    var taxable = r2(Math.max(0, income - pa));
+    var b = bands(taxable, scot), total = 0;
+    b.forEach(function(x){ total += x.tax; });
+    return { pa: pa, taxable: taxable, bands: b, total: r2(total) };
+  }
+  function class4(profit){
+    var main = r2(Math.max(0, Math.min(profit, C4_UPL) - C4_LPL) * C4_MAIN);
+    var upper = r2(Math.max(0, profit - C4_UPL) * C4_UPPER);
+    return { main: main, upper: upper, total: r2(main + upper) };
+  }
+
+  /* One full computation for a given deduction */
+  function compute(i, deduction, method){
+    var net = r2(i.turnover - deduction);
+    var profit = Math.max(0, net);
+    var total = r2(i.paye + i.other + profit);
+    var all = incomeTax(total, i.scot), payeOnly = incomeTax(i.paye, i.scot);
+    var it = Math.max(0, r2(all.total - payeOnly.total));
+    var c4 = class4(profit);
+    var c2 = (i.volClass2 && profit < SPT_2526) ? r2(C2_WEEK_2526 * 52) : 0;
+    var poaBase = r2(it + c4.total);
+    var liability = r2(poaBase + c2);
+    var grossTax = r2(all.total + c4.total);
+    var atSource = grossTax > 0 ? payeOnly.total / grossTax : 0;
+    var poaDue = poaBase >= POA_THRESHOLD && atSource <= 0.80;
+    var poa1 = poaDue ? r2(poaBase * 0.5) : 0;
+    return { method: method, deduction: deduction, net: net, profit: profit, totalIncome: total, all: all, payeOnly: payeOnly,
+             it: it, c4: c4, c2: c2, poaBase: poaBase, liability: liability, atSource: atSource, poaDue: poaDue, poa1: poa1 };
+  }
+
+  function calc(i){
+    var miFirst = Math.min(i.miles, MI_BAND), miOver = Math.max(0, i.miles - MI_BAND);
+    var mileage = r2(miFirst * MI_RATE1 + miOver * MI_RATE2);
+    var months = Math.min(12, Math.max(0, Math.round(i.wfhMonths)));
+    var rate = wfhRate(i.wfhHours);
+    var home = r2(months * rate);
+    var actualCosts = r2(i.expenses + mileage + home);
+    var allowance = r2(Math.min(TRADING_ALLOWANCE, i.turnover));
+    var A = compute(i, actualCosts, "actual");
+    var T = compute(i, allowance, "allowance");
+    var winner = T.liability < A.liability ? "allowance" : (A.liability < T.liability ? "actual" : "tie");
+    var useMethod = i.method === "auto" ? (winner === "allowance" ? "allowance" : "actual") : i.method;
+    var R = useMethod === "allowance" ? T : A;
+    var balancing = r2(R.liability - i.poaPaid);
+    var jan = Math.max(0, r2(balancing + R.poa1));
+    return { mileage: mileage, months: months, rate: rate, home: home, actualCosts: actualCosts, allowance: allowance,
+             A: A, T: T, winner: winner, useMethod: useMethod, R: R, balancing: balancing, jan: jan, july: R.poa1 };
+  }
+  window.SDT_UKSA = { calc: calc, incomeTax: incomeTax, class4: class4 };
+
+  function read(){
+    var o = {};
+    FIELDS.forEach(function(f){ o[f] = num($(f).value); });
+    o.method = (document.querySelector("input[name=method]:checked") || {}).value || "auto";
+    o.scot = ((document.querySelector("input[name=region]:checked") || {}).value) === "scot";
+    o.volClass2 = $("volClass2").checked;
+    return o;
+  }
+
+  function daysTo(d){ return Math.ceil((d - new Date()) / 86400000); }
+
+  function row(ln, label, amt, cls){
+    return "<tr" + (cls ? " class=\"" + cls + "\"" : "") + "><td class=\"ln\">" + ln + "</td><td>" + label + "</td><td class=\"amt\">" + amt + "</td></tr>";
+  }
+
+  var last;
+  function render(){
+    var i = read(), o = calc(i), R = o.R; last = { i: i, o: o };
+
+    $("miles-v").textContent = i.miles ? "Claim " + money(o.mileage) + "." : "";
+    $("wfh-band").textContent = o.rate ? "Band £" + o.rate + " × " + o.months + " months = " + money(o.home) + "." : (i.wfhHours ? "Under 25 hours: no flat rate." : "");
+
+    /* Statement 1 */
+    $("va-turn").textContent = money(i.turnover); $("vt-turn").textContent = money(i.turnover);
+    $("va-ded").textContent = neg(o.actualCosts); $("vt-ded").textContent = neg(o.allowance);
+    $("va-profit").textContent = money(o.A.net); $("vt-profit").textContent = money(o.T.net);
+    $("va-tax").textContent = money(o.A.liability); $("vt-tax").textContent = money(o.T.liability);
+    $("v-actual").classList.toggle("win", o.winner === "actual");
+    $("v-allow").classList.toggle("win", o.winner === "allowance");
+    $("v-actual-tag").textContent = o.winner === "actual" ? "Lower tax" : "Actual costs";
+    $("v-allow-tag").textContent = o.winner === "allowance" ? "Lower tax" : "Trading allowance";
+    var diff = Math.abs(r2(o.A.liability - o.T.liability));
+    var vl;
+    if (i.turnover > 0 && i.turnover <= TRADING_ALLOWANCE) vl = "Turnover of £1,000 or less is covered in full by the trading allowance. If this is your only untaxed income you may not need to register or file for it.";
+    else if (o.winner === "tie") vl = "No difference in tax on these figures. Keep using actual costs if they could make a loss you want to carry forward.";
+    else if (o.winner === "actual") vl = "Actual costs save " + money(diff) + " compared with the £1,000 allowance, because your costs (" + money(o.actualCosts) + ") are more than £1,000.";
+    else vl = "The £1,000 trading allowance saves " + money(diff) + " compared with your actual costs of " + money(o.actualCosts) + ". If you claim it, you cannot also claim any expenses, mileage or use of home.";
+    if (i.method !== "auto" && o.winner !== "tie" && i.method !== o.winner) vl += " You have chosen the other option in B5, so the statements below use it.";
+    $("verdict-line").textContent = vl;
+    var la = $("loss-alert");
+    if (R.net < 0) { la.textContent = "These figures show a trading loss of " + money(-R.net) + ". Loss relief can set it against other income or carry it forward; the worksheet treats taxable profit as £0."; la.classList.add("on"); }
+    else la.classList.remove("on");
+
+    /* Statement 2 */
+    $("st2-sub").textContent = "Using " + (o.useMethod === "allowance" ? "the £1,000 trading allowance" : "actual costs") + (i.method === "auto" ? ", the option with less tax." : ", as chosen in B5.") + (i.scot ? " Scottish rates." : " England, Wales and Northern Ireland rates.");
+    var h = "";
+    h += row("2.1", "Turnover (A1)", money(i.turnover));
+    h += row("2.2", o.useMethod === "allowance" ? "Less trading allowance" : "Less expenses " + money(i.expenses) + ", mileage " + money(o.mileage) + ", home " + money(o.home), neg(R.deduction));
+    h += row("2.3", "Taxable trading profit", money(R.profit), "sub");
+    if (i.paye) h += row("2.4", "Add employment pay (C2)", money(i.paye));
+    if (i.other) h += row("2.5", "Add other untaxed income (C3)", money(i.other));
+    h += row("2.6", "Total income", money(R.totalIncome), (i.paye || i.other) ? "sub" : "");
+    h += row("2.7", R.all.pa < PA_STD ? "Less Personal Allowance (tapered from £12,570)" : "Less Personal Allowance", neg(Math.min(R.all.pa, R.totalIncome)), "quiet");
+    h += row("2.8", "Taxable income", money(R.all.taxable), "sub");
+    var names = i.scot ? ["Starter", "Basic", "Intermediate", "Higher", "Advanced", "Top"] : ["Basic", "Higher", "Additional"];
+    R.all.bands.forEach(function(b, k){
+      if (b.amount <= 0 && k > 0) return;
+      h += row("2.9", names[k] + " rate " + Math.round(b.rate * 100) + "% on " + money(b.amount), money(b.tax));
+    });
+    h += row("2.10", "Income Tax on all income", money(R.all.total), "sub");
+    if (i.paye) h += row("2.11", "Less tax on employment pay, taken through PAYE", neg(R.payeOnly.total), "quiet");
+    h += row("2.12", "Income Tax due through Self Assessment", money(R.it));
+    h += row("2.13", "Class 4 NIC at 6% on " + money(Math.max(0, Math.min(R.profit, C4_UPL) - C4_LPL)), money(R.c4.main));
+    h += row("2.14", "Class 4 NIC at 2% on " + money(Math.max(0, R.profit - C4_UPL)), money(R.c4.upper));
+    if (R.c2) h += row("2.15", "Voluntary Class 2, 52 weeks at £3.50", money(R.c2));
+    h += row("2.16", "Total 2025/26 Self Assessment liability", money(R.liability), "total");
+    $("tax-body").innerHTML = h;
+
+    /* Statement 3 */
+    $("c-liab").textContent = money(R.liability);
+    $("c-paid").textContent = neg(i.poaPaid);
+    $("c-bal-l").textContent = o.balancing < 0 ? "Overpaid for 2025/26 (set against line 3.4)" : "Balancing payment for 2025/26";
+    $("c-bal").textContent = o.balancing < 0 ? "(" + money(-o.balancing) + ")" : money(o.balancing);
+    $("c-poa1").textContent = money(R.poa1);
+    $("c-poa-why").textContent = R.poaDue ? "(half of " + money(R.poaBase) + ")" : (R.poaBase < POA_THRESHOLD ? "(not due: under £1,000)" : "(not due: over 80% taken at source)");
+    $("c-total").textContent = money(o.jan);
+    $("c-july").textContent = money(o.july);
+    var d = daysTo(DUE), weeks = Math.max(1, Math.ceil(d / 7));
+    $("setaside").innerHTML = d > 0 && o.jan > 0 ? "Setting aside <b>" + money(o.jan / weeks) + "</b> a week for the next " + weeks + " week" + (weeks === 1 ? "" : "s") + " covers line 3.5." : "";
+    var ca = $("cash-alert");
+    if (R.poaDue && i.poaPaid === 0 && o.jan > 0) { ca.textContent = "First year of payments on account: 31 January holds the whole 2025/26 bill plus half of it again (" + money(o.jan) + " is " + Math.round(o.jan / R.liability * 100) + "% of one year's tax)."; ca.classList.add("on"); }
+    else ca.classList.remove("on");
+
+    /* Top bar */
+    $("days-left").textContent = d > 0 ? d + " day" + (d === 1 ? "" : "s") : (d === 0 ? "today" : "deadline passed");
+    $("top-total").textContent = money(o.jan);
+    $("top-july").textContent = money(o.july);
+    $("mbar-v").textContent = fmt0.format(Math.round(o.jan));
+
+    /* Box map */
+    var allowance = o.useMethod === "allowance";
+    $("form-pick").textContent = i.turnover < SA103S_LIMIT ? "SA103S (turnover below £90,000)" : "SA103F (turnover £90,000 or more)";
+    $("b-turn").textContent = money(i.turnover);
+    $("b-tia").textContent = allowance ? money(o.allowance) : "not claimed";
+    $("b-car").textContent = allowance ? "leave blank" : money(o.mileage);
+    $("b-home").textContent = allowance ? "leave blank" : money(o.home);
+    $("b-exp").textContent = allowance ? "leave blank" : money(i.expenses);
+    $("b-total").textContent = allowance ? "leave blank" : money(o.actualCosts);
+    $("b-net").textContent = allowance ? money(i.turnover) + " (pre-allowance)" : (o.A.net < 0 ? "(" + money(-o.A.net) + ")" : money(o.A.net));
+    $("b-taxable").textContent = money(R.profit);
+    $("b-c2").textContent = R.c2 ? "tick" : "no";
+
+    /* MTD */
+    var t = i.turnover, mv;
+    if (t > MTD_2026) mv = "<b>Over £50,000:</b> on these figures you were already required to use Making Tax Digital from 6 April 2026 if your 2024/25 qualifying income was also over £50,000. Check your 2026/27 quarterly updates.";
+    else if (t > MTD_2027) mv = "<b>Over £30,000:</b> this return puts you in the group that must use Making Tax Digital from 6 April 2027. Your first cumulative quarterly update covers 6 April to 5 July 2027 (due 7 August 2027).";
+    else if (t > MTD_2028) mv = "<b>Over £20,000:</b> not required from April 2027 on these figures, but income over £20,000 in 2026/27 is due to bring you in from April 2028.";
+    else mv = "<b>£20,000 or under:</b> on current rules Making Tax Digital for Income Tax does not apply to you yet. Annual Self Assessment continues.";
+    $("mtd-verdict").innerHTML = mv;
+
+    try {
+      var s = { method: i.method, scot: i.scot, vc2: i.volClass2 };
+      FIELDS.forEach(function(f){ s[f] = $(f).value; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(s));
+    } catch (e) {}
+  }
+
+  function setAll(vals, method, scot, vc2){
+    FIELDS.forEach(function(f){ $(f).value = vals[f] != null ? vals[f] : "0"; });
+    document.querySelector("input[name=method][value=" + (method || "auto") + "]").checked = true;
+    document.querySelector("input[name=region][value=" + (scot ? "scot" : "ruk") + "]").checked = true;
+    $("volClass2").checked = !!vc2;
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved) setAll(saved, ["auto", "actual", "allowance"].indexOf(saved.method) >= 0 ? saved.method : "auto", saved.scot, saved.vc2);
+  } catch (e) {}
+
+  FIELDS.forEach(function(f){
+    var el = $(f);
+    el.addEventListener("input", render);
+    el.addEventListener("focus", function(){ el.select(); });
+    el.addEventListener("blur", function(){
+      var n = num(el.value);
+      el.value = n ? n.toLocaleString("en-GB", { maximumFractionDigits: 2 }) : "0";
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=radio], #volClass2"), function(el){ el.addEventListener("change", render); });
+  $("reset").addEventListener("click", function(){ setAll(EXAMPLE, "auto", false, false); render(); });
+  $("clear").addEventListener("click", function(){ var z = {}; FIELDS.forEach(function(f){ z[f] = "0"; }); setAll(z, "auto", false, false); render(); });
+  $("print").addEventListener("click", function(){ window.print(); });
+  $("copy").addEventListener("click", function(){
+    var o = last.o, R = o.R, i = last.i;
+    var lines = [
+      "UK Self Assessment 2025/26 worksheet (Small Desk Tools, estimate only)",
+      "Rates: " + (i.scot ? "Scotland" : "England, Wales and NI") + "; deduction: " + (o.useMethod === "allowance" ? "£1,000 trading allowance" : "actual costs"),
+      "Turnover: " + money(i.turnover),
+      "Taxable trading profit: " + money(R.profit),
+      "Income Tax via Self Assessment: " + money(R.it),
+      "Class 4 NIC: " + money(R.c4.total) + (R.c2 ? "; voluntary Class 2: " + money(R.c2) : ""),
+      "2025/26 liability: " + money(R.liability),
+      "Less payments on account made: " + money(i.poaPaid),
+      "Balancing payment: " + money(o.balancing),
+      "First payment on account 2026/27: " + money(R.poa1),
+      "TOTAL DUE BY 23:59, 31 JANUARY 2027: " + money(o.jan),
+      "Second payment on account, 31 July 2027: " + money(o.july)
+    ].join("\n");
+    var btn = $("copy");
+    var done = function(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy figures"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines).then(done, function(){ prompt("Copy these figures:", lines); });
+    else prompt("Copy these figures:", lines);
+  });
+
+  $("yr").textContent = String(Math.max(2026, new Date().getFullYear()));
+  render();
+})();
+</script>
+</body>
+</html>

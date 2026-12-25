@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Rescue 2027: Bulk Shipping Cost &amp; Profit Repricing Calculator for Etsy and Shopify | £11.45 on Etsy</title>
+<meta name="description" content="See which products start losing money after the 2027 UPS, FedEx and USPS increases. Bulk CSV import, correct USPS +8.84% math, break even ROAS and the price that restores your target margin for every product. One offline file, £11.45 on Etsy.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="canonical" href="https://StephenBrown.github.io/small-desk-tools/margin-rescue/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Margin Rescue 2027: which of your products lose money after the 2027 shipping increases?">
+<meta property="og:description" content="Bulk catalog repricing for Etsy and Shopify sellers. UPS +5.9%, FedEx remote ZIPs, USPS +8.84% (not 17.5%). One offline file, £11.45 on Etsy.">
+<meta property="og:image" content="https://StephenBrown.github.io/small-desk-tools/assets/margin-rescue-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#fff; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#CFCAC0;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --amber-line:#CFCAC0; --red:#8B261D; --red-soft:#F2EFE6; --red-line:#8B261D;
+  --serif:"Iowan Old Style","Charter","Georgia",ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  --r:12px; --shadow:0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--emerald)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.lede{color:var(--slate);font-size:18.5px;max-width:660px}
+section{padding:84px 0}
+.sec-head{max-width:740px;margin-bottom:36px}
+.sec-head h2{margin:10px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1 var(--sans);padding:15px 22px;border-radius:0;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .12s,border-color .12s}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:#1B4D3E}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:var(--paper);color:var(--navy);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy)}
+:focus-visible{outline:3px solid #1B4D3E;outline-offset:2px}
+
+.ribbon{background:var(--navy);color:#dbe4f0;font-size:14px}
+.ribbon .wrap{display:flex;gap:6px 16px;align-items:center;justify-content:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap;text-align:center}
+.ribbon b{color:#fff}
+.ribbon a{color:#CFCAC0;font-weight:600}
+header.nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line-2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:700}
+.brand-mark{width:30px;height:30px;border-radius:0;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:var(--slate);text-decoration:none;font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.btn-navy,.nav-links a.btn-navy:hover{color:#fff;padding:10px 16px;font-size:14.5px;white-space:nowrap}
+@media (max-width:900px){.nav-links a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:60px 0 72px;background:#fff;border-bottom:1px solid var(--line-2)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;margin:14px 0 20px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--emerald)}
+.hero .lede strong{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 20px}
+.assure{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--slate);font-size:14.5px;padding:0;margin:0;list-style:none}
+.assure li::before{content:"Yes";color:var(--emerald);font-weight:700;margin-right:7px}
+
+/* USPS trap card */
+.trap{background:var(--paper);border:1px solid var(--line-2);border-radius:0;box-shadow:none;overflow:hidden}
+.trap-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:#FAF8F3;gap:8px}
+.trap-top .t{font-weight:700;color:var(--navy);font-size:14.5px}
+.trap-top .s{font-size:12px;color:var(--muted);font-family:var(--mono);white-space:nowrap}
+.trap-body{padding:16px 18px 18px}
+.trap label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--slate);gap:10px}
+.trap label b{font:700 20px var(--mono);color:var(--ink)}
+.trap input[type=range]{width:100%;accent-color:var(--navy);margin:8px 0 14px}
+.bars{display:grid;gap:10px}
+.bar{border:1px solid var(--line);border-radius:0;padding:11px 12px}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--slate)}
+.bar .top b{font:700 17px var(--mono);color:var(--ink);white-space:nowrap}
+.bar .f{font:12px var(--mono);color:var(--muted);margin-top:3px}
+.bar .track{height:8px;background:var(--tint);border-radius:0;margin-top:8px;overflow:hidden}
+.bar .fill{height:100%;border-radius:0;background:var(--faint)}
+.bar.ok{border-color:var(--emerald-line);background:var(--emerald-soft)}
+.bar.ok .top,.bar.ok .top b{color:var(--emerald)}
+.bar.ok .fill{background:var(--emerald)}
+.bar.bad{border-color:var(--red-line);background:var(--red-soft)}
+.bar.bad .top b{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.bar.bad .fill{background:#f87171}
+.trap-note{margin-top:12px;font-size:13.5px;color:var(--slate)}
+.trap-note b{color:var(--ink)}
+.trap-foot{font-size:12px;color:var(--muted);padding:10px 18px;border-top:1px solid var(--line);background:#FAF8F3}
+
+/* Carrier dates strip */
+.dl-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:0;overflow:hidden;box-shadow:none;transform:none}
+.dl{padding:18px 22px;border-right:1px solid var(--line)}
+.dl:last-child{border-right:0}
+.dl .date{font:700 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dl .what{font-family:var(--serif);font-size:19px;color:var(--navy);margin:8px 0 4px;line-height:1.25}
+.dl .count{font-size:13.5px;color:var(--emerald);font-weight:600}
+.dl .count.past{color:var(--faint)}
+.dl .count.soon{color:var(--amber)}
+
+/* Demo */
+.demo{background:var(--paper);border:1px solid var(--line-2);border-radius:0;box-shadow:none;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#F2EFE6}
+.chrome i{width:10px;height:10px;border-radius:0;background:#e2e8f0;display:block}
+.chrome .file{margin-left:10px;font:12.5px var(--mono);color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font:700 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:0;background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald-line);white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:flex-end}
+.ctl .l{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.seg{display:inline-flex;gap:4px;background:var(--tint);padding:4px;border-radius:0;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 13.5px/1.2 var(--sans);color:var(--slate);padding:8px 12px;border-radius:0;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--navy);box-shadow:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 18px}
+.kpi{border:1px solid var(--line);border-radius:0;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;line-height:1.3}
+.kpi .v{font:700 26px/1.2 var(--serif);color:var(--navy);margin-top:4px}
+.kpi.r{background:var(--red-soft);border-color:var(--red-line)} .kpi.r .v{color:var(--red)}
+.kpi.a{background:var(--amber-soft);border-color:var(--amber-line)} .kpi.a .v{color:var(--amber)}
+.kpi.g{background:var(--emerald-soft);border-color:var(--emerald-line)} .kpi.g .v{color:var(--emerald)}
+.tbl-wrap{overflow-x:auto;padding:0 18px 6px}
+table.act{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+table.act th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.act td{padding:9px 8px;border-bottom:1px solid #E6E2D8;color:var(--slate);white-space:nowrap}
+table.act td.rt,table.act th.rt{text-align:right;font-family:var(--mono)}
+table.act td.sku{font-family:var(--mono);color:var(--ink);font-size:13px}
+table.act td.p{white-space:normal;min-width:180px}
+.down{color:var(--red)}
+.badge-a{display:inline-block;font:700 11.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:0;border:1px solid}
+.badge-a.Loss{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+.badge-a.Reprice{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.badge-a.Keep{background:var(--emerald-soft);color:var(--emerald);border-color:var(--emerald-line)}
+.demo-foot{font-size:13px;color:var(--muted);padding:12px 18px 16px}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:24px}
+.feat .k{font:700 12px/1 var(--mono);color:var(--emerald);background:var(--emerald-soft);border:1px solid var(--emerald-line);display:inline-block;padding:5px 8px;border-radius:0}
+.feat h3{font-size:20px;margin:14px 0 8px}
+.feat p{margin:0;color:var(--slate);font-size:15.5px}
+.tested{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;background:var(--paper);border:1px dashed var(--line-2);border-radius:0;padding:16px 20px;font-size:15px;color:var(--slate)}
+.tested b{font-family:var(--mono);color:var(--navy)}
+
+/* Compare */
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:0;background:var(--paper);box-shadow:none}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:15px}
+table.cmp th,table.cmp td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{font-weight:600;color:var(--muted);font-size:13px;background:#FAF8F3}
+table.cmp thead th .pname{display:block;font-family:var(--serif);color:var(--navy);font-size:19px;margin-bottom:3px}
+table.cmp thead th .pprice{font:700 15px var(--mono);color:var(--ink)}
+table.cmp tbody th{font-weight:600;color:var(--ink);width:27%;position:sticky;left:0;background:var(--paper);z-index:1}
+table.cmp td{color:var(--slate)}
+table.cmp .us{background:var(--wash);border-left:2px solid var(--emerald);border-right:2px solid var(--emerald)}
+table.cmp thead .us{border-top:2px solid var(--emerald)}
+table.cmp tbody tr:last-child .us{border-bottom:2px solid var(--emerald)}
+table.cmp tbody tr:last-child td,table.cmp tbody tr:last-child th{border-bottom:0}
+table.cmp .y,table.cmp .n,table.cmp .w{display:inline-flex;align-items:flex-start;gap:8px}
+table.cmp .y::before,table.cmp .n::before,table.cmp .w::before{flex:none;width:18px;height:18px;border-radius:0;display:inline-grid;place-items:center;font:700 11px/18px var(--sans);text-align:center;margin-top:2px}
+table.cmp .y::before{content:"Yes";background:var(--emerald);color:#fff}
+table.cmp .n::before{content:"No";background:#F2EFE6;color:var(--red)}
+table.cmp .w::before{content:"!";background:#F2EFE6;color:var(--amber)}
+.fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* Pricing */
+.pricing{background:var(--wash)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:940px;margin:0 auto}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:32px;display:flex;flex-direction:column;box-shadow:none;position:relative}
+.plan.feat2{border:2px solid var(--navy)}
+.plan .tag{position:absolute;top:-13px;left:32px;background:var(--navy);color:#fff;font:700 11.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:0}
+.plan h3{font-size:24px}
+.plan .for{color:var(--muted);font-size:15px;margin:6px 0 18px}
+.price{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.price .amt{font:700 52px/1 var(--serif);color:var(--navy);letter-spacing:-.02em}
+.price .per{color:var(--muted);font-size:15px}
+.plan .once{font-size:13.5px;color:var(--emerald);font-weight:600;margin-bottom:22px}
+.flist{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:11px;flex:1}
+.flist li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15.5px;color:var(--slate)}
+.flist li::before{content:"Yes";width:18px;height:18px;border-radius:0;background:var(--emerald-soft);color:var(--emerald);font:700 11px/18px var(--sans);text-align:center;margin-top:3px}
+.flist li b{color:var(--ink)}
+.plan .btn{width:100%;padding:17px}
+.plan .after{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.pay-note{max-width:940px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+
+/* Free band */
+.calc-band{background:var(--navy);color:#dbe4f0;border:1px solid #141413;border-radius:0;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.calc-band h2{color:#fff}
+.calc-band p{color:#c3cfe0;margin:12px 0 0}
+.calc-band .eyebrow{color:#1B4D3E}
+.calc-band .mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:0;padding:18px;font-family:var(--mono);font-size:14px;position:relative;z-index:1}
+.calc-band .mini div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
+.calc-band .mini div:last-of-type{border-bottom:0;color:#1B4D3E;font-weight:700}
+.calc-band .btn{margin-top:22px;position:relative;z-index:1}
+
+/* Trust */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:26px}
+.trust h3{font-size:20px;margin-bottom:8px}
+.trust p{margin:0;color:var(--slate);font-size:15.5px}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:0;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 20px;font-weight:600;color:var(--ink);position:relative;font-size:16.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:none;font:400 24px/1 var(--sans);color:var(--muted)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details > div{padding:0 20px 18px;color:var(--slate);font-size:15.5px}
+.faq details > div p{margin:0 0 10px}
+.faq .disclaim{border-color:var(--amber-line);background:var(--amber-soft)}
+
+.final{text-align:center;padding:80px 0}
+.final h2{max-width:760px;margin:0 auto 14px}
+.final p{color:var(--slate);max-width:620px;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);background:#fff;padding:40px 0;font-size:13.5px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.foot a{color:var(--slate);text-decoration:none;margin-right:18px;display:inline-block;margin-bottom:6px}
+.foot a:hover{color:var(--navy)}
+.foot .legal{margin-top:12px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:none;opacity:0;background:var(--ink);color:#fff;padding:12px 16px;border-radius:0;font-size:14px;max-width:min(92vw,520px);transition:all .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.calc-band,.foot{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr 1fr}
+  .dl:nth-child(2){border-right:0}
+  .dl:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .wrap{padding:0 18px}
+  .hero{padding:36px 0 64px}
+  .ribbon{font-size:13px}
+  .brand small{display:none}
+  .dl-grid{grid-template-columns:1fr}
+  .dl{border-right:0;border-bottom:1px solid var(--line)}
+  .dl:last-child{border-bottom:0}
+  .feat-grid{grid-template-columns:1fr}
+  .kpi .v{font-size:22px}
+  .calc-band{padding:28px}
+  .cta-row .btn{flex:1 1 100%}
+  .controls{padding:14px}
+  .kpis{padding:14px;gap:10px}
+  .tbl-wrap{padding:0 14px 6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}</style>
+<style id="sdt-ledger">/* Small Desk Tools ledger overrides for subpages and guides (DESIGN-SDT.md) */
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#FAF8F3; --sheet:#FFFFFF; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-2:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#1B4D3E;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --red:#8B261D; --red-soft:#F2EFE6;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r:0px; --shadow:none;
+}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0}
+a{color:var(--green)}
+a:hover{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+section.card{padding:0;border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.eyebrow,.kicker{font:600 12.5px/1.3 var(--mono);color:var(--graphite);text-transform:none;font-variant:small-caps;letter-spacing:.05em}
+.lrow .k,.lines .ln .k,.ltotal .k{font-family:var(--sans);font-variant:normal;letter-spacing:0;font-size:15px;color:var(--ink)}
+.lrow .k small,.lines .ln .k small{font-family:var(--mono);font-size:12px;color:var(--graphite)}
+.lede,.lead{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:66ch}
+p{max-width:66ch}
+.hero{background:var(--paper);padding:42px 0 38px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:0;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lede{max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.fact{background:transparent;border:0;border-left:2px solid var(--rule);padding:2px 0 2px 10px;border-radius:0;font-size:14.5px;color:var(--graphite)}
+.fact b{font-family:var(--mono);color:var(--ink)}
+.crumbs{font:13.5px/1.4 var(--mono);color:var(--graphite);margin:0 0 12px}
+.crumbs a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--rule)}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* Square ink buttons everywhere */
+.btn,.buy,.pbtn,.copy,.seg button,.tab{border-radius:0;box-shadow:none;transition:none}
+.btn,.buy{display:inline-block;font:600 15.5px/1.1 var(--sans);padding:13px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover,.buy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-primary,.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-primary:hover,.btn.primary:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-navy{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-navy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover,.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:none}
+
+/* Inputs: 2px max radius, ledger paper field */
+input[type=text],input[type=number],input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  border-radius:2px;border:1px solid var(--rule);border-bottom:1px solid var(--ink);background:var(--sheet);color:var(--ink)
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.inp.money::before,.inp.mi::after,.inp.pct::after,.inp.usd::before{
+  top:0;bottom:0;display:flex;align-items:center;transform:none
+}
+
+/* Cards, sheets, panels: hairline rules, zero shadows, zero corners */
+.card,.box,.ledger,.window,.step,.plan,.trust,.netproof,.paid,.cta,.cta-box,.callout,.compare-wrap,.dl-grid,.proof,.kcard,.kpi,.faq details,.toc,.side-card,.side-box,.code,.formula,.calc-card,.alert,.disclaimer{
+  border-radius:0;box-shadow:none;background:var(--sheet);border-color:var(--rule)
+}
+.ledger,.compare-wrap,.card,.calc-card,.window{border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.ledger-top,.chrome,.fbar,.sheet-tabs,.card-h,.box-h{background:var(--wash);border-color:var(--rule)}
+.chrome i{display:none}
+.chrome .file{margin-left:0}
+.seg{background:var(--wash);border:1px solid var(--rule);border-radius:0;padding:3px}
+.seg button{color:var(--graphite)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.ltotal{background:var(--wash);border:0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);border-radius:0}
+.ltotal .k,.ltotal .v{color:var(--ink)}
+.ledger.is-bad .ltotal{background:var(--wash);border-top:1px solid var(--crimson);border-bottom:3px double var(--crimson)}
+.ledger.is-bad .ltotal .k,.ledger.is-bad .ltotal .v{color:var(--crimson)}
+.lwarn,.alert{background:var(--wash);border:0;border-left:3px solid var(--crimson);color:var(--crimson);border-radius:0}
+.lok{background:var(--wash);border:0;border-left:3px solid var(--green);color:var(--ink);border-radius:0}
+.sq-mark{display:inline-block;width:7px;height:7px;background:var(--green);flex:none;margin-top:7px}
+.assure li{align-items:flex-start}
+.assure .sq-mark{margin-top:8px}
+
+/* Deadlines strip: flat ruled table-like row, no negative float */
+.deadlines{padding:28px 0;margin-top:0;border-bottom:1px solid var(--rule)}
+.dl-grid{transform:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--sheet)}
+.dl{border-right:1px solid var(--rule-soft);padding:16px 18px}
+.dl .date{font-family:var(--mono);color:var(--crimson);letter-spacing:.04em}
+.dl .what{font-family:var(--serif);color:var(--ink);font-size:17.5px}
+.dl .count{font-family:var(--mono);color:var(--graphite);font-weight:600}
+.dl .count.soon{color:var(--crimson)}
+
+/* Tabs */
+.tab{border:1px solid var(--rule);background:var(--sheet);color:var(--graphite);padding:11px 16px}
+.tab .n{border-radius:0;border-color:var(--rule);color:var(--graphite)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] .n{color:var(--paper);border-color:var(--rule)}
+.side{background:var(--wash)}
+.side div{border-radius:0}
+.side div.on{background:var(--sheet);border-left:3px solid var(--green);color:var(--ink);box-shadow:none}
+.chip,.line,.pbtn{border-radius:0;background:var(--wash);color:var(--ink);border:1px solid var(--rule)}
+.chip.ok,.line.m{background:var(--wash);color:var(--green);border-color:var(--green)}
+.pbtn:hover,.pbtn[aria-pressed="true"],.pbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Sheet & paper previews */
+.paper-stage{background:var(--wash);border:1px solid var(--rule)}
+.paper{border:1px solid var(--ink);background:var(--sheet)}
+.paper .ph{border-bottom:3px double var(--ink)}
+table.grid tr.hdr td{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.grid tr.split td{background:var(--wash);color:var(--crimson)}
+table.grid tr.tot td{background:var(--wash);color:var(--ink);border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+table.grid td.sel{outline:2px solid var(--green);background:var(--paper)}
+
+/* Comparison table: plain ledger columns, text indicators instead of emoji circles */
+table.cmp{border-collapse:collapse}
+table.cmp thead th{background:var(--wash);border-bottom:1px solid var(--ink);color:var(--graphite)}
+table.cmp .us{background:var(--paper);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+table.cmp thead .us{border-top:2px solid var(--green)}
+table.cmp tbody tr:last-child .us{border-bottom:2px solid var(--green)}
+table.cmp .y::before,table.cmp .n::before,table.cmp .w::before,
+.y::before,.n::before,.w::before{
+  width:auto;height:auto;border-radius:0;padding:2px 5px;font:600 11px/1.1 var(--mono);
+  text-transform:uppercase;letter-spacing:.05em;background:transparent;margin-top:2px
+}
+table.cmp .y::before,.y::before{content:"Yes";color:var(--green);border:1px solid var(--green)}
+table.cmp .n::before,.n::before{content:"No";color:var(--crimson);border:1px solid var(--crimson)}
+table.cmp .w::before,.w::before{content:"Note";color:var(--graphite);border:1px solid var(--rule)}
+
+/* Pricing plans & CTA bands: warm paper ledger panels instead of dark navy slabs */
+.pricing{background:var(--paper)}
+.plan{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:28px}
+.plan.pro{border:1px solid var(--ink);border-top:3px solid var(--green)}
+.plan .tag{border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);letter-spacing:.06em;top:-12px}
+.price .amt{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plan .once{color:var(--green)}
+.calc-band{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:34px}
+.calc-band h2,.calc-band p{color:var(--ink)}
+.calc-band .eyebrow{color:var(--graphite)}
+.calc-band .mini{background:var(--sheet);border:1px solid var(--ink);color:var(--ink);border-radius:0}
+.calc-band .mini div{border-bottom:1px solid var(--rule-soft)}
+.calc-band .mini div:last-of-type{color:var(--green)}
+.trust .ic{display:none}
+.trust,.step{border:0;border-top:2px solid var(--ink);background:var(--sheet);padding:20px 22px}
+.step .k{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-radius:0}
+.netproof{border:1px solid var(--rule);border-left:3px solid var(--green);background:var(--sheet)}
+.netproof code{background:var(--wash);border-radius:0}
+
+/* Calculators: Q4 header & Margin Rescue outputs in ledger style */
+.q4{background:var(--wash);color:var(--ink);border-bottom:3px double var(--ink);padding:22px}
+.q4 .l{color:var(--graphite);font-family:var(--mono)}
+.q4 .v{color:var(--crimson);font-family:var(--mono)}
+.q4 .s{color:var(--graphite)}
+.q4 .s b,.q4 b{color:var(--ink);font-family:var(--mono)}
+.q4 .due{display:inline-block;margin-top:10px;border:1px solid var(--crimson);color:var(--crimson);background:transparent;padding:4px 8px;border-radius:0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lines .ln{border-bottom:1px solid var(--rule-soft)}
+.lines .ln.hl{background:var(--wash)}
+.lines .ln.big{border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.split-bar{border-radius:0;background:var(--rule-soft)}
+.split-bar .a{background:var(--graphite)}
+.split-bar .b{background:var(--green)}
+.paid{border:1px solid var(--ink);border-left:4px solid var(--green);background:var(--sheet);padding:22px}
+.paid img{border:1px solid var(--rule);border-radius:0}
+.disclaimer{border:1px solid var(--rule);border-left:3px solid var(--crimson);background:var(--wash);color:var(--graphite);padding:16px 18px}
+.faq details{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;margin-bottom:-1px}
+.faq .disclaim{background:var(--wash);border-left:3px solid var(--crimson)}
+.final{text-align:left;padding:48px 0}
+.final h2,.final p{margin-left:0;margin-right:0}
+.toast{border-radius:0;background:var(--ink);color:var(--paper)}
+
+/* Guides & embedded interactive worksheets */
+.guide-grid,.layout,.shell,.article-grid{gap:36px}
+article table,.t-wrap table,.tbl table,table.data,table.ledger-t,table.rates{border-collapse:collapse;background:var(--sheet);border-top:1px solid var(--ink)}
+article th,article td{border-bottom:1px solid var(--rule-soft)}
+article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px solid var(--ink);font:600 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.callout,.note-box,.warn-box,.tip-box{background:var(--wash);border:0;border-left:3px solid var(--green);padding:14px 16px}
+.callout.warn,.warn-box{border-left-color:var(--crimson)}
+.cta,.cta-box{background:var(--wash);border:1px solid var(--ink);border-top:3px double var(--ink);padding:24px}
+.code{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--ink)}
+.code pre,.formula{background:var(--wash);color:var(--ink);border:1px solid var(--rule);font-family:var(--mono)}
+.mbar{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);border-radius:0;box-shadow:none}
+.mbar a{color:var(--paper)}
+.usps{background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:20px}
+.proof{border:1px solid var(--rule);padding:14px}
+.proof.ok{border-left:3px solid var(--green)}
+.proof.bad{border-left:3px solid var(--crimson)}
+.proof .pv{font-family:var(--mono);color:var(--ink)}
+.proof.ok .pv{color:var(--green)}
+.proof.bad .pv{color:var(--crimson)}
+.kcard{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:14px}
+.kcard.ok,.kcard.good{border-top-color:var(--green)}
+.kcard.bad,.kcard.warn{border-top-color:var(--crimson)}
+.kcard .kv,.kcard .val{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.status-loss,.neg,.bad-v{color:var(--crimson)}
+.status-keep,.pos,.good-v{color:var(--green)}
+.status-reprice{color:var(--graphite)}
+.badge,.pill,.tag{border-radius:0}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:32px 0}
+}</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="../">Small Desk Tools</a>
+    <span class="folio">Ledger No. 05 · 2027 Etsy profit, fee and pricing calculator</span>
+    <nav aria-label="Primary">
+      <a href="#demo">Live sample</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Editions</a>
+      <a href="free-calculator.html">Free single item worksheet</a>
+      <a href="../">Catalogue</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">2027 carrier increases · UPS Dec 21 · FedEx Jan 4 · USPS Jan 17</div>
+      <h1>Find out which products <em>start losing money</em> after the 2027 shipping increases.</h1>
+      <p class="lede">Load your Etsy or Shopify catalog from one CSV. See every product's new margin, break even ROAS and the price that restores your target, in about 30 seconds. <strong>One local workbook and browser calculator (£11.45 on Etsy) without store logins or recurring fees.</strong></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">View the workbook on Etsy (£11.45)</a>
+        <a class="btn btn-ghost" href="free-calculator.html">Try the free single product calculator</a>
+      </div>
+      <ul class="assure">
+        <li>Whole catalog at once</li>
+        <li>Correct USPS +8.84% math</li>
+        <li>Works offline</li>
+        <li>Never changes your store prices</li>
+      </ul>
+    </div>
+
+    <div class="trap" aria-label="Interactive USPS 2027 surcharge example">
+      <div class="trap-top"><span class="t">The USPS 2027 math trap</span><span class="s">8% → 11% surcharge</span></div>
+      <div class="trap-body">
+        <label for="lbl">Your label cost today (already includes the 8% adjustment) <b class="num" id="lbl-out">$10.00</b></label>
+        <input type="range" id="lbl" min="3" max="60" step="0.25" value="10" aria-label="Label cost today in dollars">
+        <div class="bars">
+          <div class="bar ok">
+            <div class="top"><span>Correct 2027 label: +8.84%</span><b class="num" id="ok-v">$10.88</b></div>
+            <div class="f">× 1.059 base × (1.11 ÷ 1.08) fuel = × 1.0884</div>
+            <div class="track"><div class="fill" id="ok-fill"></div></div>
+          </div>
+          <div class="bar bad">
+            <div class="top"><span>Stacking the full 11%: +17.5%</span><b class="num" id="bad-v">$11.75</b></div>
+            <div class="f">× 1.059 × 1.11, which counts the 8% twice</div>
+            <div class="track"><div class="fill" id="bad-fill"></div></div>
+          </div>
+        </div>
+        <p class="trap-note">The 8% adjustment becoming an 11% surcharge is a <b>2.78%</b> step, not 11%. Overstating it by <b id="gap-v">$0.87</b> per label leads to raising prices more than you need to.</p>
+      </div>
+      <div class="trap-foot">Published USPS averages as of Dec 23, 2026. Your zones, weights and contract rates differ.</div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="2027 carrier effective dates" style="padding:0">
+  <div class="wrap">
+    <div class="dl-grid">
+      <div class="dl" data-date="2026-12-21"><div class="date">Dec 21, 2026</div><div class="what">UPS +5.9% average; handling minimum 40 → 50 lb</div><div class="count"></div></div>
+      <div class="dl" data-date="2027-01-04"><div class="date">Jan 4, 2027</div><div class="what">FedEx +5.9%; 2,500+ ZIPs move to $17.75 remote</div><div class="count"></div></div>
+      <div class="dl" data-date="2027-01-17"><div class="date">Jan 17, 2027</div><div class="what">USPS +5.9% base; 8% adjustment becomes 11%</div><div class="count"></div></div>
+      <div class="dl" data-date="2027-02-01"><div class="date">Before February</div><div class="what">Reprice before your first full month of new labels</div><div class="count"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO (uses the same tested engine that ships in the product) -->
+<section id="demo" style="padding-top:36px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Live demo, real engine</div>
+      <h2>A 12 product shop, before and after 2027.</h2>
+      <p class="lede">This is the sample catalog that opens in the app, running on the same calculation engine. Switch platform and carrier to see how the damage moves. In the full tool you import your own CSV and edit every assumption.</p>
+    </div>
+    <div class="demo">
+      <div class="chrome"><i></i><i></i><i></i><span class="file">margin-rescue-2027.html</span><span class="chip">Offline</span></div>
+      <div class="controls">
+        <div class="ctl"><div class="l" id="pl-l">Platform fees</div>
+          <div class="seg" role="group" aria-labelledby="pl-l" id="seg-platform">
+            <button type="button" data-v="etsy" aria-pressed="true">Etsy Standard</button>
+            <button type="button" data-v="etsyOffsite" aria-pressed="false">Etsy + Offsite Ads ($100 cap)</button>
+            <button type="button" data-v="shopify" aria-pressed="false">Shopify Payments</button>
+          </div>
+        </div>
+        <div class="ctl"><div class="l" id="cr-l">Carrier scenario</div>
+          <div class="seg" role="group" aria-labelledby="cr-l" id="seg-carrier">
+            <button type="button" data-v="usps" aria-pressed="true">USPS +8.84%</button>
+            <button type="button" data-v="ups" aria-pressed="false">UPS +5.9%</button>
+            <button type="button" data-v="perRow" aria-pressed="false">Per product carrier</button>
+          </div>
+        </div>
+      </div>
+      <div class="kpis" aria-live="polite">
+        <div class="kpi r"><div class="l">Products newly losing money</div><div class="v num" id="k-lose">0</div></div>
+        <div class="kpi r"><div class="l">Monthly contribution lost</div><div class="v num" id="k-lost">$0</div></div>
+        <div class="kpi a"><div class="l">Products needing repricing</div><div class="v num" id="k-rep">0</div></div>
+        <div class="kpi g"><div class="l">Monthly revenue to restore margin</div><div class="v num" id="k-need">$0</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="act">
+          <thead><tr><th>SKU</th><th>Product</th><th class="rt">Old margin</th><th class="rt">New margin</th><th class="rt">Break even ROAS</th><th class="rt">Required price</th><th>Action</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="demo-foot" id="demo-foot">Assumes 5% tariff on product cost, 2% returns allowance and a 20% target net margin.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What you get</div>
+      <h2>Everything you need to reprice a catalog in one sitting.</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><span class="k">CSV</span><h3>Strict bulk import</h3><p>Download the template, paste your products, drop the file in. Preview first, errors by line, leading zero SKUs like 00412-MUG kept intact, duplicates and blank costs caught.</p></div>
+      <div class="feat"><span class="k">2027</span><h3>Carrier presets</h3><p>UPS +5.9%, FedEx +5.9% with a share of orders going to newly remote ZIPs (+$8.95), USPS +8.84%, per product carrier from your CSV, or your own percent plus a flat surcharge.</p></div>
+      <div class="feat"><span class="k">FEES</span><h3>Platform presets</h3><p>Etsy Standard, Etsy with 15% Offsite Ads (capped at $100 per order), Shopify Payments, or custom fees. A side by side table shows the same catalog on all three.</p></div>
+      <div class="feat"><span class="k">ACT</span><h3>Loss, Reprice, Keep</h3><p>A sortable action table with old and new margin, break even ROAS and required price. Click any product to see every line of its formula.</p></div>
+      <div class="feat"><span class="k">CSV</span><h3>Advisory export</h3><p>Export suggested prices to a CSV you review. The tool never connects to your store and never changes a live price.</p></div>
+      <div class="feat"><span class="k">PDF</span><h3>Report and workbook</h3><p>Print a clean repricing report for a partner or bookkeeper. A companion Excel and Google Sheets workbook runs the same math if you prefer spreadsheets.</p></div>
+    </div>
+    <div class="tested"><span><b>31</b> engine and import tests</span><span><b>37</b> browser checks</span><span><b>0</b> network requests</span><span>Every formula explained in the included START-HERE guide</span></div>
+  </div>
+</section>
+
+<section id="compare" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it stacks up</div>
+      <h2>Catalog level answers without another monthly bill.</h2>
+      <p class="lede">Profit tracking apps are great for ongoing reporting but want store access and a subscription. Free calculators handle one product at a time. Margin Rescue does the 2027 repricing job and then gets out of your way.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="cmp">
+        <thead><tr>
+          <th scope="col"><span class="sr-only">Feature</span></th>
+          <th scope="col" class="us"><span class="pname">Margin Rescue 2027</span><span class="pprice num">£11.45 on Etsy</span></th>
+          <th scope="col"><span class="pname">Profit tracking subscription</span><span class="pprice num">$348 to $948 / yr</span></th>
+          <th scope="col"><span class="pname">Free single product calculator</span><span class="pprice num">$0</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Whole catalog at once</th><td class="us"><span class="y">Yes, from one CSV</span></td><td><span class="y">Yes, synced from store</span></td><td><span class="n">One product at a time</span></td></tr>
+          <tr><th scope="row">2027 UPS, FedEx, USPS presets</th><td class="us"><span class="y">Built in, editable</span></td><td><span class="w">Uses past costs, no scenarios</span></td><td><span class="w">Rarely updated</span></td></tr>
+          <tr><th scope="row">USPS +8.84% (not 17.5%)</th><td class="us"><span class="y">Correct by default</span></td><td><span class="w">Not modeled</span></td><td><span class="w">Often stacks 11%</span></td></tr>
+          <tr><th scope="row">Tariff and returns allowance</th><td class="us"><span class="y">Yes</span></td><td><span class="w">Varies by plan</span></td><td><span class="w">Sometimes</span></td></tr>
+          <tr><th scope="row">Break even ROAS per product</th><td class="us"><span class="y">Yes</span></td><td><span class="y">Often</span></td><td><span class="w">Sometimes</span></td></tr>
+          <tr><th scope="row">Price to hit your target margin</th><td class="us"><span class="y">Every product</span></td><td><span class="n">Usually not</span></td><td><span class="y">One product</span></td></tr>
+          <tr><th scope="row">Store login or API access</th><td class="us"><span class="y">Never</span></td><td><span class="n">Required</span></td><td><span class="y">No</span></td></tr>
+          <tr><th scope="row">Works offline, data stays local</th><td class="us"><span class="y">Yes</span></td><td><span class="n">Cloud hosted</span></td><td><span class="w">Depends on site</span></td></tr>
+          <tr><th scope="row">Cost for the year</th><td class="us"><b class="num">£11.45</b></td><td class="num">$348 to $948</td><td class="num">$0, plus your time per product</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Subscription range reflects typical published entry plans for ecommerce profit tracking apps (about $29 to $79 per month) as of December 2026; plans and promotions vary. Not affiliated with Etsy, Shopify, UPS, FedEx or USPS.</p>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="eyebrow">Pricing</div>
+      <h2>One payment. One purchase with no recurring fee.</h2>
+      <p class="lede" style="margin:0 auto">Instant download after checkout. Use it for the 2027 increases and rerun it whenever carriers change rates again.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Pro</h3>
+        <p class="for">For one shop or one business.</p>
+        <div class="price"><span class="amt num">£11.45</span><span class="per">one time</span></div>
+        <div class="once">No subscription, ever</div>
+        <ul class="flist">
+          <li><span>Offline Margin Rescue 2027 app, all presets</span></li>
+          <li><span>Bulk CSV import, template and worked example</span></li>
+          <li><span>UPS, FedEx, USPS, per product and custom carrier scenarios</span></li>
+          <li><span>Etsy, Etsy + Offsite Ads ($100 cap), Shopify and custom fees, side by side</span></li>
+          <li><span>Action table, formula breakdown, advisory CSV export</span></li>
+          <li><span>Printable repricing report</span></li>
+          <li><span>Excel and Google Sheets companion workbook</span></li>
+          <li><span>START-HERE.pdf with every formula explained</span></li>
+          <li><span>Single business license</span></li>
+        </ul>
+        <!--
+          ================================================================
+          CONFIGURE POLAR.SH CHECKOUT URL (MARGIN RESCUE PRO, £11.45)
+          Polar dashboard > Products > "Margin Rescue 2027 Pro" (£11.45, one time)
+          > Checkout Links > copy URL (https://buy.polar.sh/polar_cl_...).
+          Replace the REPLACE_WITH_... token below (or run
+          ops/configure_and_verify.py --polar-mr-pro <url>).
+          ================================================================
+        -->
+        <a class="btn btn-ghost" style="border-color:var(--navy)" href="https://www.etsy.com/listing/4647425061/etsy-shipping-increase-profit-calculator" data-polar-checkout data-polar-checkout-theme="light" data-tier="Margin Rescue Pro">View the workbook on Etsy (£11.45)</a>
+        <p class="after">Instant digital download on Etsy</p>
+      </div>
+      <div class="plan feat2">
+        <span class="tag">For agencies and bookkeepers</span>
+        <h3>Agency</h3>
+        <p class="for">For preparing reports for multiple client shops.</p>
+        <div class="price"><span class="amt num">£11.45</span><span class="per">one time</span></div>
+        <div class="once">No subscription, ever</div>
+        <ul class="flist">
+          <li><span><b>Everything in Pro</b></span></li>
+          <li><span>Commercial permission to run the tool for multiple clients</span></li>
+          <li><span>Deliver the printed repricing report to clients</span></li>
+          <li><span>Unlimited catalogs, one CSV per client</span></li>
+        </ul>
+        <!--
+          ================================================================
+          CONFIGURE POLAR.SH CHECKOUT URL (MARGIN RESCUE AGENCY, £11.45)
+          Same steps, using the "Margin Rescue 2027 Agency" (£11.45) product.
+          (ops/configure_and_verify.py --polar-mr-agency <url>)
+          ================================================================
+        -->
+        <a class="btn btn-primary" href="https://www.etsy.com/listing/4647425061/etsy-shipping-increase-profit-calculator" data-polar-checkout data-polar-checkout-theme="light" data-tier="Margin Rescue Agency">View the workbook on Etsy (£11.45)</a>
+        <p class="after">Instant digital download on Etsy</p>
+      </div>
+    </div>
+    <p class="pay-note">Checkout and instant download delivery are handled on Etsy.</p>
+    <p class="pay-note" style="margin-top:8px;color:var(--slate)"><b>Formula guarantee:</b> if you find a broken formula or calculation bug, email us and we will fix it within 48 hours or refund your purchase in full.</p>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="calc-band">
+      <div style="position:relative;z-index:1">
+        <div class="eyebrow">Free tool, no signup</div>
+        <h2>Only a few products? Check one free.</h2>
+        <p>The free 2027 Shipping Increase &amp; Margin Rescue Calculator runs the same engine on a single product: new profit per order, break even ROAS and the price that restores your target margin.</p>
+        <a class="btn btn-primary" href="free-calculator.html">Open the free calculator →</a>
+      </div>
+      <div class="mini num" aria-hidden="true">
+        <div><span>Mug, $32, USPS label $9.10</span><span></span></div>
+        <div><span>Profit per order</span><span>$6.32 → $5.05</span></div>
+        <div><span>Net margin</span><span>19.8% → 15.8%</span></div>
+        <div><span>Price for 20% target</span><span>$33.98</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Built to be trusted</div>
+      <h2>Your catalog and costs stay on your computer.</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust"><h3>No store connection</h3><p>Works from exported CSV files without store logins or API keys. You export a CSV and stay in control.</p></div>
+      <div class="trust"><h3>Zero network requests</h3><p>The app is one HTML file with a strict content security policy. Turn on airplane mode and it still works.</p></div>
+      <div class="trust"><h3>Math you can inspect</h3><p>Click any product to see every term of its calculation. The guide documents each formula, and the engine is covered by automated tests.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Questions</div><h2>Frequently asked</h2></div>
+    <div class="faq">
+      <details class="disclaim" open>
+        <summary>Are these carrier quotes or financial advice?</summary>
+        <div><p>No. Margin Rescue 2027 is a business calculation and scenario tool. Carrier figures are published averages dated Dec 23, 2026; your negotiated rates, zones, weights and dimensions will differ, and you can edit every assumption to match your rate card. It does not provide financial, tax or legal advice.</p></div>
+      </details>
+      <details><summary>Why is USPS +8.84% and not +17.5%?</summary><div><p>USPS raises average prices 5.9% on Jan 17, 2027, and the existing 8% adjustment becomes an 11% fuel surcharge. If your current label already includes the 8%, the surcharge change is 1.11 ÷ 1.08 − 1 = 2.78%. Combined with the base increase: 1.059 × 1.0278 − 1 = 8.84%. Adding the full 11% on top double counts the 8% you already pay.</p></div></details>
+      <details><summary>Will it change prices in my Etsy or Shopify store?</summary><div><p>Never. It has no connection to your store. It exports an advisory CSV with suggested prices that you review and apply yourself.</p></div></details>
+      <details><summary>What do I need to get started?</summary><div><p>A desktop browser (Chrome, Edge, Firefox or Safari) and a CSV with each product's price, product cost, packaging, label cost, ad cost per sale and monthly units. The included template shows the exact columns, and the app opens on a 12 product sample so you can explore first.</p></div></details>
+      <details><summary>Does it handle free shipping and customer paid shipping?</summary><div><p>Yes. Enter what the customer pays for shipping per product (zero for free shipping). Fees are applied to the full order total, as Etsy does.</p></div></details>
+      <details><summary>What is the difference between Pro and Agency?</summary><div><p>Same software. Pro is licensed for your own business. Agency adds commercial permission to run it for multiple client shops and deliver the reports to them.</p></div></details>
+      <details><summary>How do I get my files after paying?</summary><div><p>Checkout is handled by Polar.sh. You get a download link immediately on the confirmation page and by email. There is no account to create with us.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Reprice once, before the new labels hit your margin.</h2>
+    <p>Bulk import, correct 2027 carrier math and a clear action list. One purchase (£11.45 on Etsy).</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-primary" href="#pricing">See Pro and Agency</a>
+      <a class="btn btn-ghost" href="free-calculator.html">Free single product calculator</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b>. Bookkeeping, record keeping and business arithmetic tools built by Stephen Brown. Formula guarantee: broken formulas fixed within 48 hours or full refund. Not tax, legal, accounting or financial advice, and not carrier quotes. Not affiliated with HMRC, the IRS, Etsy, Shopify, UPS, FedEx or USPS.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally without cookies, tracking scripts, or external web fonts. &copy; <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="../margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="../guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Rideshare driver deductions</a>
+      <a href="../guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>Product pages</h4>
+      <a href="../schedule-c/">Schedule C Tax Organizer</a>
+      <a href="../margin-rescue/">2027 Etsy Profit, Fee &amp; Pricing Calculator</a>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../">Full catalogue</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Optional Polar embedded checkout. Uncomment after real checkout links are in place.
+
+-->
+<script>
+// ENGINE-START
+/*
+ * Margin Rescue 2027 calculation engine.
+ * One shared engine for the paid bulk app and the free single SKU calculator.
+ * Pure functions, no DOM, no network, no storage. Tested by tests/test-margin-engine.mjs,
+ * which extracts this exact block from the shipped HTML files.
+ */
+(function (root) {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var ASSUMPTIONS_DATE = '2026-12-23';
+  var EPS = 1e-9;
+
+  // ---------- Dated carrier assumptions (scenario defaults, never quotes) ----------
+  var UPS_2027_PCT = 0.059;                 // UPS, effective Dec 21, 2026, average
+  var FEDEX_2027_PCT = 0.059;               // FedEx, effective Jan 4, 2027, average
+  var FEDEX_REMOTE_OLD = 8.80;              // extended area residential
+  var FEDEX_REMOTE_NEW = 17.75;             // remote residential
+  var FEDEX_REMOTE_DELTA = 8.95;            // 17.75 - 8.80
+  var USPS_BASE_PCT = 0.059;                // USPS, effective Jan 17, 2027, average
+  var USPS_OLD_SURCHARGE = 0.08;            // existing 8% adjustment already on the bill
+  var USPS_NEW_SURCHARGE = 0.11;            // becomes permanent 11% initial fuel surcharge
+  // Incremental fuel change on a bill that already carries 8%: 1.11 / 1.08 - 1 = 2.78%
+  var USPS_FUEL_INCREMENT = (1 + USPS_NEW_SURCHARGE) / (1 + USPS_OLD_SURCHARGE) - 1;
+  // Combined incremental increase over the old bill: 1.059 * 1.11 / 1.08 - 1 = 8.84%
+  var USPS_2027_PCT = (1 + USPS_BASE_PCT) * (1 + USPS_FUEL_INCREMENT) - 1;
+
+  var CARRIER_PRESETS = {
+    ups:    { key: 'ups',    label: 'UPS 2027 (Dec 21, 2026): +5.9%',  pct: UPS_2027_PCT,   effective: '2026-12-21',
+              note: 'Editable published carrier average preset (+5.9% average base increase). Actual rates vary by zone and weight; additional handling minimum rises from 40 to 50 lb.' },
+    fedex:  { key: 'fedex',  label: 'FedEx 2027 (Jan 4, 2027): +5.9%', pct: FEDEX_2027_PCT, effective: '2027-01-04',
+              note: 'Editable published carrier average preset (+5.9% average). Over 2,500 ZIP codes move from $8.80 extended area to $17.75 remote (+$8.95); set the share of your orders going to those ZIPs.' },
+    usps:   { key: 'usps',   label: 'USPS 2027 (Jan 17, 2027): +8.84% incremental', pct: USPS_2027_PCT, effective: '2027-01-17',
+              note: 'Editable published carrier average preset (+8.84% combined average from 5.9% base increase and 8% to 11% fuel surcharge step: 1.059 x 1.11 / 1.08 - 1). Zone and weight changes vary; edit to match your label rate card.' },
+    perRow: { key: 'perRow', label: 'Per row carrier (from CSV carrier column)', pct: null,
+              note: 'Rows marked UPS, FEDEX or USPS use that carrier preset. Rows with OTHER or a blank carrier use the custom % below.' },
+    custom: { key: 'custom', label: 'Custom % + flat surcharge', pct: null,
+              note: 'Enter your own expected increase from your negotiated rate card.' }
+  };
+
+  var PLATFORM_PRESETS = {
+    etsy:        { key: 'etsy',        label: 'Etsy Standard', feeRate: 0.095, fixedFee: 0.45,
+                   note: '6.5% transaction fee + 3% payment processing on the order total (item + shipping), plus $0.25 processing and $0.20 listing renewal per order.' },
+    etsyOffsite: { key: 'etsyOffsite', label: 'Etsy + 15% Offsite Ads ($100 cap)', feeRate: 0.245, fixedFee: 0.45, offsiteRate: 0.15, offsiteCap: 100,
+                   note: 'Etsy Standard (9.5% + $0.45) plus 15% Offsite Ads capped at $100.00 per order, modeled as if every order were attributed. Shops over $10k in yearly sales pay 12% (also capped at $100).' },
+    shopify:     { key: 'shopify',     label: 'Shopify Payments 2.9% + $0.30', feeRate: 0.029, fixedFee: 0.30,
+                   note: 'Shopify Basic plan online card rate. Higher plans and third party gateways differ; use Custom to match your statement.' },
+    custom:      { key: 'custom',      label: 'Custom', feeRate: null, fixedFee: null,
+                   note: 'Enter your total percentage fee rate and fixed fee per order.' }
+  };
+
+  var DEFAULT_SCENARIO = {
+    platform: 'etsy',
+    feeRate: 0.095,
+    fixedFee: 0.45,
+    carrier: 'usps',
+    customPct: 0.059,
+    extraFlat: 0,
+    remoteShare: 0,
+    tariffRate: 0.05,
+    returnRate: 0.02,
+    targetMargin: 0.20
+  };
+
+  // ---------- Small helpers ----------
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function round2(v) { return Math.round((v + (v >= 0 ? EPS : -EPS)) * 100) / 100; }
+  // Round a price UP to the next cent so the target margin is still met after rounding.
+  function ceilCents(v) { return Math.ceil(v * 100 - 1e-6) / 100; }
+  function assign(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var src = arguments[i];
+      for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k];
+    }
+    return target;
+  }
+
+  // ---------- Core formulas (exactly as documented) ----------
+  // Contribution = Price x (1 - FeeRate) - FixedCosts
+  // "Price" here is revenue per order (item price + any shipping the customer pays).
+  function contribution(revenue, feeRate, fixedCosts) {
+    return revenue * (1 - feeRate) - fixedCosts;
+  }
+
+  // RequiredPrice = FixedCosts / (1 - FeeRate - TargetMargin)   (minus shipping the customer pays)
+  function requiredPrice(o) {
+    var fixedCosts = o.fixedCosts, feeRate = o.feeRate, targetMargin = o.targetMargin;
+    var shippingCharge = o.shippingCharge || 0;
+    var offsiteRate = o.offsiteRate || 0, offsiteCap = o.offsiteCap || 0;
+    if (!isNum(fixedCosts) || !isNum(feeRate) || !isNum(targetMargin) || !isNum(shippingCharge)) {
+      return { ok: false, value: null, raw: null, error: 'INVALID_INPUT', message: 'Required price needs numeric costs, fee rate and target margin.' };
+    }
+    var requiredRevenue = null;
+    var denominator = 1 - feeRate - targetMargin;
+    if (denominator > EPS) {
+      var uncappedRev = fixedCosts / denominator;
+      if (!(offsiteRate > 0 && offsiteCap > 0) || uncappedRev * offsiteRate <= offsiteCap + EPS) {
+        requiredRevenue = uncappedRev;
+      }
+    }
+    if (requiredRevenue === null && offsiteRate > 0 && offsiteCap > 0) {
+      var capDen = 1 - Math.max(0, feeRate - offsiteRate) - targetMargin;
+      if (capDen > EPS) {
+        requiredRevenue = (fixedCosts + offsiteCap) / capDen;
+      }
+    }
+    if (requiredRevenue === null) {
+      return {
+        ok: false, value: null, raw: null, error: 'IMPOSSIBLE_MARGIN',
+        message: 'Impossible: fees and returns (' + (feeRate * 100).toFixed(1) + '%) plus target margin (' +
+          (targetMargin * 100).toFixed(1) + '%) reach 100% of revenue. No price can achieve this. Lower the target margin or the fee rate.'
+      };
+    }
+    var raw = requiredRevenue - shippingCharge;
+    if (raw <= 0) {
+      return { ok: true, value: 0, raw: raw, note: 'SHIPPING_COVERS', message: 'The shipping charge alone covers costs at this margin.' };
+    }
+    return { ok: true, value: ceilCents(raw), raw: raw };
+  }
+
+  // BreakEvenROAS = Revenue / ContributionBeforeAds. Never returns a negative or infinite ROAS.
+  function breakEvenROAS(revenue, contributionBeforeAds) {
+    if (!isNum(revenue) || !isNum(contributionBeforeAds) || revenue <= 0 || contributionBeforeAds <= EPS) {
+      return { ok: false, value: null, label: 'N/A (Loss)' };
+    }
+    var v = revenue / contributionBeforeAds;
+    return { ok: true, value: v, label: v.toFixed(2) + 'x' };
+  }
+
+  function unitEconomics(i) {
+    var price = i.price, shippingCharge = i.shippingCharge || 0;
+    var revenue = price + shippingCharge;
+    var offsiteRate = i.offsiteRate || 0, offsiteCap = i.offsiteCap || 0;
+    var variableRate = i.feeRate + i.returnRate;
+    var feeCost = (offsiteRate > 0 && offsiteCap > 0)
+      ? (revenue * Math.max(0, i.feeRate - offsiteRate) + Math.min(revenue * offsiteRate, offsiteCap))
+      : (revenue * i.feeRate);
+    var returnCost = revenue * i.returnRate;
+    var fixedBeforeAds = i.productCost + (i.packagingCost || 0) + i.shippingCost + i.fixedFee;
+    var adCost = i.adCost || 0;
+    var fixedCosts = fixedBeforeAds + adCost;
+    var contributionBeforeAds = revenue - feeCost - returnCost - fixedBeforeAds;
+    var contrib = contributionBeforeAds - adCost;
+    return {
+      price: price, shippingCharge: shippingCharge, revenue: revenue,
+      feeRate: i.feeRate, returnRate: i.returnRate, variableRate: variableRate,
+      feeCost: feeCost, returnCost: returnCost, fixedFee: i.fixedFee,
+      productCost: i.productCost, packagingCost: i.packagingCost || 0, shippingCost: i.shippingCost, adCost: adCost,
+      fixedBeforeAds: fixedBeforeAds, fixedCosts: fixedCosts,
+      totalCost: feeCost + returnCost + fixedCosts,
+      contributionBeforeAds: contributionBeforeAds,
+      contribution: contrib,
+      margin: revenue > EPS ? contrib / revenue : null,
+      breakEvenROAS: breakEvenROAS(revenue, contributionBeforeAds)
+    };
+  }
+
+  function classify(newContribution, newMargin, targetMargin) {
+    if (newContribution < -EPS) return 'Loss';
+    if (newMargin === null || newMargin < targetMargin - EPS) return 'Reprice';
+    return 'Keep';
+  }
+
+  // ---------- Scenario ----------
+  function normalizeScenario(input) {
+    var s = assign({}, DEFAULT_SCENARIO, input || {});
+    var errors = [];
+    var platform = PLATFORM_PRESETS[s.platform];
+    if (!platform) { errors.push('Unknown platform preset "' + s.platform + '".'); platform = PLATFORM_PRESETS.custom; }
+    var feeRate = platform.feeRate !== null ? platform.feeRate : Number(s.feeRate);
+    var fixedFee = platform.fixedFee !== null ? platform.fixedFee : Number(s.fixedFee);
+    if (!CARRIER_PRESETS[s.carrier]) errors.push('Unknown carrier preset "' + s.carrier + '".');
+    var out = {
+      platform: s.platform, feeRate: feeRate, fixedFee: fixedFee, offsiteRate: platform.offsiteRate || 0, offsiteCap: platform.offsiteCap || 0, carrier: s.carrier,
+      customPct: Number(s.customPct), extraFlat: Number(s.extraFlat), remoteShare: Number(s.remoteShare),
+      tariffRate: Number(s.tariffRate), returnRate: Number(s.returnRate), targetMargin: Number(s.targetMargin)
+    };
+    function check(name, v, min, max, label) {
+      if (!isNum(v)) errors.push(label + ' must be a number.');
+      else if (v < min - EPS || v > max + EPS) errors.push(label + ' must be between ' + min + ' and ' + max + '.');
+    }
+    check('feeRate', out.feeRate, 0, 0.95, 'Fee rate');
+    check('fixedFee', out.fixedFee, 0, 1000, 'Fixed fee per order');
+    check('customPct', out.customPct, -0.5, 2, 'Custom carrier increase');
+    check('extraFlat', out.extraFlat, 0, 1000, 'Flat surcharge per order');
+    check('remoteShare', out.remoteShare, 0, 1, 'Remote ZIP share');
+    check('tariffRate', out.tariffRate, 0, 5, 'Tariff');
+    check('returnRate', out.returnRate, 0, 0.95, 'Return rate');
+    check('targetMargin', out.targetMargin, 0, 0.95, 'Target margin');
+    out.variableRate = out.feeRate + out.returnRate;
+    out.impossible = isNum(out.variableRate) && isNum(out.targetMargin) && !(1 - out.variableRate - out.targetMargin > EPS);
+    return { ok: errors.length === 0, scenario: out, errors: errors };
+  }
+
+  function carrierIncreaseFor(rowCarrier, sc) {
+    var key = sc.carrier;
+    if (key === 'perRow') key = ({ UPS: 'ups', FEDEX: 'fedex', USPS: 'usps' })[rowCarrier] || 'custom';
+    var pct = key === 'custom' ? sc.customPct : CARRIER_PRESETS[key].pct;
+    var remoteFlat = key === 'fedex' ? sc.remoteShare * FEDEX_REMOTE_DELTA : 0;
+    return { key: key, pct: pct, flat: (sc.extraFlat || 0) + remoteFlat, remoteFlat: remoteFlat };
+  }
+
+  function newShippingCost(oldShipping, inc) {
+    // A product with no label cost (local pickup, digital, bundled elsewhere) gets no surcharge.
+    if (!(oldShipping > 0)) return 0;
+    return oldShipping * (1 + inc.pct) + inc.flat;
+  }
+
+  function analyzeRow(row, scenarioInput) {
+    var norm = scenarioInput && scenarioInput.variableRate !== undefined ? { scenario: scenarioInput } : normalizeScenario(scenarioInput);
+    var sc = norm.scenario;
+    var inc = carrierIncreaseFor(row.carrier || '', sc);
+    var shipCharge = row.customer_shipping_charge || 0;
+    var base = {
+      price: row.price, shippingCharge: shipCharge, packagingCost: row.packaging_cost || 0,
+      adCost: row.ad_cost_per_unit || 0, feeRate: sc.feeRate, fixedFee: sc.fixedFee, offsiteRate: sc.offsiteRate || 0, offsiteCap: sc.offsiteCap || 0, returnRate: sc.returnRate
+    };
+    var oldShip = row.shipping_cost, newShip = newShippingCost(oldShip, inc);
+    var oldProd = row.product_cost, newProd = oldProd * (1 + sc.tariffRate);
+    var before = unitEconomics(assign({}, base, { productCost: oldProd, shippingCost: oldShip }));
+    var after = unitEconomics(assign({}, base, { productCost: newProd, shippingCost: newShip }));
+    var req = requiredPrice({ fixedCosts: after.fixedCosts, feeRate: after.variableRate, targetMargin: sc.targetMargin, shippingCharge: shipCharge, offsiteRate: sc.offsiteRate || 0, offsiteCap: sc.offsiteCap || 0 });
+    var restore = (before.margin !== null && before.margin > 0)
+      ? requiredPrice({ fixedCosts: after.fixedCosts, feeRate: after.variableRate, targetMargin: before.margin, shippingCharge: shipCharge, offsiteRate: sc.offsiteRate || 0, offsiteCap: sc.offsiteCap || 0 })
+      : { ok: false, value: null, error: 'NO_PREVIOUS_MARGIN', message: 'This product was not profitable before the increase.' };
+    var action = classify(after.contribution, after.margin, sc.targetMargin);
+    var units = row.monthly_units || 0;
+    var priceIncrease = req.ok ? Math.max(0, req.value - row.price) : null;
+    return {
+      sku: row.sku, product_name: row.product_name, carrier: row.carrier || '', units: units,
+      carrierKey: inc.key, carrierPct: inc.pct, carrierFlat: inc.flat,
+      oldShipping: oldShip, newShipping: newShip, oldProductCost: oldProd, newProductCost: newProd,
+      before: before, after: after,
+      oldMargin: before.margin, newMargin: after.margin,
+      marginChange: (before.margin !== null && after.margin !== null) ? after.margin - before.margin : null,
+      contributionChange: after.contribution - before.contribution,
+      breakEvenROAS: after.breakEvenROAS,
+      required: req, restore: restore,
+      requiredPrice: req.ok ? req.value : null,
+      priceIncrease: priceIncrease,
+      action: action,
+      newlyLosing: before.contribution >= -EPS && after.contribution < -EPS,
+      monthlyOldContribution: before.contribution * units,
+      monthlyNewContribution: after.contribution * units,
+      monthlyContributionLost: (before.contribution - after.contribution) * units,
+      monthlyRevenue: before.revenue * units,
+      monthlyRevenueNeeded: (action !== 'Keep' && priceIncrease !== null) ? priceIncrease * units : 0
+    };
+  }
+
+  function analyzeCatalog(rows, scenarioInput) {
+    var norm = normalizeScenario(scenarioInput);
+    var sc = norm.scenario;
+    var results = [];
+    var k = { products: 0, newlyLosing: 0, requiringRepricing: 0, losses: 0, reprices: 0, keeps: 0, impossible: 0,
+              monthlyContributionLost: 0, monthlyRevenueNeeded: 0, monthlyRevenue: 0,
+              monthlyOldContribution: 0, monthlyNewContribution: 0 };
+    if (!norm.ok) return { ok: false, errors: norm.errors, scenario: sc, rows: [], kpis: k };
+    for (var i = 0; i < rows.length; i++) {
+      var r = analyzeRow(rows[i], sc);
+      results.push(r);
+      k.products++;
+      if (r.newlyLosing) k.newlyLosing++;
+      if (r.action === 'Loss') k.losses++;
+      else if (r.action === 'Reprice') k.reprices++;
+      else k.keeps++;
+      if (r.action !== 'Keep') k.requiringRepricing++;
+      if (!r.required.ok && r.required.error === 'IMPOSSIBLE_MARGIN') k.impossible++;
+      k.monthlyContributionLost += r.monthlyContributionLost;
+      k.monthlyRevenueNeeded += r.monthlyRevenueNeeded;
+      k.monthlyRevenue += r.monthlyRevenue;
+      k.monthlyOldContribution += r.monthlyOldContribution;
+      k.monthlyNewContribution += r.monthlyNewContribution;
+    }
+    return { ok: true, errors: [], scenario: sc, rows: results, kpis: k };
+  }
+
+  // ---------- CSV ----------
+  var SCHEMA = [
+    { key: 'sku',                      required: true,  type: 'text',   desc: 'Your unique product identifier. Kept exactly as written, including leading zeros (00412-MUG).' },
+    { key: 'product_name',             required: true,  type: 'text',   desc: 'Product title.' },
+    { key: 'price',                    required: true,  type: 'number', desc: 'Current item price the customer pays, before shipping. Must be greater than 0.' },
+    { key: 'customer_shipping_charge', required: false, type: 'number', desc: 'Shipping the customer pays per order. 0 or blank means free shipping.' },
+    { key: 'product_cost',             required: true,  type: 'number', desc: 'Your landed cost of goods per unit (materials, manufacturing, inbound freight). Enter 0 only if truly zero.' },
+    { key: 'packaging_cost',           required: false, type: 'number', desc: 'Box, mailer, filler, labels per order. Blank means 0.' },
+    { key: 'shipping_cost',            required: true,  type: 'number', desc: 'What you pay the carrier for the label today, per order. Enter 0 only if you never ship it.' },
+    { key: 'ad_cost_per_unit',         required: false, type: 'number', desc: 'Average ad spend per unit sold. Blank means 0.' },
+    { key: 'monthly_units',            required: true,  type: 'number', desc: 'Average units sold per month. Used for monthly totals.' },
+    { key: 'carrier',                  required: false, type: 'carrier', desc: 'UPS, FEDEX, USPS, OTHER or blank. Used only by the Per row carrier preset.' }
+  ];
+  var SCHEMA_KEYS = SCHEMA.map(function (c) { return c.key; });
+  var MAX_ROWS = 5000;
+
+  // RFC 4180 style parser: quoted fields, escaped quotes, commas and newlines inside quotes, CRLF/LF/CR, BOM.
+  function parseCSV(text) {
+    if (typeof text !== 'string') return { ok: false, records: [], error: 'No text to parse.' };
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var records = [], field = '', row = [], inQuotes = false, line = 1, rowStart = 1, i = 0, n = text.length, sawQuote = false;
+    function endField() { row.push({ v: field, q: sawQuote }); field = ''; sawQuote = false; }
+    function endRow() { endField(); records.push({ line: rowStart, cells: row.map(function (c) { return c.v; }), quoted: row.map(function (c) { return c.q; }) }); row = []; }
+    while (i < n) {
+      var ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+          inQuotes = false; i++; continue;
+        }
+        if (ch === '\r' && text[i + 1] === '\n') { field += '\n'; i += 2; line++; continue; }
+        if (ch === '\n' || ch === '\r') { field += '\n'; line++; i++; continue; }
+        field += ch; i++; continue;
+      }
+      if (ch === '"' && field.replace(/\s/g, '') === '') { inQuotes = true; sawQuote = true; field = ''; i++; continue; }
+      if (ch === ',') { endField(); i++; continue; }
+      if (ch === '\r' || ch === '\n') {
+        endRow();
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        i++; line++; rowStart = line; continue;
+      }
+      field += ch; i++;
+    }
+    if (inQuotes) return { ok: false, records: records, error: 'Unclosed quote starting on line ' + rowStart + '. Check for a stray " character in that row.' };
+    if (field !== '' || row.length > 0) endRow();
+    // Drop fully blank lines.
+    records = records.filter(function (r) { return !(r.cells.length === 1 && r.cells[0].trim() === ''); });
+    return { ok: true, records: records };
+  }
+
+  // Strict US number parser. Rejects anything ambiguous instead of guessing.
+  function parseNumber(raw, label) {
+    var s = (raw === undefined || raw === null) ? '' : String(raw).trim();
+    if (s === '') return { ok: true, empty: true, value: null };
+    var t = s.replace(/^\$\s*/, '').replace(/^USD\s*/i, '');
+    if (/^-/.test(t) || /^\(.*\)$/.test(t) || /^\$?-/.test(s)) {
+      return { ok: false, error: label + ' cannot be negative ("' + s + '").' };
+    }
+    if (/^(\d+|\d{1,3}(,\d{3})+)(\.\d+)?$/.test(t) || /^\.\d+$/.test(t)) {
+      var v = Number(t.replace(/,/g, ''));
+      if (isNum(v)) return { ok: true, empty: false, value: v };
+    }
+    if (/^\d+,\d{1,2}$/.test(t) || /^\d{1,3}(\.\d{3})+,\d+$/.test(t)) {
+      return { ok: false, error: 'Ambiguous number "' + s + '" in ' + label + '. Use a period for decimals (for example 12.50) and commas only as thousands separators (1,250.00).' };
+    }
+    if (/%$/.test(t)) return { ok: false, error: label + ' must be a plain amount, not a percentage ("' + s + '").' };
+    return { ok: false, error: 'Not a valid number in ' + label + ': "' + s + '". Use plain amounts like 12.50 or $1,250.00.' };
+  }
+
+  function normalizeHeader(h) {
+    return String(h).trim().toLowerCase().replace(/[\s\-]+/g, '_').replace(/[^a-z0-9_]/g, '');
+  }
+
+  function unwrapText(raw) {
+    var s = String(raw === undefined || raw === null ? '' : raw).trim();
+    // Excel "text formula" wrapper used to protect leading zeros: ="00412"
+    var m = /^="(.*)"$/.exec(s);
+    if (m) s = m[1];
+    return s;
+  }
+
+  function normalizeCarrier(raw) {
+    var s = String(raw || '').trim().toUpperCase().replace(/[\s.\-]/g, '');
+    if (s === '') return { ok: true, value: '' };
+    if (s === 'UPS') return { ok: true, value: 'UPS' };
+    if (s === 'FEDEX' || s === 'FEDEXGROUND' || s === 'FEDEXHOMEDELIVERY') return { ok: true, value: 'FEDEX' };
+    if (s === 'USPS' || s === 'POSTALSERVICE' || s === 'USPOSTALSERVICE') return { ok: true, value: 'USPS' };
+    if (s === 'OTHER') return { ok: true, value: 'OTHER' };
+    return { ok: false, error: 'Unknown carrier "' + String(raw).trim() + '". Use UPS, FEDEX, USPS, OTHER or leave blank.' };
+  }
+
+  // Validate a CSV catalog. existingSkus (optional) lets append mode reject SKUs already loaded.
+  function validateCatalogCSV(text, options) {
+    options = options || {};
+    var res = { ok: false, fatal: [], warnings: [], errors: [], valid: [], preview: [], totalRows: 0, columns: [] };
+    var parsed = parseCSV(text);
+    if (!parsed.ok) { res.fatal.push(parsed.error); return res; }
+    if (parsed.records.length === 0) { res.fatal.push('The file is empty. Download Import-Template.csv to see the expected columns.'); return res; }
+    var header = parsed.records[0].cells.map(normalizeHeader);
+    res.columns = header;
+    var index = {}, seen = {};
+    header.forEach(function (h, i) {
+      if (h === '') return;
+      if (seen[h]) res.fatal.push('Column "' + h + '" appears twice in the header row. Keep one.');
+      seen[h] = true;
+      if (SCHEMA_KEYS.indexOf(h) >= 0) index[h] = i;
+      else res.warnings.push('Column "' + parsed.records[0].cells[i].trim() + '" is not part of the schema and will be ignored.');
+    });
+    var missing = SCHEMA.filter(function (c) { return c.required && index[c.key] === undefined; }).map(function (c) { return c.key; });
+    if (missing.length) res.fatal.push('Missing required column' + (missing.length > 1 ? 's' : '') + ': ' + missing.join(', ') + '. The header row must use the names in Import-Template.csv.');
+    if (res.fatal.length) return res;
+    var dataRecords = parsed.records.slice(1);
+    res.totalRows = dataRecords.length;
+    if (dataRecords.length === 0) { res.fatal.push('The file has a header row but no product rows.'); return res; }
+    if (dataRecords.length > MAX_ROWS) { res.fatal.push('The file has ' + dataRecords.length + ' rows; the limit is ' + MAX_ROWS + '. Split it into smaller files.'); return res; }
+
+    var existing = {};
+    (options.existingSkus || []).forEach(function (s) { existing[s] = true; });
+    var skuLines = {};
+    var candidates = [];
+    dataRecords.forEach(function (rec) {
+      var rowErrors = [];
+      var cells = rec.cells;
+      if (cells.length > header.length) {
+        var extra = cells.slice(header.length).some(function (c) { return String(c).trim() !== ''; });
+        if (extra) rowErrors.push({ field: '(row)', message: 'Row has ' + cells.length + ' values but the header has ' + header.length + ' columns. A product name containing a comma must be wrapped in double quotes.' });
+      }
+      function cell(key) { return index[key] === undefined ? '' : (cells[index[key]] === undefined ? '' : cells[index[key]]); }
+      var obj = {};
+      var sku = unwrapText(cell('sku'));
+      if (sku === '') rowErrors.push({ field: 'sku', message: 'Missing sku. Every row needs a unique SKU.' });
+      else if (sku.length > 64) rowErrors.push({ field: 'sku', message: 'SKU is longer than 64 characters.' });
+      obj.sku = sku;
+      var name = unwrapText(cell('product_name'));
+      if (name === '') rowErrors.push({ field: 'product_name', message: 'Missing product_name.' });
+      obj.product_name = name;
+      SCHEMA.forEach(function (c) {
+        if (c.type !== 'number') return;
+        var p = parseNumber(cell(c.key), c.key);
+        if (!p.ok) { rowErrors.push({ field: c.key, message: p.error }); obj[c.key] = null; return; }
+        if (p.empty) {
+          if (c.required) rowErrors.push({ field: c.key, message: 'Missing ' + c.key + '. Enter the amount, or 0 if it is truly zero. Blank costs are never assumed to be zero.' });
+          obj[c.key] = c.required ? null : 0;
+          return;
+        }
+        obj[c.key] = p.value;
+      });
+      if (obj.price !== null && obj.price !== undefined && !(obj.price > 0)) rowErrors.push({ field: 'price', message: 'price must be greater than 0.' });
+      var car = normalizeCarrier(cell('carrier'));
+      if (!car.ok) rowErrors.push({ field: 'carrier', message: car.error });
+      obj.carrier = car.ok ? car.value : '';
+      if (sku !== '') {
+        if (existing[sku]) rowErrors.push({ field: 'sku', message: 'SKU "' + sku + '" is already in the loaded catalog. Use Replace mode or remove the duplicate.' });
+        (skuLines[sku] = skuLines[sku] || []).push(rec.line);
+      }
+      candidates.push({ line: rec.line, row: obj, errors: rowErrors });
+    });
+    candidates.forEach(function (c) {
+      var lines = skuLines[c.row.sku];
+      if (c.row.sku !== '' && lines && lines.length > 1) {
+        var others = lines.filter(function (l) { return l !== c.line; });
+        c.errors.push({ field: 'sku', message: 'Duplicate SKU "' + c.row.sku + '" also on line ' + others.join(', ') + '. SKUs must be unique; both rows are rejected until you fix one.' });
+      }
+      c.errors.forEach(function (e) { res.errors.push({ line: c.line, sku: c.row.sku, field: e.field, message: e.message }); });
+      res.preview.push({ line: c.line, row: c.row, ok: c.errors.length === 0, errors: c.errors });
+      if (c.errors.length === 0) res.valid.push(c.row);
+    });
+    res.ok = res.fatal.length === 0 && res.errors.length === 0;
+    return res;
+  }
+
+  function csvEscape(v, isText) {
+    if (v === null || v === undefined) return '';
+    var s = String(v);
+    // Spreadsheet formula injection guard for text cells. Looks past leading whitespace,
+    // BOM and zero width characters, which spreadsheets may ignore before a formula prefix.
+    if (isText && /^[\s\uFEFF\u200B\u200C\u200D\u2060\u00A0]*[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s) || (isText && /^\s|\s$/.test(s))) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function catalogToCSV(rows) {
+    var lines = [SCHEMA_KEYS.join(',')];
+    rows.forEach(function (r) {
+      lines.push(SCHEMA.map(function (c) {
+        var v = r[c.key];
+        if (c.type === 'number') return (v === null || v === undefined) ? '' : String(v);
+        return csvEscape(v, true);
+      }).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function fixed(v, d) { return (v === null || v === undefined || !isNum(v)) ? '' : v.toFixed(d); }
+
+  function advisoryCSV(analysis) {
+    var head = ['sku', 'product_name', 'action', 'current_price', 'customer_shipping_charge', 'old_shipping_cost', 'new_shipping_cost',
+      'old_product_cost', 'new_product_cost', 'old_contribution', 'new_contribution', 'old_margin_pct', 'new_margin_pct',
+      'break_even_roas', 'required_price', 'price_increase', 'price_to_restore_previous_margin', 'monthly_units',
+      'monthly_contribution_lost', 'monthly_revenue_needed', 'note'];
+    var lines = [head.join(',')];
+    analysis.rows.forEach(function (r) {
+      var note = !r.required.ok ? r.required.message : (r.action === 'Keep' ? 'Meets target margin.' : 'Advisory only. Review before changing store prices.');
+      lines.push([
+        csvEscape(r.sku, true), csvEscape(r.product_name, true), r.action,
+        fixed(r.before.price, 2), fixed(r.before.shippingCharge, 2), fixed(r.oldShipping, 2), fixed(r.newShipping, 2),
+        fixed(r.oldProductCost, 2), fixed(r.newProductCost, 2), fixed(r.before.contribution, 2), fixed(r.after.contribution, 2),
+        r.oldMargin === null ? '' : fixed(r.oldMargin * 100, 1), r.newMargin === null ? '' : fixed(r.newMargin * 100, 1),
+        r.breakEvenROAS.ok ? fixed(r.breakEvenROAS.value, 2) : 'N/A (Loss)',
+        r.required.ok ? fixed(r.required.value, 2) : 'IMPOSSIBLE',
+        r.priceIncrease === null ? '' : fixed(r.priceIncrease, 2),
+        r.restore.ok ? fixed(r.restore.value, 2) : '',
+        String(r.units), fixed(r.monthlyContributionLost, 2), fixed(r.monthlyRevenueNeeded, 2), csvEscape(note, true)
+      ].join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  // ---------- Sample catalog (also shipped as Worked-Example.csv) ----------
+  var SAMPLE_CATALOG = [
+    { sku: '00412-MUG',   product_name: 'Speckled Stoneware Mug, 14 oz',          price: 32.00, customer_shipping_charge: 0,    product_cost: 9.40,  packaging_cost: 1.85, shipping_cost: 9.10,  ad_cost_per_unit: 1.20, monthly_units: 140, carrier: 'USPS' },
+    { sku: '00413-MUG2',  product_name: 'Stoneware Mug Gift Set of 2',            price: 54.00, customer_shipping_charge: 0,    product_cost: 17.20, packaging_cost: 3.10, shipping_cost: 14.60, ad_cost_per_unit: 2.40, monthly_units: 65,  carrier: 'USPS' },
+    { sku: 'CND-SOY-08',  product_name: 'Hand Poured Soy Candle, 8 oz',           price: 24.00, customer_shipping_charge: 0,    product_cost: 5.30,  packaging_cost: 1.40, shipping_cost: 7.95,  ad_cost_per_unit: 0.90, monthly_units: 310, carrier: 'USPS' },
+    { sku: 'CND-TRIO',    product_name: 'Candle Trio Gift Box',                   price: 58.00, customer_shipping_charge: 0,    product_cost: 15.80, packaging_cost: 4.20, shipping_cost: 16.40, ad_cost_per_unit: 3.10, monthly_units: 48,  carrier: 'UPS' },
+    { sku: 'PRT-A3-01',   product_name: 'Botanical Art Print, A3',                price: 28.00, customer_shipping_charge: 0,    product_cost: 3.90,  packaging_cost: 2.60, shipping_cost: 6.20,  ad_cost_per_unit: 0.60, monthly_units: 220, carrier: 'USPS' },
+    { sku: 'PRT-FRM-16',  product_name: 'Framed Botanical Print, 16x20',          price: 96.00, customer_shipping_charge: 0,    product_cost: 33.50, packaging_cost: 7.80, shipping_cost: 34.40, ad_cost_per_unit: 6.50, monthly_units: 22,  carrier: 'FEDEX' },
+    { sku: 'BRD-WAL-L',   product_name: 'Walnut Cutting Board, Large',            price: 89.00, customer_shipping_charge: 0,    product_cost: 24.00, packaging_cost: 4.50, shipping_cost: 21.80, ad_cost_per_unit: 4.80, monthly_units: 37,  carrier: 'UPS' },
+    { sku: 'BRD-OIL-4',   product_name: 'Board Conditioning Oil, 4 oz',           price: 14.00, customer_shipping_charge: 4.95, product_cost: 2.60,  packaging_cost: 0.70, shipping_cost: 5.40,  ad_cost_per_unit: 0,    monthly_units: 160, carrier: 'USPS' },
+    { sku: '0077-TOTE',   product_name: 'Canvas Market Tote, Natural',            price: 26.00, customer_shipping_charge: 0,    product_cost: 6.10,  packaging_cost: 0.90, shipping_cost: 5.75,  ad_cost_per_unit: 0.80, monthly_units: 175, carrier: 'USPS' },
+    { sku: 'SET-PLNT-XL', product_name: 'Ceramic Planter with Saucer, XL',        price: 72.00, customer_shipping_charge: 0,    product_cost: 19.90, packaging_cost: 6.40, shipping_cost: 29.80, ad_cost_per_unit: 4.20, monthly_units: 29,  carrier: 'FEDEX' },
+    { sku: 'JWL-RING-S',  product_name: 'Sterling Stacking Ring',                 price: 38.00, customer_shipping_charge: 0,    product_cost: 7.90,  packaging_cost: 1.10, shipping_cost: 4.85,  ad_cost_per_unit: 1.50, monthly_units: 260, carrier: 'USPS' },
+    { sku: 'LMP-WOOD-01', product_name: 'Turned Wood Table Lamp',                 price: 148.00, customer_shipping_charge: 12.00, product_cost: 46.00, packaging_cost: 9.50, shipping_cost: 38.60, ad_cost_per_unit: 9.00, monthly_units: 14, carrier: 'UPS' }
+  ];
+
+  // Shopify edition sample: same products, heavier paid social ad cost per sale (typical for Shopify stores).
+  var SAMPLE_CATALOG_SHOPIFY = SAMPLE_CATALOG.map(function (r) {
+    return assign({}, r, { ad_cost_per_unit: Math.round((r.ad_cost_per_unit * 2 + r.price * 0.02) * 100) / 100 });
+  });
+
+  // ---------- Editions: one engine, different presets, sample and onboarding ----------
+  var EDITIONS = {
+    bundle:  { key: 'bundle',  label: 'Pro Edition: Etsy + Shopify', short: 'Pro', platforms: ['etsy', 'etsyOffsite', 'shopify', 'custom'],
+               defaults: { platform: 'etsy', feeRate: 0.095, fixedFee: 0.45 }, sample: 'etsy',
+               intro: 'Compare the same catalog under Etsy and Shopify fees in the platform comparison below the KPIs.' },
+    etsy:    { key: 'etsy',    label: 'Etsy Seller Edition', short: 'Etsy', platforms: ['etsy', 'etsyOffsite', 'custom'],
+               defaults: { platform: 'etsy', feeRate: 0.095, fixedFee: 0.45 }, sample: 'etsy',
+               intro: 'Etsy fees are preset (6.5% transaction, 3% + $0.25 processing, $0.20 listing). Compare Offsite Ads below the KPIs.' },
+    shopify: { key: 'shopify', label: 'Shopify Seller Edition', short: 'Shopify', platforms: ['shopify', 'custom'],
+               defaults: { platform: 'shopify', feeRate: 0.029, fixedFee: 0.30 }, sample: 'shopify',
+               intro: 'Shopify Payments 2.9% + $0.30 is preset. On another plan or gateway, pick Custom and enter your rate.' }
+  };
+  function editionConfig(key) { return EDITIONS[key] || EDITIONS.bundle; }
+  function sampleCatalogFor(key) { return editionConfig(key).sample === 'shopify' ? SAMPLE_CATALOG_SHOPIFY : SAMPLE_CATALOG; }
+  function defaultScenarioFor(key) { return assign({}, DEFAULT_SCENARIO, editionConfig(key).defaults); }
+
+  // Run the same catalog and carrier scenario under each platform fee preset.
+  function comparePlatforms(rows, scenarioInput, platformKeys) {
+    var out = [];
+    (platformKeys || ['etsy', 'etsyOffsite', 'shopify']).forEach(function (pk) {
+      if (!PLATFORM_PRESETS[pk] || pk === 'custom') return;
+      var sc = assign({}, scenarioInput, { platform: pk });
+      var a = analyzeCatalog(rows, sc);
+      out.push({ platform: pk, label: PLATFORM_PRESETS[pk].label, ok: a.ok, kpis: a.kpis, scenario: a.scenario });
+    });
+    return out;
+  }
+
+  var TEMPLATE_ROWS = [
+    { sku: '00412-MUG',  product_name: 'Example: Stoneware Mug (delete this row)',      price: 32.00, customer_shipping_charge: 0,    product_cost: 9.40, packaging_cost: 1.85, shipping_cost: 9.10, ad_cost_per_unit: 1.20, monthly_units: 140, carrier: 'USPS' },
+    { sku: 'BRD-OIL-4',  product_name: 'Example: Board Oil, customer pays shipping (delete this row)', price: 14.00, customer_shipping_charge: 4.95, product_cost: 2.60, packaging_cost: 0.70, shipping_cost: 5.40, ad_cost_per_unit: 0, monthly_units: 160, carrier: 'USPS' }
+  ];
+
+  // ---------- Display helpers ----------
+  function fmtMoney(v, opts) {
+    if (v === null || v === undefined || !isNum(v)) return 'N/A';
+    var neg = v < -0.004;
+    var a = Math.abs(v);
+    var digits = opts && opts.whole ? 0 : 2;
+    var s = a.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + s;
+  }
+  function fmtPct(v, digits) {
+    if (v === null || v === undefined || !isNum(v)) return 'N/A';
+    var d = digits === undefined ? 1 : digits;
+    var x = v * 100;
+    if (Math.abs(x) < Math.pow(10, -d) / 2) x = 0;
+    return x.toFixed(d) + '%';
+  }
+
+  var api = {
+    VERSION: VERSION, ASSUMPTIONS_DATE: ASSUMPTIONS_DATE, EPS: EPS,
+    UPS_2027_PCT: UPS_2027_PCT, FEDEX_2027_PCT: FEDEX_2027_PCT,
+    FEDEX_REMOTE_OLD: FEDEX_REMOTE_OLD, FEDEX_REMOTE_NEW: FEDEX_REMOTE_NEW, FEDEX_REMOTE_DELTA: FEDEX_REMOTE_DELTA,
+    USPS_BASE_PCT: USPS_BASE_PCT, USPS_OLD_SURCHARGE: USPS_OLD_SURCHARGE, USPS_NEW_SURCHARGE: USPS_NEW_SURCHARGE,
+    USPS_FUEL_INCREMENT: USPS_FUEL_INCREMENT, USPS_2027_PCT: USPS_2027_PCT,
+    CARRIER_PRESETS: CARRIER_PRESETS, PLATFORM_PRESETS: PLATFORM_PRESETS, DEFAULT_SCENARIO: DEFAULT_SCENARIO,
+    SCHEMA: SCHEMA, SCHEMA_KEYS: SCHEMA_KEYS, MAX_ROWS: MAX_ROWS,
+    SAMPLE_CATALOG: SAMPLE_CATALOG, SAMPLE_CATALOG_SHOPIFY: SAMPLE_CATALOG_SHOPIFY, TEMPLATE_ROWS: TEMPLATE_ROWS,
+    EDITIONS: EDITIONS, editionConfig: editionConfig, sampleCatalogFor: sampleCatalogFor, defaultScenarioFor: defaultScenarioFor,
+    comparePlatforms: comparePlatforms,
+    contribution: contribution, requiredPrice: requiredPrice, breakEvenROAS: breakEvenROAS,
+    unitEconomics: unitEconomics, classify: classify, normalizeScenario: normalizeScenario,
+    carrierIncreaseFor: carrierIncreaseFor, newShippingCost: newShippingCost,
+    analyzeRow: analyzeRow, analyzeCatalog: analyzeCatalog,
+    parseCSV: parseCSV, parseNumber: parseNumber, normalizeCarrier: normalizeCarrier,
+    validateCatalogCSV: validateCatalogCSV, catalogToCSV: catalogToCSV, advisoryCSV: advisoryCSV, csvEscape: csvEscape,
+    fmtMoney: fmtMoney, fmtPct: fmtPct, round2: round2, ceilCents: ceilCents
+  };
+  root.MarginEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+// ENGINE-END
+</script>
+<script>
+(function(){
+  "use strict";
+  var E = window.MarginEngine;
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+  var usd0 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var pct = function(v){ return v === null || !isFinite(v) ? "n/a" : (v*100).toFixed(1) + "%"; };
+
+  /* USPS trap */
+  var CORRECT = 1 + E.USPS_2027_PCT;                    // 1.0884
+  var WRONG = (1 + E.USPS_BASE_PCT) * (1 + E.USPS_NEW_SURCHARGE); // 1.1755
+  function trap(){
+    var c = +$("lbl").value, ok = c*CORRECT, bad = c*WRONG;
+    $("lbl-out").textContent = usd.format(c);
+    $("ok-v").textContent = usd.format(ok);
+    $("bad-v").textContent = usd.format(bad);
+    $("gap-v").textContent = usd.format(bad - ok);
+    $("ok-fill").style.width = (CORRECT/WRONG*100).toFixed(1) + "%";
+    $("bad-fill").style.width = "100%";
+  }
+  $("lbl").addEventListener("input", trap); trap();
+
+  /* Live demo on the real sample catalog */
+  var state = { platform:"etsy", carrier:"usps" };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function demo(){
+    var res = E.analyzeCatalog(E.SAMPLE_CATALOG, { platform: state.platform, carrier: state.carrier });
+    var k = res.kpis;
+    $("k-lose").textContent = k.newlyLosing;
+    $("k-lost").textContent = usd0.format(Math.round(k.monthlyContributionLost));
+    $("k-rep").textContent = k.requiringRepricing;
+    $("k-need").textContent = usd0.format(Math.round(k.monthlyRevenueNeeded));
+    var order = { Loss:0, Reprice:1, Keep:2 };
+    var rows = res.rows.slice().sort(function(a,b){ return (order[a.action]-order[b.action]) || ((a.newMargin||0)-(b.newMargin||0)); });
+    $("rows").innerHTML = rows.map(function(r){
+      var roas = r.breakEvenROAS && r.breakEvenROAS.label ? r.breakEvenROAS.label : "n/a";
+      var req = r.required.ok ? usd.format(r.required.value) : "Not reachable";
+      return "<tr><td class='sku'>" + esc(r.sku) + "</td><td class='p'>" + esc(r.product_name) + "</td>" +
+        "<td class='rt'>" + pct(r.oldMargin) + "</td><td class='rt" + (r.newMargin < r.oldMargin ? " down" : "") + "'>" + pct(r.newMargin) + "</td>" +
+        "<td class='rt'>" + esc(roas) + "</td><td class='rt'>" + req + "</td>" +
+        "<td><span class='badge-a " + r.action + "'>" + r.action + "</span></td></tr>";
+    }).join("");
+  }
+  function wire(segId, key){
+    var btns = document.querySelectorAll("#" + segId + " button");
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        state[key] = b.getAttribute("data-v");
+        btns.forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+        demo();
+      });
+    });
+  }
+  wire("seg-platform","platform"); wire("seg-carrier","carrier"); demo();
+
+  /* Dates */
+  function daysUntil(iso){ var p=iso.split("-"), d=new Date(+p[0],+p[1]-1,+p[2]); var t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
+  document.querySelectorAll(".dl").forEach(function(el){
+    var iso = el.getAttribute("data-date"), n = daysUntil(iso), c = el.querySelector(".count");
+    if (iso === "2027-02-01") { c.textContent = n > 0 ? "Plan it now" : "New rates are live"; return; }
+    if (n < 0) { c.textContent = "In effect"; c.classList.add("past"); }
+    else if (n === 0) { c.textContent = "Today"; c.classList.add("soon"); }
+    else { c.textContent = n + (n===1?" day":" days") + " away"; if (n <= 14) c.classList.add("soon"); }
+  });
+  var u = daysUntil("2027-01-17");
+  if ($("ribbon-count")) $("ribbon-count").textContent = u > 0 ? "(" + u + " days away)" : "";
+
+  /* Checkout guard */
+  var tt;
+  function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove("on"); }, 4200); }
+  document.querySelectorAll("[data-polar-checkout]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      if ((a.getAttribute("href")||"").indexOf("REPLACE_WITH") !== -1) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        toast("Checkout opens soon. (Site owner: paste the Polar.sh checkout link for " + a.getAttribute("data-tier") + ".)");
+      }
+    }, true);
+  });
+  $("yr").textContent = String(Math.max(2026, new Date().getFullYear()));
+})();
+</script>
+</body>
+</html>

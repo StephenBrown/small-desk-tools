@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Split Mileage Rate Guide (72.5¢ &amp; 76¢): 18,000 Mile Math &amp; Schedule C Line 9</title>
+<meta name="description" content="Worked USD guide for US 1099 freelancers and drivers: the midyear 2026 IRS split mileage rates (72.5 cents Jan to Jun, 76.0 cents Jul to Dec), how 18,000 miles on a flat rate sheet misses $315, and Schedule C Line 9 standard mileage vs actual car expenses.">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://StephenBrown.github.io/small-desk-tools/guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 Split Mileage Rate (72.5¢ &amp; 76¢): The $315 Missed Deduction &amp; Schedule C Line 9 Guide">
+<meta property="og:description" content="See the exact 18,000 mile ($315) math behind the July 1, 2026 IRS mileage jump from 72.5¢ to 76.0¢, compare Schedule C Line 9 vs actual vehicle expenses, and copy the date formula.">
+<meta property="og:url" content="https://StephenBrown.github.io/small-desk-tools/guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html">
+<meta property="og:image" content="https://StephenBrown.github.io/small-desk-tools/assets/schedule-c-og.png">
+<meta property="og:site_name" content="Small Desk Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"2026 Split Mileage Rate Guide (72.5¢ and 76.0¢): Worked 18,000 Mile Math and Schedule C Line 9 vs Actual Car Expenses","description":"Worked USD guide for US 1099 freelancers and drivers explaining the midyear 2026 IRS split mileage rates (72.5 cents H1 and 76.0 cents H2), the 18,000 mile $315 missed deduction calculation, and how to compare Schedule C Line 9 standard mileage against actual car expenses.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en-US","mainEntityOfPage":"https://StephenBrown.github.io/small-desk-tools/guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html","author":{"@type":"Organization","name":"Small Desk Tools"},"publisher":{"@type":"Organization","name":"Small Desk Tools"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are there two IRS business mileage rates for 2026?","acceptedAnswer":{"@type":"Answer","text":"IRS Notice 2026-10 set the initial 2026 standard business mileage rate at 72.5 cents per mile starting January 1, 2026. IRS Announcement 2026-11 raised the business rate by 3.5 cents to 76.0 cents per mile for business travel on or after July 1, 2026 through December 31, 2026."}},{"@type":"Question","name":"How does an 18,000 mile driver lose $315 on a flat rate 2026 spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"With 9,000 business miles from January 1 to June 30 ($6,525.00 at 72.5 cents) and 9,000 business miles from July 1 to December 31 ($6,840.00 at 76.0 cents), the true 2026 deduction is $13,365.00. A spreadsheet locked to 72.5 cents all year calculates 18,000 times $0.725 = $13,050.00, missing $315.00 of legal Schedule C Line 9 deduction."}},{"@type":"Question","name":"Where do 2026 split business miles go on Schedule C?","acceptedAnswer":{"@type":"Answer","text":"Your combined dollar deduction from both halves of 2026 goes on Schedule C, Part II, Line 9 (Car and truck expenses), along with business parking fees and highway tolls unless listed separately. You also complete Schedule C, Part IV (Lines 43 through 47b) with your vehicle in service date, business, commuting and personal miles, and written evidence answers."}},{"@type":"Question","name":"Can I deduct auto loan interest, parking and tolls on top of the standard mileage rate?","acceptedAnswer":{"@type":"Answer","text":"Yes, for the business portion. While the standard mileage rate replaces separate deductions for gas, oil, tires, insurance, repairs and depreciation, sole proprietors can still deduct business parking fees and tolls (excluding parking at a regular workplace), the business share of vehicle loan interest on Schedule C Line 16b, and the business share of state or local personal property vehicle taxes on Line 23."}},{"@type":"Question","name":"When must I choose between standard mileage and actual car expenses?","acceptedAnswer":{"@type":"Answer","text":"For a vehicle you own, you must choose the standard mileage rate in the very first year you place that car in service for business if you want the option to switch between standard mileage and actual expenses in future years. Claiming actual expenses or MACRS or Section 179 depreciation in year one locks that vehicle into actual expenses permanently. Leased vehicles that start on standard mileage must keep it for the whole lease."}},{"@type":"Question","name":"What spreadsheet formula splits 2026 H1 and H2 business miles automatically?","acceptedAnswer":{"@type":"Answer","text":"With the trip date in cell A2 and business miles in cell B2, use =IF(A2<DATE(2026,7,1), ROUND(B2*0.725,2), ROUND(B2*0.76,2)). It works in Microsoft Excel, Google Sheets, LibreOffice Calc and Apple Numbers without macros."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Small Desk Tools","item":"https://StephenBrown.github.io/small-desk-tools/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://StephenBrown.github.io/small-desk-tools/#guides"},{"@type":"ListItem","position":3,"name":"2026 Split Mileage Rate Guide (72.5¢ & 76¢)","item":"https://StephenBrown.github.io/small-desk-tools/guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html"}]}</script>
+<style>
+:root{
+  --navy:#141413;--navy-2:#1B4D3E;--ink:#141413;--slate:#4A4843;--muted:#4A4843;--line:#CFCAC0;--line-2:#CFCAC0;
+  --bg:#FAF8F3;--paper:#fff;--tint:#F2EFE6;--emerald:#1B4D3E;--emerald-soft:#F2EFE6;--emerald-line:#CFCAC0;
+  --amber:#8B261D;--amber-soft:#F2EFE6;--amber-line:#CFCAC0;--red:#8B261D;--red-soft:#F2EFE6;--red-line:#8B261D;
+  --serif:"Iowan Old Style","Charter","Georgia",ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  --r:12px;--shadow:0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #1B4D3E;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.nav{background:var(--paper);border-bottom:1px solid var(--line-2);position:sticky;top:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:16px;letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px;border-radius:0;background:var(--navy);display:grid;place-items:center;flex:none}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--slate);font-weight:600}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.pill{background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald-line);padding:6px 12px;border-radius:0}
+.crumbs{font-size:13.5px;color:var(--muted);padding:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--navy)}
+.hero{padding:20px 0 14px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--emerald)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);letter-spacing:-.01em;line-height:1.18}
+h1{font-size:clamp(30px,4.4vw,46px);margin:10px 0 14px;max-width:900px}
+h2{font-size:clamp(23px,3vw,30px);margin:44px 0 12px}
+h3{font-size:20px;margin:26px 0 8px}
+.lede{font-size:19px;color:var(--slate);max-width:790px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:7px 12px;font-size:13.8px;color:var(--slate)}
+.fact b{color:var(--navy);font-family:var(--mono);font-weight:700}
+.meta{font-size:13.5px;color:var(--muted);margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:38px;align-items:start;padding-bottom:44px}
+article{min-width:0}
+article p,article li{color:var(--slate)}
+article li{margin:7px 0}
+aside.toc{position:sticky;top:82px;display:grid;gap:16px}
+.toc-box{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:14.5px;box-shadow:none}
+.toc-box strong{display:block;color:var(--navy);margin-bottom:8px;font-size:15px}
+.toc-box ol{margin:0;padding-left:18px}
+.toc-box li{margin:6px 0}
+.toc-box a{text-decoration:none;color:var(--slate)}
+.toc-box a:hover{color:var(--navy)}
+.side-cta{background:var(--navy);color:#dbe4f0;border-radius:0;padding:18px 20px;font-size:14px}
+.side-cta .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B4D3E}
+.side-cta strong{display:block;font-family:var(--serif);color:#fff;font-size:19px;line-height:1.25;margin:6px 0 8px}
+.side-cta p{margin:0 0 14px;color:#cbd5e1;font-size:13.8px;line-height:1.5}
+.side-cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:0;font-size:14px;margin-top:8px}
+.side-cta a.s-pri{background:#1B4D3E;color:#06281e}
+.side-cta a.s-sec{border:1px solid #475569;color:#fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:22px;box-shadow:none;margin:22px 0}
+.ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.ledger-head h3{margin:0}
+.ledger-tag{font:700 12px/1 var(--mono);color:var(--emerald);background:var(--emerald-soft);border:1px solid var(--emerald-line);padding:5px 9px;border-radius:0}
+.callout{border-left:4px solid var(--emerald);background:var(--emerald-soft);padding:14px 18px;border-radius:0;margin:20px 0;color:var(--ink)}
+.callout.warn{border-color:var(--amber);background:var(--amber-soft)}
+.callout.bad{border-color:var(--red);background:var(--red-soft)}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:0;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--navy);font-weight:700;font-size:13.5px}
+td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.tot td{background:var(--tint);font-weight:700;color:var(--navy)}
+tr.hi td{background:var(--emerald-soft);font-weight:700;color:#064e3b}
+tr.warnrow td{background:var(--amber-soft);font-weight:700;color:#78350f}
+tr.badrow td{background:var(--red-soft);font-weight:700;color:#7f1d1d}
+pre,code{font-family:var(--mono)}
+code{background:var(--tint);padding:2px 6px;border-radius:0;font-size:.9em;overflow-wrap:anywhere}
+.code{position:relative;background:#141413;color:#e2e8f0;border-radius:0;padding:16px 18px;margin:14px 0;overflow-x:auto;font-size:14px}
+.code pre{margin:0;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:#1e293b;color:#e2e8f0;border:1px solid #4A4843;border-radius:0;font:600 12.5px var(--sans);padding:5px 10px;cursor:pointer}
+.copy:hover{background:#4A4843}
+.calc h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--slate);margin-bottom:5px}
+input[type=number],select{width:100%;font:inherit;font-family:var(--mono);font-size:16px;padding:10px 12px;border:1px solid var(--line-2);border-radius:0;background:#fff;color:var(--ink)}
+select{font-family:var(--sans);font-size:15px}
+input:focus,select:focus{outline:2px solid var(--emerald-line);border-color:var(--emerald)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--tint);border-radius:0;padding:14px;border:1px solid var(--line)}
+.kpi span{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-size:23px;color:var(--navy);margin-top:4px;font-family:var(--serif);font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.kpi.good{background:var(--emerald-soft);border-color:var(--emerald-line)}.kpi.good b{color:var(--emerald)}
+.kpi.warn{background:var(--amber-soft);border-color:var(--amber-line)}.kpi.warn b{color:var(--amber)}
+.kpi.bad{background:var(--red-soft);border-color:var(--red-line)}.kpi.bad b{color:var(--red)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.cta{background:var(--navy);color:#fff;border-radius:0;padding:28px;margin:36px 0}
+.cta .eyebrow{color:#1B4D3E}
+.cta h2{color:#fff;margin:8px 0 10px}
+.cta p{color:#cbd5e1;margin:0 0 14px}
+.cta .fine{font-size:13px;color:#4A4843;margin:12px 0 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;padding:13px 18px;border-radius:0;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.primary{background:#1B4D3E;color:#06281e}
+.btn.primary:hover{background:#1B4D3E}
+.btn.ghost{border:1px solid #4A4843;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+details{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:10px 0 0}
+.disclaimer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--slate);margin-right:14px;text-decoration:none}
+footer a:hover{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:22px;transform:none;opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:0;font-size:14px;transition:all .2s;z-index:50;pointer-events:none;max-width:92vw}
+.toast.on{opacity:1;transform:none}
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr}
+  aside.toc{position:static;order:-1}
+  .side-cta{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav-links{gap:10px;font-size:13.5px}
+  .card{padding:16px}
+  .cta{padding:20px}
+  .btns .btn{flex:1 1 100%;text-align:center}
+}
+@media print{.nav,aside.toc,.cta,.btns,footer,.copy,.toast{display:none!important}body{background:#fff;font-size:11.5pt}.card{box-shadow:none}.layout{display:block}}
+</style>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}</style>
+<style id="sdt-ledger">/* Small Desk Tools ledger overrides for subpages and guides (DESIGN-SDT.md) */
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#FAF8F3; --sheet:#FFFFFF; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-2:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#1B4D3E;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --red:#8B261D; --red-soft:#F2EFE6;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r:0px; --shadow:none;
+}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0}
+a{color:var(--green)}
+a:hover{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+section.card{padding:0;border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.eyebrow,.kicker{font:600 12.5px/1.3 var(--mono);color:var(--graphite);text-transform:none;font-variant:small-caps;letter-spacing:.05em}
+.lrow .k,.lines .ln .k,.ltotal .k{font-family:var(--sans);font-variant:normal;letter-spacing:0;font-size:15px;color:var(--ink)}
+.lrow .k small,.lines .ln .k small{font-family:var(--mono);font-size:12px;color:var(--graphite)}
+.lede,.lead{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:66ch}
+p{max-width:66ch}
+.hero{background:var(--paper);padding:42px 0 38px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:0;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lede{max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.fact{background:transparent;border:0;border-left:2px solid var(--rule);padding:2px 0 2px 10px;border-radius:0;font-size:14.5px;color:var(--graphite)}
+.fact b{font-family:var(--mono);color:var(--ink)}
+.crumbs{font:13.5px/1.4 var(--mono);color:var(--graphite);margin:0 0 12px}
+.crumbs a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--rule)}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* Square ink buttons everywhere */
+.btn,.buy,.pbtn,.copy,.seg button,.tab{border-radius:0;box-shadow:none;transition:none}
+.btn,.buy{display:inline-block;font:600 15.5px/1.1 var(--sans);padding:13px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover,.buy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-primary,.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-primary:hover,.btn.primary:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-navy{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-navy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover,.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:none}
+
+/* Inputs: 2px max radius, ledger paper field */
+input[type=text],input[type=number],input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  border-radius:2px;border:1px solid var(--rule);border-bottom:1px solid var(--ink);background:var(--sheet);color:var(--ink)
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.inp.money::before,.inp.mi::after,.inp.pct::after,.inp.usd::before{
+  top:0;bottom:0;display:flex;align-items:center;transform:none
+}
+
+/* Cards, sheets, panels: hairline rules, zero shadows, zero corners */
+.card,.box,.ledger,.window,.step,.plan,.trust,.netproof,.paid,.cta,.cta-box,.callout,.compare-wrap,.dl-grid,.proof,.kcard,.kpi,.faq details,.toc,.side-card,.side-box,.code,.formula,.calc-card,.alert,.disclaimer{
+  border-radius:0;box-shadow:none;background:var(--sheet);border-color:var(--rule)
+}
+.ledger,.compare-wrap,.card,.calc-card,.window{border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.ledger-top,.chrome,.fbar,.sheet-tabs,.card-h,.box-h{background:var(--wash);border-color:var(--rule)}
+.chrome i{display:none}
+.chrome .file{margin-left:0}
+.seg{background:var(--wash);border:1px solid var(--rule);border-radius:0;padding:3px}
+.seg button{color:var(--graphite)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.ltotal{background:var(--wash);border:0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);border-radius:0}
+.ltotal .k,.ltotal .v{color:var(--ink)}
+.ledger.is-bad .ltotal{background:var(--wash);border-top:1px solid var(--crimson);border-bottom:3px double var(--crimson)}
+.ledger.is-bad .ltotal .k,.ledger.is-bad .ltotal .v{color:var(--crimson)}
+.lwarn,.alert{background:var(--wash);border:0;border-left:3px solid var(--crimson);color:var(--crimson);border-radius:0}
+.lok{background:var(--wash);border:0;border-left:3px solid var(--green);color:var(--ink);border-radius:0}
+.sq-mark{display:inline-block;width:7px;height:7px;background:var(--green);flex:none;margin-top:7px}
+.assure li{align-items:flex-start}
+.assure .sq-mark{margin-top:8px}
+
+/* Deadlines strip: flat ruled table-like row, no negative float */
+.deadlines{padding:28px 0;margin-top:0;border-bottom:1px solid var(--rule)}
+.dl-grid{transform:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--sheet)}
+.dl{border-right:1px solid var(--rule-soft);padding:16px 18px}
+.dl .date{font-family:var(--mono);color:var(--crimson);letter-spacing:.04em}
+.dl .what{font-family:var(--serif);color:var(--ink);font-size:17.5px}
+.dl .count{font-family:var(--mono);color:var(--graphite);font-weight:600}
+.dl .count.soon{color:var(--crimson)}
+
+/* Tabs */
+.tab{border:1px solid var(--rule);background:var(--sheet);color:var(--graphite);padding:11px 16px}
+.tab .n{border-radius:0;border-color:var(--rule);color:var(--graphite)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] .n{color:var(--paper);border-color:var(--rule)}
+.side{background:var(--wash)}
+.side div{border-radius:0}
+.side div.on{background:var(--sheet);border-left:3px solid var(--green);color:var(--ink);box-shadow:none}
+.chip,.line,.pbtn{border-radius:0;background:var(--wash);color:var(--ink);border:1px solid var(--rule)}
+.chip.ok,.line.m{background:var(--wash);color:var(--green);border-color:var(--green)}
+.pbtn:hover,.pbtn[aria-pressed="true"],.pbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Sheet & paper previews */
+.paper-stage{background:var(--wash);border:1px solid var(--rule)}
+.paper{border:1px solid var(--ink);background:var(--sheet)}
+.paper .ph{border-bottom:3px double var(--ink)}
+table.grid tr.hdr td{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.grid tr.split td{background:var(--wash);color:var(--crimson)}
+table.grid tr.tot td{background:var(--wash);color:var(--ink);border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+table.grid td.sel{outline:2px solid var(--green);background:var(--paper)}
+
+/* Comparison table: plain ledger columns, text indicators instead of emoji circles */
+table.cmp{border-collapse:collapse}
+table.cmp thead th{background:var(--wash);border-bottom:1px solid var(--ink);color:var(--graphite)}
+table.cmp .us{background:var(--paper);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+table.cmp thead .us{border-top:2px solid var(--green)}
+table.cmp tbody tr:last-child .us{border-bottom:2px solid var(--green)}
+table.cmp .y::before,table.cmp .n::before,table.cmp .w::before,
+.y::before,.n::before,.w::before{
+  width:auto;height:auto;border-radius:0;padding:2px 5px;font:600 11px/1.1 var(--mono);
+  text-transform:uppercase;letter-spacing:.05em;background:transparent;margin-top:2px
+}
+table.cmp .y::before,.y::before{content:"Yes";color:var(--green);border:1px solid var(--green)}
+table.cmp .n::before,.n::before{content:"No";color:var(--crimson);border:1px solid var(--crimson)}
+table.cmp .w::before,.w::before{content:"Note";color:var(--graphite);border:1px solid var(--rule)}
+
+/* Pricing plans & CTA bands: warm paper ledger panels instead of dark navy slabs */
+.pricing{background:var(--paper)}
+.plan{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:28px}
+.plan.pro{border:1px solid var(--ink);border-top:3px solid var(--green)}
+.plan .tag{border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);letter-spacing:.06em;top:-12px}
+.price .amt{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plan .once{color:var(--green)}
+.calc-band{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:34px}
+.calc-band h2,.calc-band p{color:var(--ink)}
+.calc-band .eyebrow{color:var(--graphite)}
+.calc-band .mini{background:var(--sheet);border:1px solid var(--ink);color:var(--ink);border-radius:0}
+.calc-band .mini div{border-bottom:1px solid var(--rule-soft)}
+.calc-band .mini div:last-of-type{color:var(--green)}
+.trust .ic{display:none}
+.trust,.step{border:0;border-top:2px solid var(--ink);background:var(--sheet);padding:20px 22px}
+.step .k{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-radius:0}
+.netproof{border:1px solid var(--rule);border-left:3px solid var(--green);background:var(--sheet)}
+.netproof code{background:var(--wash);border-radius:0}
+
+/* Calculators: Q4 header & Margin Rescue outputs in ledger style */
+.q4{background:var(--wash);color:var(--ink);border-bottom:3px double var(--ink);padding:22px}
+.q4 .l{color:var(--graphite);font-family:var(--mono)}
+.q4 .v{color:var(--crimson);font-family:var(--mono)}
+.q4 .s{color:var(--graphite)}
+.q4 .s b,.q4 b{color:var(--ink);font-family:var(--mono)}
+.q4 .due{display:inline-block;margin-top:10px;border:1px solid var(--crimson);color:var(--crimson);background:transparent;padding:4px 8px;border-radius:0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lines .ln{border-bottom:1px solid var(--rule-soft)}
+.lines .ln.hl{background:var(--wash)}
+.lines .ln.big{border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.split-bar{border-radius:0;background:var(--rule-soft)}
+.split-bar .a{background:var(--graphite)}
+.split-bar .b{background:var(--green)}
+.paid{border:1px solid var(--ink);border-left:4px solid var(--green);background:var(--sheet);padding:22px}
+.paid img{border:1px solid var(--rule);border-radius:0}
+.disclaimer{border:1px solid var(--rule);border-left:3px solid var(--crimson);background:var(--wash);color:var(--graphite);padding:16px 18px}
+.faq details{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;margin-bottom:-1px}
+.faq .disclaim{background:var(--wash);border-left:3px solid var(--crimson)}
+.final{text-align:left;padding:48px 0}
+.final h2,.final p{margin-left:0;margin-right:0}
+.toast{border-radius:0;background:var(--ink);color:var(--paper)}
+
+/* Guides & embedded interactive worksheets */
+.guide-grid,.layout,.shell,.article-grid{gap:36px}
+article table,.t-wrap table,.tbl table,table.data,table.ledger-t,table.rates{border-collapse:collapse;background:var(--sheet);border-top:1px solid var(--ink)}
+article th,article td{border-bottom:1px solid var(--rule-soft)}
+article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px solid var(--ink);font:600 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.callout,.note-box,.warn-box,.tip-box{background:var(--wash);border:0;border-left:3px solid var(--green);padding:14px 16px}
+.callout.warn,.warn-box{border-left-color:var(--crimson)}
+.cta,.cta-box{background:var(--wash);border:1px solid var(--ink);border-top:3px double var(--ink);padding:24px}
+.code{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--ink)}
+.code pre,.formula{background:var(--wash);color:var(--ink);border:1px solid var(--rule);font-family:var(--mono)}
+.mbar{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);border-radius:0;box-shadow:none}
+.mbar a{color:var(--paper)}
+.usps{background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:20px}
+.proof{border:1px solid var(--rule);padding:14px}
+.proof.ok{border-left:3px solid var(--green)}
+.proof.bad{border-left:3px solid var(--crimson)}
+.proof .pv{font-family:var(--mono);color:var(--ink)}
+.proof.ok .pv{color:var(--green)}
+.proof.bad .pv{color:var(--crimson)}
+.kcard{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:14px}
+.kcard.ok,.kcard.good{border-top-color:var(--green)}
+.kcard.bad,.kcard.warn{border-top-color:var(--crimson)}
+.kcard .kv,.kcard .val{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.status-loss,.neg,.bad-v{color:var(--crimson)}
+.status-keep,.pos,.good-v{color:var(--green)}
+.status-reprice{color:var(--graphite)}
+.badge,.pill,.tag{border-radius:0}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:32px 0}
+}</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="../">Small Desk Tools</a>
+    <span class="folio">Reading room · US Schedule C · 72.5¢ and 76.0¢ worked ledger</span>
+    <nav aria-label="Primary">
+      <a href="../schedule-c/free-calculator.html">Q4 worksheet</a>
+      <a href="../schedule-c/">Schedule C workbook</a>
+      <a href="../#guides">All guides</a>
+      <a href="../">Catalogue</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Small Desk Tools</a> / <a href="../index.html#guides">Guides</a> / 2026 Split Mileage &amp; Schedule C Line 9</div>
+  <section class="hero">
+    <div class="eyebrow">US 1099 Freelancers &amp; Drivers · USD ($) · IRS Schedule C</div>
+    <h1>2026 Split Mileage Rate Guide (72.5¢ &amp; 76.0¢): Worked 18,000 Mile Math and Schedule C Line 9 vs Actual Car Expenses</h1>
+    <p class="lede">Because the IRS raised the 2026 standard business mileage rate on July 1 from 72.5 cents to 76.0 cents per mile, any bookkeeping spreadsheet with a single rate cell gets your 2026 Schedule C wrong. On 18,000 business miles split across the year, an unpatched 72.5¢ sheet leaves $315.00 of legal deduction off Line 9.</p>
+    <div class="facts">
+      <span class="fact">H1 (Jan 1 to Jun 30, 2026): <b>72.5¢/mi</b></span>
+      <span class="fact">H2 (Jul 1 to Dec 31, 2026): <b>76.0¢/mi</b></span>
+      <span class="fact">18,000 mi flat 72.5¢ gap: <b>$315.00 missed</b></span>
+      <span class="fact">Form line: <b>Schedule C Line 9 + Part IV</b></span>
+    </div>
+    <p class="meta">Published December 24, 2026 by Small Desk Tools · Covers the 2026 US tax year (Q4 estimate due Jan 15, 2027; Form 1040 due Apr 15, 2027) · Zero cookies or trackers.</p>
+  </section>
+
+  <div class="layout">
+    <article>
+
+      <h2 id="split-rates">Why 2026 has two IRS business mileage rates (72.5¢ H1 and 76.0¢ H2)</h2>
+      <p>In a normal tax year, sole proprietors and 1099 drivers multiply total annual business miles by one IRS rate and enter the result on Schedule C, Line 9. Tax year 2026 is one of the rare midyear adjustment years.</p>
+      <p><strong>IRS Notice 2026-10</strong> set the opening 2026 business standard mileage rate at <strong>72.5 cents per mile</strong> starting January 1, 2026. Halfway through the year, <strong>IRS Announcement 2026-11</strong> modified Notice 2026-10 and increased the business rate by <strong>3.5 cents per mile</strong> to <strong>76.0 cents per mile</strong> for miles driven on or after July 1, 2026.</p>
+
+      <div class="tablewrap"><table>
+        <thead>
+          <tr>
+            <th>2026 IRS mileage category</th>
+            <th class="r">H1: Jan 1 to Jun 30, 2026</th>
+            <th class="r">H2: Jul 1 to Dec 31, 2026</th>
+            <th class="r">Midyear change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td><strong>Business (Schedule C Line 9)</strong></td>
+            <td class="r">72.5¢ ($0.725)</td>
+            <td class="r">76.0¢ ($0.760)</td>
+            <td class="r">+3.5¢/mi</td>
+          </tr>
+          <tr>
+            <td>Medical &amp; active duty Armed Forces moving</td>
+            <td class="r">20.5¢ ($0.205)</td>
+            <td class="r">23.5¢ ($0.235)</td>
+            <td class="r">+3.0¢/mi</td>
+          </tr>
+          <tr>
+            <td>Charitable service (fixed by statute)</td>
+            <td class="r">14.0¢ ($0.140)</td>
+            <td class="r">14.0¢ ($0.140)</td>
+            <td class="r">$0.00</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="note">Source: IRS Notice 2026-10 and IRS Announcement 2026-11. Confirm current publications on irs.gov before filing. The date the vehicle actually traveled controls which rate applies, not the date you received a client payout or typed the trip into your log.</p>
+
+      <h2 id="worked-18000">The worked 18,000 mile math: how a flat 72.5¢ sheet misses $315.00</h2>
+      <p>Most downloadable bookkeeping templates store a single mileage rate in a settings cell (for example, <code>$0.725</code>) and multiply every row in the mileage tab by that single cell. Unless you rebuild the formula to inspect each trip date against <strong>July 1, 2026</strong>, every second half mile loses 3.5 cents.</p>
+      <p>Here is the exact dollar comparison for a 1099 courier, rideshare driver, mobile notary, real estate photographer or field technician logging <strong>18,000 business miles</strong> in 2026 (9,000 miles from January through June and 9,000 miles from July through December):</p>
+
+      <div class="card">
+        <div class="ledger-head">
+          <h3>Worked 18,000 mile Schedule C Line 9 audit</h3>
+          <span class="ledger-tag">9,000 mi H1 + 9,000 mi H2</span>
+        </div>
+        <div class="tablewrap" style="margin:0"><table>
+          <thead>
+            <tr>
+              <th>Calculation method</th>
+              <th>Arithmetic</th>
+              <th class="r">Line 9 deduction</th>
+              <th class="r">Error vs IRS rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>H1 business travel (Jan 1 to Jun 30, 2026)</td>
+              <td>9,000 miles × $0.725</td>
+              <td class="r">$6,525.00</td>
+              <td class="r">Exact H1</td>
+            </tr>
+            <tr>
+              <td>H2 business travel (Jul 1 to Dec 31, 2026)</td>
+              <td>9,000 miles × $0.760</td>
+              <td class="r">$6,840.00</td>
+              <td class="r">Exact H2</td>
+            </tr>
+            <tr class="hi">
+              <td><strong>Correct 2026 split mileage total</strong></td>
+              <td><strong>$6,525.00 + $6,840.00 (18,000 miles)</strong></td>
+              <td class="r"><strong>$13,365.00</strong></td>
+              <td class="r"><strong>$0.00 (Exact)</strong></td>
+            </tr>
+            <tr class="warnrow">
+              <td>Unpatched January spreadsheet (flat 72.5¢)</td>
+              <td>18,000 miles × $0.725</td>
+              <td class="r">$13,050.00</td>
+              <td class="r">−$315.00 missed</td>
+            </tr>
+            <tr class="badrow">
+              <td>Overwritten rate cell (flat 76.0¢ all year)</td>
+              <td>18,000 miles × $0.760</td>
+              <td class="r">$13,680.00</td>
+              <td class="r">+$315.00 overstated</td>
+            </tr>
+          </tbody>
+        </table></div>
+        <p class="note"><strong>What $315.00 of missed Schedule C deduction actually costs in cash tax:</strong> Schedule C net profit flows to both federal income tax and self employment tax (15.3% on 92.35% of net Schedule C earnings, or 14.13% below the Social Security wage cap). For a 1099 earner in the 22% federal bracket (plus state income tax where applicable), missing $315.00 on Line 9 typically adds roughly <strong>$100 to $115+ in unnecessary tax</strong>, more than eight times the cost of a date aware organizer.</p>
+      </div>
+
+      <p>If your work peaks in the second half of the year (holiday parcel delivery, Q3/Q4 craft markets, autumn real estate photography or fourth quarter consulting travel), the flat 72.5¢ penalty gets even bigger because more than half your miles belong at 76.0¢:</p>
+
+      <div class="tablewrap"><table>
+        <thead>
+          <tr>
+            <th>1099 driver or freelancer profile</th>
+            <th class="r">H1 miles (72.5¢)</th>
+            <th class="r">H2 miles (76.0¢)</th>
+            <th class="r">True 2026 deduction</th>
+            <th class="r">Flat 72.5¢ misses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Part time consultant (6,000 mi even)</td>
+            <td class="r">3,000</td>
+            <td class="r">3,000</td>
+            <td class="r">$4,455.00</td>
+            <td class="r">$105.00</td>
+          </tr>
+          <tr>
+            <td>Mobile service tech (12,000 mi even)</td>
+            <td class="r">6,000</td>
+            <td class="r">6,000</td>
+            <td class="r">$8,910.00</td>
+            <td class="r">$210.00</td>
+          </tr>
+          <tr class="hi">
+            <td><strong>Steady 1099 driver (18,000 mi even)</strong></td>
+            <td class="r">9,000</td>
+            <td class="r">9,000</td>
+            <td class="r">$13,365.00</td>
+            <td class="r"><strong>$315.00</strong></td>
+          </tr>
+          <tr>
+            <td>Q3/Q4 seasonal courier (18,000 mi H2 heavy)</td>
+            <td class="r">6,000</td>
+            <td class="r">12,000</td>
+            <td class="r">$13,470.00</td>
+            <td class="r">$420.00</td>
+          </tr>
+          <tr>
+            <td>Full time delivery / rideshare (28,000 mi even)</td>
+            <td class="r">14,000</td>
+            <td class="r">14,000</td>
+            <td class="r">$20,790.00</td>
+            <td class="r">$490.00</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <p>To combine your H1 and H2 miles with your full 1099 income, self employment tax and January 15, 2027 Q4 estimated payment, run our <a href="../schedule-c/free-calculator.html"><strong>free 2026 Split Mileage &amp; Q4 1099 Calculator</strong></a> (part of the <a href="../schedule-c/"><code>/schedule-c/</code> Tax Organizer suite</a>).</p>
+
+      <h2 id="line9-vs-actual">Schedule C Line 9 standard mileage vs actual car expenses</h2>
+      <p>Every sole proprietor deducting business vehicle use on <strong>Schedule C, Part II, Line 9</strong> chooses between two IRS methods: the <strong>standard mileage rate</strong> (72.5¢ H1 / 76.0¢ H2 in 2026) or <strong>actual vehicle expenses</strong> multiplied by your business use percentage.</p>
+
+      <div class="tablewrap"><table>
+        <thead>
+          <tr>
+            <th>Expense or rule</th>
+            <th>Standard mileage method (72.5¢ / 76.0¢)</th>
+            <th>Actual car expense method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gas, EV charging, oil, tires &amp; repairs</strong></td>
+            <td>Built into the per mile rate (do not deduct separately)</td>
+            <td>Deduct business % of actual receipts</td>
+          </tr>
+          <tr>
+            <td><strong>Auto insurance, registration &amp; license</strong></td>
+            <td>Built into the per mile rate</td>
+            <td>Deduct business % of actual payments</td>
+          </tr>
+          <tr>
+            <td><strong>Depreciation or lease payments</strong></td>
+            <td>Depreciation allowance is built into the rate</td>
+            <td>Business % of MACRS / Sec. 179 caps or lease payments</td>
+          </tr>
+          <tr>
+            <td><strong>Business parking fees &amp; highway tolls</strong></td>
+            <td><strong>Separately deductible</strong> (100% of business trips)</td>
+            <td><strong>Separately deductible</strong> (100% of business trips)</td>
+          </tr>
+          <tr>
+            <td><strong>Auto loan interest &amp; vehicle property tax</strong></td>
+            <td>Business % allowed on <strong>Line 16b</strong> (interest) &amp; <strong>Line 23</strong> (tax)</td>
+            <td>Business % allowed on <strong>Line 16b</strong> &amp; <strong>Line 23</strong></td>
+          </tr>
+          <tr>
+            <td><strong>First year election rule (owned vehicle)</strong></td>
+            <td><strong>Preserves choice:</strong> using standard rate in Year 1 lets you switch in later years</td>
+            <td><strong>Permanent lock:</strong> claiming actuals in Year 1 blocks standard mileage for life of car</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <div class="card">
+        <div class="ledger-head">
+          <h3>Worked side by side: 18,000 business miles on a fuel efficient hybrid (80% business use)</h3>
+          <span class="ledger-tag">18,000 biz / 22,500 total mi</span>
+        </div>
+        <p style="margin-top:0">Suppose our 18,000 mile driver puts 22,500 total miles on a reliable used hybrid crossover during 2026 (<strong>80.0% business use</strong>), spending $2,475 on fuel, $1,950 on insurance, $1,225 on tires and maintenance, $250 on registration, plus $5,900 in annual depreciation ($11,800 total vehicle operating cost), alongside $340 of airport and client parking tolls:</p>
+        <div class="tablewrap" style="margin:0"><table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th class="r">2026 Standard split mileage</th>
+              <th class="r">2026 Actual expense method (80%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base vehicle deduction (Line 9)</td>
+              <td class="r">$13,365.00</td>
+              <td class="r">$9,440.00</td>
+            </tr>
+            <tr>
+              <td>Business parking &amp; tolls (100% business trips)</td>
+              <td class="r">$340.00</td>
+              <td class="r">$340.00</td>
+            </tr>
+            <tr class="hi">
+              <td><strong>Total vehicle deduction</strong></td>
+              <td class="r"><strong>$13,705.00</strong></td>
+              <td class="r"><strong>$9,780.00</strong></td>
+            </tr>
+          </tbody>
+        </table></div>
+        <p class="note"><strong>Result:</strong> Standard split mileage produces a <strong>$3,925.00 larger legal deduction</strong> while sparing you from sorting twelve months of gas station receipts. Actual expenses typically beat standard mileage only when business miles are low relative to high fixed vehicle costs (for example, a heavy work truck or high payment lease driven 4,500 miles a year at 85% business use).</p>
+      </div>
+
+      <div class="callout warn">
+        <strong>Do not skip Schedule C Part IV (Lines 43 to 47b):</strong> Whenever you claim Line 9 car expenses (and are not required to file Form 4562), the IRS requires four pieces of data in Part IV: the date the vehicle was placed in service, your breakdown of <strong>business</strong>, <strong>commuting</strong> and <strong>other personal</strong> miles (write down your January 1 and December 31 odometer readings!), whether the vehicle was available for off duty personal use, and two "Yes/No" checkboxes confirming you have <strong>written evidence</strong> supporting your log.
+      </div>
+
+      <h2 id="calculator">Interactive 2026 split mileage &amp; actual car expense comparator</h2>
+      <p>Preloaded with the worked 18,000 mile example (9,000 H1 miles + 9,000 H2 miles) and the $11,800 actual vehicle cost comparison above. Change any box to test your own 2026 numbers right in this page.</p>
+
+      <div class="card calc" id="usMileCalc">
+        <h3>Compare your 2026 split mileage vs flat sheet vs actual car expenses</h3>
+        <div class="grid">
+          <div>
+            <label for="us-h1">H1 business miles (Jan 1 to Jun 30)</label>
+            <input id="us-h1" type="number" min="0" step="100" value="9000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="us-h2">H2 business miles (Jul 1 to Dec 31)</label>
+            <input id="us-h2" type="number" min="0" step="100" value="9000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="us-tolls">Business parking &amp; tolls ($)</label>
+            <input id="us-tolls" type="number" min="0" step="10" value="340" inputmode="decimal">
+          </div>
+          <div>
+            <label for="us-totmi">Total 2026 odometer miles (all driving)</label>
+            <input id="us-totmi" type="number" min="0" step="100" value="22500" inputmode="decimal">
+          </div>
+          <div>
+            <label for="us-act">Full year actual car costs + deprec. ($)</label>
+            <input id="us-act" type="number" min="0" step="100" value="11800" inputmode="decimal">
+          </div>
+        </div>
+        <div class="results">
+          <div class="kpi good">
+            <span>2026 split mileage (Line 9)</span>
+            <b id="us-r-split">$13,365.00</b>
+            <small id="us-r-split-sub">+$340.00 tolls = $13,705.00</small>
+          </div>
+          <div class="kpi warn">
+            <span>Flat 72.5¢ sheet shows</span>
+            <b id="us-r-flat">$13,050.00</b>
+            <small id="us-r-gap">Misses $315.00 deduction</small>
+          </div>
+          <div class="kpi">
+            <span>Actual expenses (<span id="us-r-pct">80.0%</span> biz)</span>
+            <b id="us-r-act">$9,780.00</b>
+            <small id="us-r-act-sub">$9,440.00 car + $340.00 tolls</small>
+          </div>
+          <div class="kpi good" id="us-k-win">
+            <span>Higher deduction method</span>
+            <b id="us-r-win">Standard +$3,925.00</b>
+            <small id="us-r-win-sub">Check Year 1 election eligibility</small>
+          </div>
+        </div>
+        <p class="note" id="us-r-msg" aria-live="polite"></p>
+        <p class="note">Runs locally in your browser with zero network requests and zero cookies. Need self employment tax and Q4 January 15 payment math too? Open the <a href="../schedule-c/free-calculator.html">free 2026 Split Mileage &amp; Q4 1099 Estimated Tax Calculator</a>.</p>
+      </div>
+
+      <h2 id="formulas">Copyable Excel &amp; Google Sheets formulas for 2026 split mileage</h2>
+      <p>To patch an existing mileage sheet where column <code>A</code> holds the trip date (starting in <code>A2</code>) and column <code>B</code> holds business miles (starting in <code>B2</code>), paste this universal formula into <code>C2</code> and fill down:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre>=IF(A2="","",IF(A2&lt;DATE(2026,7,1), ROUND(B2*0.725,2), ROUND(B2*0.76,2)))</pre></div>
+
+      <p>To summarize your H1 and H2 business mileage totals at the top of your workbook for your CPA handoff packet, use these two date bounded <code>SUMIFS</code> formulas:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre>=SUMIFS(B2:B1000, A2:A1000, "&gt;="&amp;DATE(2026,1,1), A2:A1000, "&lt;"&amp;DATE(2026,7,1))
+=SUMIFS(B2:B1000, A2:A1000, "&gt;="&amp;DATE(2026,7,1), A2:A1000, "&lt;"&amp;DATE(2027,1,1))</pre></div>
+      <p class="note"><strong>Tip if imported CSV dates ignore the cutoff:</strong> some mileage apps export dates as plain text strings, causing Excel comparisons against <code>DATE(2026,7,1)</code> to treat text as greater than any number. Test cell <code>A2</code> with <code>=ISNUMBER(A2)</code>; if it returns <code>FALSE</code>, convert the date column via <em>Data &gt; Text to Columns</em> or wrap <code>DATEVALUE(A2)</code>.</p>
+
+      <div class="cta">
+        <div class="eyebrow">Free calculator + offline Schedule C workbook</div>
+        <h2>Stop patching broken 2026 mileage formulas by hand</h2>
+        <p>Check your 2026 split mileage deduction, Schedule SE tax and January 15 Q4 estimated payment free in your browser. When you are ready to organize your full year of 1099 income, Schedule C expense lines, July 1 date split mileage log and printable CPA handoff summary without connecting your bank account to a monthly cloud subscription, grab the complete Schedule C Tax Organizer.</p>
+        <div class="btns">
+          <a class="btn primary" href="../schedule-c/free-calculator.html">Open Free 2026 Mileage &amp; Q4 Calculator →</a>
+          <a class="btn ghost" data-sc-etsy-checkout href="https://www.etsy.com/listing/4647415120/2026-schedule-c-tax-spreadsheet-1099">Get the 2026/2027 Schedule C Workbook on Etsy</a>
+        </div>
+        <p class="fine">Also available with full product details and interactive preview on our <a href="../schedule-c/" style="color:#CFCAC0">Schedule C Tax Organizer overview (/schedule-c/)</a>. Works in Google Sheets and Microsoft Excel with zero subscriptions.</p>
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <details>
+        <summary>Why are there two IRS business mileage rates for 2026?</summary>
+        <p>IRS Notice 2026-10 set the initial 2026 standard business mileage rate at 72.5 cents per mile starting January 1, 2026. IRS Announcement 2026-11 raised the business rate by 3.5 cents to 76.0 cents per mile for business travel on or after July 1, 2026 through December 31, 2026.</p>
+      </details>
+      <details>
+        <summary>How does an 18,000 mile driver lose $315 on a flat rate 2026 spreadsheet?</summary>
+        <p>With 9,000 business miles from January 1 to June 30 ($6,525.00 at 72.5 cents) and 9,000 business miles from July 1 to December 31 ($6,840.00 at 76.0 cents), the true 2026 deduction is $13,365.00. A spreadsheet locked to 72.5 cents all year calculates 18,000 times $0.725 = $13,050.00, missing $315.00 of legal Schedule C Line 9 deduction.</p>
+      </details>
+      <details>
+        <summary>Where do 2026 split business miles go on Schedule C?</summary>
+        <p>Your combined dollar deduction from both halves of 2026 goes on Schedule C, Part II, Line 9 (Car and truck expenses), along with business parking fees and highway tolls unless listed separately. You also complete Schedule C, Part IV (Lines 43 through 47b) with your vehicle in service date, business, commuting and personal miles, and written evidence answers.</p>
+      </details>
+      <details>
+        <summary>Can I deduct auto loan interest, parking and tolls on top of the standard mileage rate?</summary>
+        <p>Yes, for the business portion. While the standard mileage rate replaces separate deductions for gas, oil, tires, insurance, repairs and depreciation, sole proprietors can still deduct business parking fees and tolls (excluding parking at a regular workplace), the business share of vehicle loan interest on Schedule C Line 16b, and the business share of state or local personal property vehicle taxes on Line 23.</p>
+      </details>
+      <details>
+        <summary>When must I choose between standard mileage and actual car expenses?</summary>
+        <p>For a vehicle you own, you must choose the standard mileage rate in the very first year you place that car in service for business if you want the option to switch between standard mileage and actual expenses in future years. Claiming actual expenses or MACRS or Section 179 depreciation in year one locks that vehicle into actual expenses permanently. Leased vehicles that start on standard mileage must keep it for the whole lease.</p>
+      </details>
+      <details>
+        <summary>What spreadsheet formula splits 2026 H1 and H2 business miles automatically?</summary>
+        <p>With the trip date in cell A2 and business miles in cell B2, use <code>=IF(A2&lt;DATE(2026,7,1), ROUND(B2*0.725,2), ROUND(B2*0.76,2))</code>. It works in Microsoft Excel, Google Sheets, LibreOffice Calc and Apple Numbers without macros.</p>
+      </details>
+
+      <p class="disclaimer"><strong>Recordkeeping and arithmetic illustration, not tax advice.</strong> Small Desk Tools is not a CPA firm, Enrolled Agent or law firm, and is not affiliated with the Internal Revenue Service. Figures reflect published IRS Notice 2026-10 and Announcement 2026-11 rates as of December 2026. Vehicle eligibility, depreciation limits (including five or more vehicles fleet rules and prior depreciation claims) and state conformity rules vary; confirm your Schedule C figures on irs.gov or with a qualified tax professional before filing.</p>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-box">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#split-rates">2026 72.5¢ &amp; 76.0¢ split</a></li>
+          <li><a href="#worked-18000">18,000 mile $315 math</a></li>
+          <li><a href="#line9-vs-actual">Line 9 vs actual expenses</a></li>
+          <li><a href="#calculator">Split vs actual calculator</a></li>
+          <li><a href="#formulas">Excel &amp; Sheets formulas</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+      <div class="side-cta">
+        <span class="k">1099 &amp; Schedule C Tools</span>
+        <strong>Check your Jan 15 Q4 tax &amp; 2026 mileage</strong>
+        <p>Free browser calculator with 72.5¢ / 76.0¢ split rates built in, plus our full Schedule C workbook.</p>
+        <a class="s-pri" href="../schedule-c/free-calculator.html">Free 2026 Calculator →</a>
+        <a class="s-sec" data-sc-etsy-checkout href="https://www.etsy.com/listing/4647415120/2026-schedule-c-tax-spreadsheet-1099">Schedule C on Etsy</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b>. Bookkeeping, record keeping and business arithmetic tools built by Stephen Brown. Formula guarantee: broken formulas fixed within 48 hours or full refund. Not tax, legal, accounting or financial advice, and not carrier quotes. Not affiliated with HMRC, the IRS, Etsy, Shopify, UPS, FedEx or USPS.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally without cookies, tracking scripts, or external web fonts. &copy; <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="../margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="../guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Rideshare driver deductions</a>
+      <a href="../guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>Product pages</h4>
+      <a href="../schedule-c/">Schedule C Tax Organizer</a>
+      <a href="../margin-rescue/">2027 Etsy Profit, Fee &amp; Pricing Calculator</a>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../">Full catalogue</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.parentNode.querySelector("pre").innerText;
+      var done = function(){ var o = b.textContent; b.textContent = "Copied"; setTimeout(function(){ b.textContent = o; }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+      } else { fallbackCopy(t); done(); }
+    });
+  });
+  function fallbackCopy(t){
+    var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(a);
+  }
+
+  var tt;
+  function showToast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove("on"); }, 3200);
+  }
+  document.querySelectorAll("[data-sc-etsy-checkout]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var h = a.getAttribute("href") || "";
+      if (h.indexOf(".invalid") !== -1 || h.indexOf("REPLACE_WITH") !== -1) {
+        ev.preventDefault();
+        showToast("The Etsy Schedule C listing link will be live as soon as shop setup finishes.");
+      }
+    });
+  });
+
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = function(n){ return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var r2 = function(n){ return Math.round((n + Number.EPSILON) * 100) / 100; };
+  var val = function(id){ var x = parseFloat($(id).value); return isFinite(x) && x > 0 ? x : 0; };
+
+  function runUs(){
+    var h1 = val("us-h1"), h2 = val("us-h2"), tolls = val("us-tolls");
+    var totMi = val("us-totmi"), actCost = val("us-act");
+    var bizMi = h1 + h2;
+    var effTotMi = Math.max(bizMi, totMi);
+    var bizPct = effTotMi > 0 ? (bizMi / effTotMi) : 0;
+
+    var splitBase = r2(h1 * 0.725 + h2 * 0.76);
+    var flat725 = r2(bizMi * 0.725);
+    var flat760 = r2(bizMi * 0.76);
+    var missed = r2(splitBase - flat725);
+    var overst = r2(flat760 - splitBase);
+
+    var stdTotal = r2(splitBase + tolls);
+    var actCarShare = r2(actCost * bizPct);
+    var actTotal = r2(actCarShare + tolls);
+    var diff = r2(stdTotal - actTotal);
+
+    $("us-r-split").textContent = usd(splitBase);
+    $("us-r-split-sub").textContent = "+" + usd(tolls) + " tolls = " + usd(stdTotal);
+    $("us-r-flat").textContent = usd(flat725);
+    $("us-r-gap").textContent = "Misses " + usd(missed) + " deduction";
+    $("us-r-pct").textContent = (bizPct * 100).toFixed(1) + "%";
+    $("us-r-act").textContent = usd(actTotal);
+    $("us-r-act-sub").textContent = usd(actCarShare) + " car + " + usd(tolls) + " tolls";
+
+    if (diff >= 0) {
+      $("us-k-win").className = "kpi good";
+      $("us-r-win").textContent = "Standard +" + usd(diff);
+      $("us-r-win-sub").textContent = "Standard split mileage beats actual";
+    } else {
+      $("us-k-win").className = "kpi warn";
+      $("us-r-win").textContent = "Actual +" + usd(Math.abs(diff));
+      $("us-r-win-sub").textContent = "Actual wins (locks Year 1 vehicle)";
+    }
+
+    $("us-r-msg").textContent = bizMi > 0
+      ? ("Across " + bizMi.toLocaleString("en-US") + " business miles, a flat 72.5\u00a2 sheet understates Schedule C Line 9 by " + usd(missed) + ", while a flat 76.0\u00a2 sheet overstates H1 miles by " + usd(overst) + ".")
+      : "Enter your H1 and H2 business miles above to compare.";
+  }
+
+  ["us-h1", "us-h2", "us-tolls", "us-totmi", "us-act"].forEach(function(id){
+    $(id).addEventListener("input", runUs);
+  });
+  runUs();
+})();
+</script>
+</body>
+</html>

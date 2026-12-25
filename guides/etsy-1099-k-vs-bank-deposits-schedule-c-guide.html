@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy 1099-K vs Bank Deposits: Gross to Net Schedule C Reconciliation Guide &amp; Calculator</title>
+<meta name="description" content="Why your Etsy 1099-K is thousands higher than your bank payouts, where 6.5% fees, Offsite Ads, shipping labels, refunds, and Part III COGS go on Schedule C, plus a free offline reconciler.">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://StephenBrown.github.io/small-desk-tools/guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Etsy 1099-K vs Bank Deposits: Gross to Net Schedule C Reconciliation Guide &amp; Calculator">
+<meta property="og:description" content="Why your Etsy 1099-K is thousands higher than your bank payouts, where 6.5% fees, Offsite Ads, shipping labels, refunds, and Part III COGS go on Schedule C, plus a free offline reconciler.">
+<meta property="og:url" content="https://StephenBrown.github.io/small-desk-tools/guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html">
+<meta property="og:image" content="https://StephenBrown.github.io/small-desk-tools/assets/margin-rescue-og.png">
+<meta property="og:site_name" content="Small Desk Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Etsy 1099-K vs Bank Deposits: Worked Gross to Net Schedule C Reconciliation & Offline Calculator", "description": "Why your Etsy 1099-K is thousands higher than your bank payouts, where 6.5% fees, Offsite Ads, shipping labels, refunds, and Part III COGS go on Schedule C, plus a free offline reconciler.", "image": ["https://StephenBrown.github.io/small-desk-tools/assets/margin-rescue-og.png"], "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en-US", "mainEntityOfPage": "https://StephenBrown.github.io/small-desk-tools/guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html", "author": {"@type": "Organization", "name": "Small Desk Tools"}, "publisher": {"@type": "Organization", "name": "Small Desk Tools"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my Etsy 1099-K so much higher than the deposits in my bank account?", "acceptedAnswer": {"@type": "Answer", "text": "Form 1099-K Box 1a reports your gross unadjusted order volume (item sales plus shipping charged to buyers) before subtracting refunds, $0.20 listing fees, 6.5% transaction fees, Etsy Payments processing fees, Etsy Ads and Offsite Ads, and shipping labels purchased through Etsy."}}, {"@type": "Question", "name": "Does Etsy include state sales tax collected from buyers on Form 1099-K?", "acceptedAnswer": {"@type": "Answer", "text": "No. Because Etsy acts as a Marketplace Facilitator and automatically collects and remits state sales tax to state revenue departments, marketplace collected sales tax is excluded from your 1099-K gross amount."}}, {"@type": "Question", "name": "Where do Etsy fees, Offsite Ads, and Etsy shipping labels go on Schedule C?", "acceptedAnswer": {"@type": "Answer", "text": "Gross receipts matching your 1099-K go on Schedule C Line 1, refunded orders go on Line 2 (Returns and allowances), listing/transaction/processing fees typically go on Line 10 (Commissions and fees), Etsy Ads and Offsite Ads go on Line 8 (Advertising), and shipping labels go on Line 27b (Other expenses: Postage and shipping)."}}, {"@type": "Question", "name": "What if I sold under $20,000 and did not receive an Etsy 1099-K for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "You still report your gross shop receipts and deduct your allowable Etsy fees, shipping labels, materials COGS, and studio expenses on Schedule C. Additionally, several states require 1099-K issuance at $600 to $2,500 even when you are below the federal $20,000 and 200 transaction threshold."}}, {"@type": "Question", "name": "Can I deduct trips to the post office and craft supply stores on top of Etsy fees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Business miles driven to drop off USPS/UPS/FedEx parcels or pick up raw materials are deductible on Schedule C Line 9 using the 2026 IRS split standard mileage rates: 72.5 cents per mile from January 1 through June 30, 2026, and 76.0 cents per mile from July 1 through December 31, 2026."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Small Desk Tools", "item": "https://StephenBrown.github.io/small-desk-tools/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://StephenBrown.github.io/small-desk-tools/#guides"}, {"@type": "ListItem", "position": 3, "name": "Etsy 1099-K vs Bank Deposits: Worked Gross to Net Schedule C Reconciliation & Offline Calculator", "item": "https://StephenBrown.github.io/small-desk-tools/guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html"}]}</script>
+<style>
+:root{
+  --navy:#141413;--navy-2:#1B4D3E;--ink:#141413;--slate:#4A4843;--muted:#4A4843;--line:#CFCAC0;--line-2:#CFCAC0;
+  --bg:#FAF8F3;--paper:#fff;--tint:#F2EFE6;--emerald:#1B4D3E;--emerald-soft:#F2EFE6;--emerald-line:#CFCAC0;
+  --amber:#8B261D;--amber-soft:#F2EFE6;--amber-line:#CFCAC0;--red:#8B261D;--red-soft:#F2EFE6;--red-line:#8B261D;
+  --serif:"Iowan Old Style","Charter","Georgia",ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  --r:12px;--shadow:0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--navy-2)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #1B4D3E;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.nav{background:var(--paper);border-bottom:1px solid var(--line-2);position:sticky;top:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:16px;letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px;border-radius:0;background:var(--navy);display:grid;place-items:center;flex:none}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--slate);font-weight:600}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.pill{background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald-line);padding:6px 12px;border-radius:0}
+.crumbs{font-size:13.5px;color:var(--muted);padding:18px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--navy)}
+.hero{padding:20px 0 14px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--emerald)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);letter-spacing:-.01em;line-height:1.18}
+h1{font-size:clamp(30px,4.4vw,45px);margin:10px 0 14px;max-width:920px}
+h2{font-size:clamp(23px,3vw,30px);margin:42px 0 12px}
+h3{font-size:20px;margin:24px 0 8px}
+.lede{font-size:19px;color:var(--slate);max-width:800px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:7px 12px;font-size:13.8px;color:var(--slate)}
+.fact b{color:var(--navy);font-family:var(--mono);font-weight:700}
+.meta{font-size:13.5px;color:var(--muted);margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:38px;align-items:start;padding-bottom:44px}
+.layout > *{min-width:0}
+article{min-width:0}
+article p,article li{color:var(--slate)}
+article li{margin:7px 0}
+aside.toc{position:sticky;top:82px;display:grid;gap:16px}
+.toc-box{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:14.5px;box-shadow:none}
+.toc-box strong{display:block;color:var(--navy);margin-bottom:8px;font-size:15px}
+.toc-box ol{margin:0;padding-left:18px}
+.toc-box li{margin:6px 0}
+.toc-box a{text-decoration:none;color:var(--slate)}
+.toc-box a:hover{color:var(--navy)}
+.side-cta{background:var(--navy);color:#dbe4f0;border-radius:0;padding:18px 20px;font-size:14px}
+.side-cta .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B4D3E}
+.side-cta strong{display:block;font-family:var(--serif);color:#fff;font-size:19px;line-height:1.25;margin:6px 0 8px}
+.side-cta p{margin:0 0 14px;color:#cbd5e1;font-size:13.8px;line-height:1.5}
+.side-cta a{display:block;text-align:center;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:0;font-size:14px;margin-top:8px}
+.side-cta a.s-pri{background:#1B4D3E;color:#06281e}
+.side-cta a.s-sec{border:1px solid #475569;color:#fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:22px;box-shadow:none;margin:22px 0}
+.ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.ledger-head h3{margin:0}
+.ledger-tag{font:700 12px/1 var(--mono);color:var(--emerald);background:var(--emerald-soft);border:1px solid var(--emerald-line);padding:5px 9px;border-radius:0}
+.callout{border-left:4px solid var(--emerald);background:var(--emerald-soft);padding:14px 18px;border-radius:0;margin:20px 0;color:var(--ink)}
+.callout.warn{border-color:var(--amber);background:var(--amber-soft)}
+.callout.bad{border-color:var(--red);background:var(--red-soft)}
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:0;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--navy);font-weight:700;font-size:13.5px}
+td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.tot td{background:var(--tint);font-weight:700;color:var(--navy)}
+tr.hi td{background:var(--emerald-soft);font-weight:700;color:#064e3b}
+tr.warnrow td{background:var(--amber-soft);font-weight:700;color:#78350f}
+tr.badrow td{background:var(--red-soft);font-weight:700;color:#7f1d1d}
+pre,code{font-family:var(--mono)}
+code{background:var(--tint);padding:2px 6px;border-radius:0;font-size:.9em;overflow-wrap:anywhere}
+.code{position:relative;background:#141413;color:#e2e8f0;border-radius:0;padding:16px 18px;margin:14px 0;overflow-x:auto;font-size:14px}
+.code pre{margin:0;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:#1e293b;color:#e2e8f0;border:1px solid #4A4843;border-radius:0;font:600 12.5px var(--sans);padding:5px 10px;cursor:pointer}
+.copy:hover{background:#4A4843}
+.calc h3{margin-top:0}
+.calc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.calc-top h3{margin:0}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap}
+.pbtn{background:var(--tint);border:1px solid var(--line-2);color:var(--navy);border-radius:0;padding:6px 11px;font:600 12.5px var(--sans);cursor:pointer}
+.pbtn:hover{border-color:var(--navy);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:13px}
+label{display:block;font-size:13.2px;font-weight:600;color:var(--slate);margin-bottom:5px}
+input[type=number]{width:100%;font:inherit;font-family:var(--mono);font-size:16px;padding:10px 12px;border:1px solid var(--line-2);border-radius:0;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--emerald-line);border-color:var(--emerald)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--tint);border-radius:0;padding:14px;border:1px solid var(--line)}
+.kpi span{display:block;font-size:11.8px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-size:23px;color:var(--navy);margin-top:4px;font-family:var(--serif);font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.kpi.good{background:var(--emerald-soft);border-color:var(--emerald-line)}.kpi.good b{color:var(--emerald)}
+.kpi.warn{background:var(--amber-soft);border-color:var(--amber-line)}.kpi.warn b{color:var(--amber)}
+.kpi.bad{background:var(--red-soft);border-color:var(--red-line)}.kpi.bad b{color:var(--red)}
+.calc-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.btn-copy-sum{background:var(--navy);color:#fff;border:0;border-radius:0;padding:10px 16px;font:600 14px var(--sans);cursor:pointer}
+.btn-copy-sum:hover{background:var(--navy-2)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.cta{background:var(--navy);color:#fff;border-radius:0;padding:28px;margin:36px 0}
+.cta .eyebrow{color:#1B4D3E}
+.cta h2{color:#fff;margin:8px 0 10px}
+.cta p{color:#cbd5e1;margin:0 0 14px}
+.cta .fine{font-size:13px;color:#4A4843;margin:12px 0 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;padding:13px 18px;border-radius:0;font-weight:700;text-decoration:none;font-size:15.5px}
+.btn.primary{background:#1B4D3E;color:#06281e}
+.btn.primary:hover{background:#1B4D3E}
+.btn.ghost{border:1px solid #4A4843;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+details{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:10px 0 0}
+.disclaimer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--slate);margin-right:14px;text-decoration:none}
+footer a:hover{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:22px;transform:none;opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:0;font-size:14px;transition:all .2s;z-index:50;pointer-events:none;max-width:92vw}
+.toast.on{opacity:1;transform:none}
+@media (max-width:920px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.toc{position:static;order:-1}
+  .side-cta{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav-links{gap:10px;font-size:13.5px}
+  .card{padding:16px}
+  .cta{padding:20px}
+  .btns .btn{flex:1 1 100%;text-align:center}
+}
+@media print{.nav,aside.toc,.cta,.btns,footer,.copy,.toast,.calc-acts,.preset-row{display:none!important}body{background:#fff;font-size:11.5pt}.card{box-shadow:none}.layout{display:block}}
+</style>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}</style>
+<style id="sdt-ledger">/* Small Desk Tools ledger overrides for subpages and guides (DESIGN-SDT.md) */
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#FAF8F3; --sheet:#FFFFFF; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-2:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#1B4D3E;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --red:#8B261D; --red-soft:#F2EFE6;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r:0px; --shadow:none;
+}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0}
+a{color:var(--green)}
+a:hover{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+section.card{padding:0;border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.eyebrow,.kicker{font:600 12.5px/1.3 var(--mono);color:var(--graphite);text-transform:none;font-variant:small-caps;letter-spacing:.05em}
+.lrow .k,.lines .ln .k,.ltotal .k{font-family:var(--sans);font-variant:normal;letter-spacing:0;font-size:15px;color:var(--ink)}
+.lrow .k small,.lines .ln .k small{font-family:var(--mono);font-size:12px;color:var(--graphite)}
+.lede,.lead{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:66ch}
+p{max-width:66ch}
+.hero{background:var(--paper);padding:42px 0 38px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:0;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lede{max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.fact{background:transparent;border:0;border-left:2px solid var(--rule);padding:2px 0 2px 10px;border-radius:0;font-size:14.5px;color:var(--graphite)}
+.fact b{font-family:var(--mono);color:var(--ink)}
+.crumbs{font:13.5px/1.4 var(--mono);color:var(--graphite);margin:0 0 12px}
+.crumbs a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--rule)}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* Square ink buttons everywhere */
+.btn,.buy,.pbtn,.copy,.seg button,.tab{border-radius:0;box-shadow:none;transition:none}
+.btn,.buy{display:inline-block;font:600 15.5px/1.1 var(--sans);padding:13px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover,.buy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-primary,.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-primary:hover,.btn.primary:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-navy{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-navy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover,.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:none}
+
+/* Inputs: 2px max radius, ledger paper field */
+input[type=text],input[type=number],input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  border-radius:2px;border:1px solid var(--rule);border-bottom:1px solid var(--ink);background:var(--sheet);color:var(--ink)
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.inp.money::before,.inp.mi::after,.inp.pct::after,.inp.usd::before{
+  top:0;bottom:0;display:flex;align-items:center;transform:none
+}
+
+/* Cards, sheets, panels: hairline rules, zero shadows, zero corners */
+.card,.box,.ledger,.window,.step,.plan,.trust,.netproof,.paid,.cta,.cta-box,.callout,.compare-wrap,.dl-grid,.proof,.kcard,.kpi,.faq details,.toc,.side-card,.side-box,.code,.formula,.calc-card,.alert,.disclaimer{
+  border-radius:0;box-shadow:none;background:var(--sheet);border-color:var(--rule)
+}
+.ledger,.compare-wrap,.card,.calc-card,.window{border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.ledger-top,.chrome,.fbar,.sheet-tabs,.card-h,.box-h{background:var(--wash);border-color:var(--rule)}
+.chrome i{display:none}
+.chrome .file{margin-left:0}
+.seg{background:var(--wash);border:1px solid var(--rule);border-radius:0;padding:3px}
+.seg button{color:var(--graphite)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.ltotal{background:var(--wash);border:0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);border-radius:0}
+.ltotal .k,.ltotal .v{color:var(--ink)}
+.ledger.is-bad .ltotal{background:var(--wash);border-top:1px solid var(--crimson);border-bottom:3px double var(--crimson)}
+.ledger.is-bad .ltotal .k,.ledger.is-bad .ltotal .v{color:var(--crimson)}
+.lwarn,.alert{background:var(--wash);border:0;border-left:3px solid var(--crimson);color:var(--crimson);border-radius:0}
+.lok{background:var(--wash);border:0;border-left:3px solid var(--green);color:var(--ink);border-radius:0}
+.sq-mark{display:inline-block;width:7px;height:7px;background:var(--green);flex:none;margin-top:7px}
+.assure li{align-items:flex-start}
+.assure .sq-mark{margin-top:8px}
+
+/* Deadlines strip: flat ruled table-like row, no negative float */
+.deadlines{padding:28px 0;margin-top:0;border-bottom:1px solid var(--rule)}
+.dl-grid{transform:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--sheet)}
+.dl{border-right:1px solid var(--rule-soft);padding:16px 18px}
+.dl .date{font-family:var(--mono);color:var(--crimson);letter-spacing:.04em}
+.dl .what{font-family:var(--serif);color:var(--ink);font-size:17.5px}
+.dl .count{font-family:var(--mono);color:var(--graphite);font-weight:600}
+.dl .count.soon{color:var(--crimson)}
+
+/* Tabs */
+.tab{border:1px solid var(--rule);background:var(--sheet);color:var(--graphite);padding:11px 16px}
+.tab .n{border-radius:0;border-color:var(--rule);color:var(--graphite)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] .n{color:var(--paper);border-color:var(--rule)}
+.side{background:var(--wash)}
+.side div{border-radius:0}
+.side div.on{background:var(--sheet);border-left:3px solid var(--green);color:var(--ink);box-shadow:none}
+.chip,.line,.pbtn{border-radius:0;background:var(--wash);color:var(--ink);border:1px solid var(--rule)}
+.chip.ok,.line.m{background:var(--wash);color:var(--green);border-color:var(--green)}
+.pbtn:hover,.pbtn[aria-pressed="true"],.pbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Sheet & paper previews */
+.paper-stage{background:var(--wash);border:1px solid var(--rule)}
+.paper{border:1px solid var(--ink);background:var(--sheet)}
+.paper .ph{border-bottom:3px double var(--ink)}
+table.grid tr.hdr td{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.grid tr.split td{background:var(--wash);color:var(--crimson)}
+table.grid tr.tot td{background:var(--wash);color:var(--ink);border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+table.grid td.sel{outline:2px solid var(--green);background:var(--paper)}
+
+/* Comparison table: plain ledger columns, text indicators instead of emoji circles */
+table.cmp{border-collapse:collapse}
+table.cmp thead th{background:var(--wash);border-bottom:1px solid var(--ink);color:var(--graphite)}
+table.cmp .us{background:var(--paper);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+table.cmp thead .us{border-top:2px solid var(--green)}
+table.cmp tbody tr:last-child .us{border-bottom:2px solid var(--green)}
+table.cmp .y::before,table.cmp .n::before,table.cmp .w::before,
+.y::before,.n::before,.w::before{
+  width:auto;height:auto;border-radius:0;padding:2px 5px;font:600 11px/1.1 var(--mono);
+  text-transform:uppercase;letter-spacing:.05em;background:transparent;margin-top:2px
+}
+table.cmp .y::before,.y::before{content:"Yes";color:var(--green);border:1px solid var(--green)}
+table.cmp .n::before,.n::before{content:"No";color:var(--crimson);border:1px solid var(--crimson)}
+table.cmp .w::before,.w::before{content:"Note";color:var(--graphite);border:1px solid var(--rule)}
+
+/* Pricing plans & CTA bands: warm paper ledger panels instead of dark navy slabs */
+.pricing{background:var(--paper)}
+.plan{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:28px}
+.plan.pro{border:1px solid var(--ink);border-top:3px solid var(--green)}
+.plan .tag{border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);letter-spacing:.06em;top:-12px}
+.price .amt{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plan .once{color:var(--green)}
+.calc-band{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:34px}
+.calc-band h2,.calc-band p{color:var(--ink)}
+.calc-band .eyebrow{color:var(--graphite)}
+.calc-band .mini{background:var(--sheet);border:1px solid var(--ink);color:var(--ink);border-radius:0}
+.calc-band .mini div{border-bottom:1px solid var(--rule-soft)}
+.calc-band .mini div:last-of-type{color:var(--green)}
+.trust .ic{display:none}
+.trust,.step{border:0;border-top:2px solid var(--ink);background:var(--sheet);padding:20px 22px}
+.step .k{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-radius:0}
+.netproof{border:1px solid var(--rule);border-left:3px solid var(--green);background:var(--sheet)}
+.netproof code{background:var(--wash);border-radius:0}
+
+/* Calculators: Q4 header & Margin Rescue outputs in ledger style */
+.q4{background:var(--wash);color:var(--ink);border-bottom:3px double var(--ink);padding:22px}
+.q4 .l{color:var(--graphite);font-family:var(--mono)}
+.q4 .v{color:var(--crimson);font-family:var(--mono)}
+.q4 .s{color:var(--graphite)}
+.q4 .s b,.q4 b{color:var(--ink);font-family:var(--mono)}
+.q4 .due{display:inline-block;margin-top:10px;border:1px solid var(--crimson);color:var(--crimson);background:transparent;padding:4px 8px;border-radius:0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lines .ln{border-bottom:1px solid var(--rule-soft)}
+.lines .ln.hl{background:var(--wash)}
+.lines .ln.big{border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.split-bar{border-radius:0;background:var(--rule-soft)}
+.split-bar .a{background:var(--graphite)}
+.split-bar .b{background:var(--green)}
+.paid{border:1px solid var(--ink);border-left:4px solid var(--green);background:var(--sheet);padding:22px}
+.paid img{border:1px solid var(--rule);border-radius:0}
+.disclaimer{border:1px solid var(--rule);border-left:3px solid var(--crimson);background:var(--wash);color:var(--graphite);padding:16px 18px}
+.faq details{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;margin-bottom:-1px}
+.faq .disclaim{background:var(--wash);border-left:3px solid var(--crimson)}
+.final{text-align:left;padding:48px 0}
+.final h2,.final p{margin-left:0;margin-right:0}
+.toast{border-radius:0;background:var(--ink);color:var(--paper)}
+
+/* Guides & embedded interactive worksheets */
+.guide-grid,.layout,.shell,.article-grid{gap:36px}
+article table,.t-wrap table,.tbl table,table.data,table.ledger-t,table.rates{border-collapse:collapse;background:var(--sheet);border-top:1px solid var(--ink)}
+article th,article td{border-bottom:1px solid var(--rule-soft)}
+article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px solid var(--ink);font:600 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.callout,.note-box,.warn-box,.tip-box{background:var(--wash);border:0;border-left:3px solid var(--green);padding:14px 16px}
+.callout.warn,.warn-box{border-left-color:var(--crimson)}
+.cta,.cta-box{background:var(--wash);border:1px solid var(--ink);border-top:3px double var(--ink);padding:24px}
+.code{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--ink)}
+.code pre,.formula{background:var(--wash);color:var(--ink);border:1px solid var(--rule);font-family:var(--mono)}
+.mbar{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);border-radius:0;box-shadow:none}
+.mbar a{color:var(--paper)}
+.usps{background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:20px}
+.proof{border:1px solid var(--rule);padding:14px}
+.proof.ok{border-left:3px solid var(--green)}
+.proof.bad{border-left:3px solid var(--crimson)}
+.proof .pv{font-family:var(--mono);color:var(--ink)}
+.proof.ok .pv{color:var(--green)}
+.proof.bad .pv{color:var(--crimson)}
+.kcard{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:14px}
+.kcard.ok,.kcard.good{border-top-color:var(--green)}
+.kcard.bad,.kcard.warn{border-top-color:var(--crimson)}
+.kcard .kv,.kcard .val{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.status-loss,.neg,.bad-v{color:var(--crimson)}
+.status-keep,.pos,.good-v{color:var(--green)}
+.status-reprice{color:var(--graphite)}
+.badge,.pill,.tag{border-radius:0}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:32px 0}
+}</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="../">Small Desk Tools</a>
+    <span class="folio">Reading room · US Etsy sellers · Form 1099-K reconciliation</span>
+    <nav aria-label="Primary">
+      <a href="#reconciler">Reconciler</a>
+      <a href="../margin-rescue/free-calculator.html">Etsy pricing worksheet</a>
+      <a href="../#guides">All guides</a>
+      <a href="../">Catalogue</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="../index.html">Small Desk Tools</a> / <a href="../index.html#guides">Guides</a> / Etsy Sellers · Form 1099-K &amp; Schedule C</div>
+  <section class="hero">
+    <div class="eyebrow">Etsy Sellers · Form 1099-K &amp; Schedule C</div>
+    <h1>Etsy 1099-K vs Bank Deposits: Worked Gross to Net Schedule C Reconciliation &amp; Offline Calculator</h1>
+    <p class="lede">Etsy reports your gross unadjusted order volume on Form 1099-K before subtracting refunds, listing and 6.5% transaction fees, Etsy Payments fees, Offsite Ads, and shipping labels. Here is how to reconcile the gap down to the penny so you never overpay tax on money that never reached your bank.</p>
+    <div class="facts"><span class="fact">1099-K Box 1a: <b>Gross sales + buyer shipping</b></span><span class="fact">Marketplace sales tax: <b>Excluded by Etsy</b></span><span class="fact">Worked $68,070 gap: <b>$16,015.83 in fees, labels &amp; refunds</b></span><span class="fact">100% offline tool: <b>Zero logins or cookies</b></span></div>
+    <p class="meta">Published December 25, 2026 by Stephen Brown (Small Desk Tools) &middot; Covers 2026 &amp; 2027 US Schedule C rules for Etsy &amp; handmade sellers · Zero cookies or trackers.</p>
+  </section>
+
+  <div class="layout">
+    <article>
+
+      <h2 id="why-gap">Why your Etsy 1099-K never matches your bank deposits</h2>
+      <p>Every January, US Etsy and handmade shop owners open their Etsy tax summary or Form <code>1099-K</code> and freeze: Box 1a shows tens of thousands of dollars more than the payouts that actually landed in their checking account during the year.</p>
+      <p>Nothing is broken, and you are not taxed on money you never kept, provided you reconcile the gap properly on <strong>IRS Schedule C</strong>. Under IRS payment card and third party network reporting rules, Etsy reports your <strong>gross unadjusted payment volume</strong> in Box 1a before deducting five categories that were withheld inside your Etsy Payment Account prior to payout:</p>
+      <ol>
+        <li><strong>Customer refunds and cancelled orders</strong> that were charged through Etsy Payments and later refunded.</li>
+        <li><strong>Listing fees ($0.20 per listing or renewal) and 6.5% transaction fees</strong> on both the item price and the shipping amount charged to the buyer.</li>
+        <li><strong>Etsy Payments processing fees</strong> (typically 3% + $0.25 per US transaction).</li>
+        <li><strong>Etsy Ads click spend and 15% (or 12%) Offsite Ads attribution fees</strong> billed straight out of your shop balance.</li>
+        <li><strong>USPS, UPS, FedEx, or Global Postal shipping labels</strong> purchased directly through your Etsy Shop Manager.</li>
+      </ol>
+
+      <div class="callout warn">
+        <strong>What about state sales tax collected from buyers?</strong> As a Marketplace Facilitator, Etsy automatically calculates, collects, and remits US state sales tax on your behalf and <strong>excludes</strong> marketplace collected sales tax from your Etsy <code>1099-K</code> gross total. By contrast, shipping charges paid by the buyer <strong>are</strong> included in your <code>1099-K</code> gross figure and are offset when you deduct your shipping label and packaging costs.
+      </div>
+
+      <h2 id="worked-reconciliation">Worked $68,070 Etsy 1099-K to $52,054.17 bank payout ledger</h2>
+      <p>Here is a full 12 month reconciliation from our <a href="https://www.etsy.com/listing/4647429534/etsy-seller-bookkeeping-spreadsheet-2026" rel="noopener">2026/2027 Etsy Seller Bookkeeping &amp; Schedule C Workbook (SKU-04, &pound;12.95 on Etsy)</a> for an illustrative ceramic and home goods shop (<em>Cedar &amp; Clay Goods</em>) doing $62,500.00 in item sales plus $5,570.00 in buyer paid shipping:</p>
+
+      <div class="card">
+        <div class="ledger-head">
+          <h3>Annual Etsy 1099-K to bank deposit &amp; Schedule C map</h3>
+          <span class="ledger-tag">$16,015.83 fee &amp; label gap</span>
+        </div>
+        <div class="tablewrap" style="margin:0"><table>
+          <thead>
+            <tr>
+              <th>Etsy statement bucket</th>
+              <th>Where it belongs on Schedule C</th>
+              <th class="r">2026 USD ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gross Etsy Order Total</strong> ($62,500 sales + $5,570 shipping)</td>
+              <td><strong>Part I, Line 1</strong> (Gross receipts or sales; matches 1099-K Box 1a)</td>
+              <td class="r">$68,070.00</td>
+            </tr>
+            <tr>
+              <td>Customer Refunds &amp; Returns</td>
+              <td><strong>Part I, Line 2</strong> (Returns and allowances)</td>
+              <td class="r">&minus;$1,064.00</td>
+            </tr>
+            <tr>
+              <td>Listing Fees ($335.20) + 6.5% Transaction Fees ($4,424.58)</td>
+              <td><strong>Part II, Line 10</strong> (Commissions and fees)</td>
+              <td class="r">&minus;$4,759.78</td>
+            </tr>
+            <tr>
+              <td>Etsy Payments Processing Fees (3% + $0.25)</td>
+              <td><strong>Part II, Line 10</strong> (or Line 27b merchant processing fees)</td>
+              <td class="r">&minus;$2,426.60</td>
+            </tr>
+            <tr>
+              <td>Etsy Ads ($1,800.00) + 15% Offsite Ads ($827.85)</td>
+              <td><strong>Part II, Line 8</strong> (Advertising)</td>
+              <td class="r">&minus;$2,627.85</td>
+            </tr>
+            <tr>
+              <td>Etsy Shipping Labels Purchased in Shop Manager</td>
+              <td><strong>Part II, Line 27b</strong> (Postage and delivery expenses)</td>
+              <td class="r">&minus;$5,137.60</td>
+            </tr>
+            <tr class="tot">
+              <td>Reconciled Net Bank Deposits (12 months)</td>
+              <td>Matches cash transferred to your bank ($68,070.00 minus $16,015.83)</td>
+              <td class="r">$52,054.17</td>
+            </tr>
+            <tr>
+              <td>Materials &amp; Direct Packaging COGS</td>
+              <td><strong>Part III (Lines 35 to 42) &rarr; Part I, Line 4</strong> (Cost of goods sold)</td>
+              <td class="r">&minus;$11,620.90</td>
+            </tr>
+            <tr class="hi">
+              <td><strong>Shop Profit Before Off Platform Expenses &amp; Mileage</strong></td>
+              <td>Ready for home studio, software, and 2026 split mileage deductions</td>
+              <td class="r"><strong>$40,433.27</strong></td>
+            </tr>
+          </tbody>
+        </table></div>
+        <p class="note"><strong>Why both common shortcuts backfire:</strong> Entering only your $52,054.17 bank deposits on Line 1 leaves your return $16,015.83 below the $68,070.00 Form <code>1099-K</code> on file with the IRS, inviting an automated underreporting notice. Entering $68,070.00 on Line 1 without itemizing the $1,064.00 refunds and $14,951.83 in withheld Etsy fees and shipping labels overstates taxable profit by <strong>$16,015.83</strong>.</p>
+      </div>
+
+      <h2 id="reconciler">Interactive offline Etsy 1099-K &amp; Schedule C reconciler</h2>
+      <p>Type your annual totals from your Etsy Legal &amp; Tax Information page and monthly CSV statements below. Everything runs locally in your browser with runs locally in your browser without network requests or accounts, and zero cookies.</p>
+
+      <div class="card calc" id="etsyCalc">
+        <div class="calc-top">
+          <h3>Reconcile your Etsy 1099-K to bank payouts and Schedule C profit</h3>
+          <div class="preset-row">
+            <button type="button" class="pbtn" id="et-p-shop">$68k Shop Sample</button>
+            <button type="button" class="pbtn" id="et-p-full">+ $5,715.66 Studio &amp; Split Mileage</button>
+            <button type="button" class="pbtn" id="et-p-small">$14k Side Shop (No 1099-K)</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="et-gross">Gross Etsy Order Total / 1099-K ($)</label>
+            <input id="et-gross" type="number" min="0" step="10" value="68070.00" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-txn">Listing &amp; 6.5% Transaction Fees ($)</label>
+            <input id="et-txn" type="number" min="0" step="5" value="4759.78" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-pay">Etsy Payments Processing Fees ($)</label>
+            <input id="et-pay" type="number" min="0" step="5" value="2426.60" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-ads">Etsy Ads &amp; 15% Offsite Ads ($)</label>
+            <input id="et-ads" type="number" min="0" step="5" value="2627.85" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-lbl">Etsy Shipping Labels ($)</label>
+            <input id="et-lbl" type="number" min="0" step="5" value="5137.60" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-ref">Refunds &amp; Cancelled Orders ($)</label>
+            <input id="et-ref" type="number" min="0" step="5" value="1064.00" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-cogs">Materials &amp; Packaging COGS ($)</label>
+            <input id="et-cogs" type="number" min="0" step="10" value="11620.90" inputmode="decimal">
+          </div>
+          <div>
+            <label for="et-opex">Off Platform Studio &amp; Mileage ($)</label>
+            <input id="et-opex" type="number" min="0" step="10" value="0.00" inputmode="decimal">
+          </div>
+        </div>
+        <div class="results">
+          <div class="kpi">
+            <span>Reconciled Net Bank Deposits</span>
+            <b id="et-r-bank">$52,054.17</b>
+            <small id="et-r-bank-sub">Gross minus refunds, fees &amp; labels</small>
+          </div>
+          <div class="kpi warn">
+            <span>Deductible Fees &amp; Shipping</span>
+            <b id="et-r-fees">$14,951.83</b>
+            <small id="et-r-fees-sub">22.0% of gross + $1,064.00 Line 2</small>
+          </div>
+          <div class="kpi">
+            <span>Part III Materials COGS</span>
+            <b id="et-r-cogs">$11,620.90</b>
+            <small id="et-r-cogs-sub">Schedule C Line 4</small>
+          </div>
+          <div class="kpi good" id="et-k-prof">
+            <span>Net Schedule C Profit</span>
+            <b id="et-r-prof">$40,433.27</b>
+            <small id="et-r-se">Est. SE tax (14.13%): $5,713.02</small>
+          </div>
+        </div>
+        <div class="calc-acts">
+          <button type="button" class="btn-copy-sum" id="et-copy">Copy CPA Reconciliation Summary</button>
+          <span class="note" style="margin:0" id="et-msg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <h2 id="cogs-part-iii">Part III COGS vs Part II Supplies: keeping raw inventory clean</h2>
+      <p>Physical product makers frequently ask whether clay, yarn, blank apparel, silver wire, candle wax, and gift boxes belong in <strong>Part III Cost of Goods Sold</strong> (Lines 35 to 42) or on <strong>Part II, Line 22 (Supplies)</strong>.</p>
+      <p>In standard Schedule C bookkeeping, materials that physically become part of the product you ship uses the classic inventory formula:</p>
+      <div class="code"><button class="copy" type="button">Copy</button><pre>Cost of Goods Sold (Line 4) = Beginning Inventory + 2026 Material Purchases - Ending Inventory</pre></div>
+      <p>Even if your small business qualifies to treat non incidental materials and supplies when consumed, counting leftover December 31 raw blanks and separating <strong>direct materials COGS</strong> from <strong>general studio operating expenses</strong> (Canva, thermal label printer, craft table, post office mileage at 72.5&cent; H1 / 76.0&cent; H2) lets you see your true unit gross margin before 2027 USPS (+8.84%), UPS (+5.9%), and FedEx (+5.9%) shipping hikes hit. You can check single product 2027 postage impact free in our <a href="../margin-rescue/free-calculator.html">2027 Shipping &amp; Margin Rescue Calculator</a>.</p>
+
+      <h2 id="thresholds">Do you still report Etsy sales if you did not get a 2026 Form 1099-K?</h2>
+      <p>Yes. While the federal Form <code>1099-K</code> reporting threshold sits at <strong>more than $20,000 and more than 200 transactions</strong> (with several US states enforcing lower state thresholds between $600 and $2,500), a <code>1099-K</code> is only an information return. Every dollar of gross business sales is reportable on Schedule C Line 1 whether your shop sold $1,800 or $180,000, and tracking your fees and COGS ensures you only pay tax on real net profit.</p>
+
+      <div class="cta">
+        <div class="eyebrow">Instant Excel &amp; Google Sheets Download on Etsy</div>
+        <h2>Track all 12 months of Etsy statements, COGS, and 2026 split mileage in one workbook</h2>
+        <p>Our 7 tab <strong>2026/2027 Etsy &amp; Handmade Seller Bookkeeping, COGS &amp; Schedule C Workbook (SKU-04, &pound;12.95)</strong> reconciles gross sales, listing/6.5%/Payments fees, Offsite Ads, shipping labels, and refunds automatically, tracks Materials &amp; COGS inventory, applies the July 1 2026 IRS mileage split (72.5&cent; / 76.0&cent;), and estimates quarterly taxes using 2026 Rev. Proc. 2025-32 standard deductions. Shipping physical parcels too? Bundle it with <strong>Margin Rescue 2027</strong> in the <strong>Complete 2027 Etsy Seller Profit &amp; Tax Bundle (SKU-05, &pound;18.95, Save 22%)</strong>.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://www.etsy.com/listing/4647429534/etsy-seller-bookkeeping-spreadsheet-2026" rel="noopener">Get Etsy Seller Bookkeeping Workbook (&pound;12.95) &rarr;</a>
+          <a class="btn ghost" href="https://www.etsy.com/listing/4647429966/2027-etsy-seller-profit-and-tax-bundle" rel="noopener">Get 2027 Seller Profit &amp; Tax Bundle (&pound;18.95, Save 22%)</a>
+        </div>
+        <p class="fine">Universal Excel &amp; Google Sheets (.xlsx) &middot; Zero monthly subscriptions &middot; 48 hour formula bug fix or full refund guarantee.</p>
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+<details><summary>Why is my Etsy 1099-K so much higher than the deposits in my bank account?</summary><p>Form 1099-K Box 1a reports your gross unadjusted order volume (item sales plus shipping charged to buyers) before subtracting refunds, $0.20 listing fees, 6.5% transaction fees, Etsy Payments processing fees, Etsy Ads and Offsite Ads, and shipping labels purchased through Etsy.</p></details>
+<details><summary>Does Etsy include state sales tax collected from buyers on Form 1099-K?</summary><p>No. Because Etsy acts as a Marketplace Facilitator and automatically collects and remits state sales tax to state revenue departments, marketplace collected sales tax is excluded from your 1099-K gross amount.</p></details>
+<details><summary>Where do Etsy fees, Offsite Ads, and Etsy shipping labels go on Schedule C?</summary><p>Gross receipts matching your 1099-K go on Schedule C Line 1, refunded orders go on Line 2 (Returns and allowances), listing/transaction/processing fees typically go on Line 10 (Commissions and fees), Etsy Ads and Offsite Ads go on Line 8 (Advertising), and shipping labels go on Line 27b (Other expenses: Postage and shipping).</p></details>
+<details><summary>What if I sold under $20,000 and did not receive an Etsy 1099-K for 2026?</summary><p>You still report your gross shop receipts and deduct your allowable Etsy fees, shipping labels, materials COGS, and studio expenses on Schedule C. Additionally, several states require 1099-K issuance at $600 to $2,500 even when you are below the federal $20,000 and 200 transaction threshold.</p></details>
+<details><summary>Can I deduct trips to the post office and craft supply stores on top of Etsy fees?</summary><p>Yes. Business miles driven to drop off USPS/UPS/FedEx parcels or pick up raw materials are deductible on Schedule C Line 9 using the 2026 IRS split standard mileage rates: 72.5 cents per mile from January 1 through June 30, 2026, and 76.0 cents per mile from July 1 through December 31, 2026.</p></details>
+      <p class="disclaimer"><strong>Educational bookkeeping and arithmetic model, not tax advice.</strong> Small Desk Tools is not a CPA firm, Enrolled Agent, or law firm, and is not affiliated with the Internal Revenue Service, Etsy, Uber, Lyft, DoorDash, or Instacart. Figures illustrate published 2026 IRS rules and platform fee structures. Confirm final Schedule C entries and quarterly estimated payments on irs.gov or with a qualified tax professional before filing.</p>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-box">
+        <strong>On this page</strong>
+        <ol><li><a href="#why-gap">Why 1099-K exceeds bank payouts</a></li><li><a href="#worked-reconciliation">Worked $68,070 shop ledger</a></li><li><a href="#reconciler">Interactive 1099-K reconciler</a></li><li><a href="#cogs-part-iii">Part III COGS vs supplies</a></li><li><a href="#thresholds">No 1099-K? Rules that apply</a></li><li><a href="#faq">FAQ</a></li></ol>
+      </div>
+      <div class="side-cta">
+        <span class="k">Etsy Seller Spreadsheets</span>
+        <strong>7 Tab Etsy Bookkeeping &amp; Schedule C Workbook</strong>
+        <p>Reconcile monthly Etsy statements, fees, labels, Part III Materials COGS, and 2026 split mileage in Google Sheets &amp; Excel.</p>
+        <a class="s-pri" href="https://www.etsy.com/listing/4647429534/etsy-seller-bookkeeping-spreadsheet-2026" rel="noopener">Etsy Bookkeeping · £12.95 →</a>
+        <a class="s-sec" href="https://www.etsy.com/listing/4647429966/2027-etsy-seller-profit-and-tax-bundle" rel="noopener">2027 Profit + Tax Bundle · £18.95</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b>. Bookkeeping, record keeping and business arithmetic tools built by Stephen Brown. Formula guarantee: broken formulas fixed within 48 hours or full refund. Not tax, legal, accounting or financial advice, and not carrier quotes. Not affiliated with HMRC, the IRS, Etsy, Shopify, UPS, FedEx or USPS.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally without cookies, tracking scripts, or external web fonts. &copy; <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="../margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="../guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Rideshare driver deductions</a>
+      <a href="../guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>Product pages</h4>
+      <a href="../schedule-c/">Schedule C Tax Organizer</a>
+      <a href="../margin-rescue/">2027 Etsy Profit, Fee &amp; Pricing Calculator</a>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../">Full catalogue</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.parentNode.querySelector("pre").innerText;
+      var done = function(){ var o = b.textContent; b.textContent = "Copied"; setTimeout(function(){ b.textContent = o; }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+      } else { fallbackCopy(t); done(); }
+    });
+  });
+  function fallbackCopy(t){
+    var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(a);
+  }
+  var tt;
+  function showToast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove("on"); }, 3000);
+  }
+  function copySummaryText(txt, okMsg){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(function(){ showToast(okMsg); }, function(){ fallbackCopy(txt); showToast(okMsg); });
+    } else { fallbackCopy(txt); showToast(okMsg); }
+  }
+
+
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = function(n){
+    var sign = n < 0 ? "-$" : "$";
+    return sign + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  var r2 = function(n){ return Math.round((n + Number.EPSILON) * 100) / 100; };
+  var val = function(id){ var x = parseFloat($(id).value); return isFinite(x) && x > 0 ? x : 0; };
+  var fields = ["et-gross","et-txn","et-pay","et-ads","et-lbl","et-ref","et-cogs","et-opex"];
+  var lastState = {};
+
+  function runEtsy(){
+    var gross = val("et-gross"), txn = val("et-txn"), pay = val("et-pay");
+    var ads = val("et-ads"), lbl = val("et-lbl"), ref = val("et-ref");
+    var cogs = val("et-cogs"), opex = val("et-opex");
+
+    var feesAndLabels = r2(txn + pay + ads + lbl);
+    var totalWithheldGap = r2(feesAndLabels + ref);
+    var netBank = r2(gross - totalWithheldGap);
+    var netProfit = r2(netBank - cogs - opex);
+    var seEarnings = r2(Math.max(0, netProfit) * 0.9235);
+    var seTax = seEarnings >= 400 ? r2(seEarnings * 0.153) : 0;
+    var feePct = gross > 0 ? (feesAndLabels / gross * 100).toFixed(1) : "0.0";
+
+    $("et-r-bank").textContent = usd(netBank);
+    $("et-r-bank-sub").textContent = "Gap vs 1099-K: " + usd(totalWithheldGap);
+    $("et-r-fees").textContent = usd(feesAndLabels);
+    $("et-r-fees-sub").textContent = feePct + "% of gross + " + usd(ref) + " Line 2";
+    $("et-r-cogs").textContent = usd(cogs);
+    $("et-r-cogs-sub").textContent = opex > 0 ? ("+" + usd(opex) + " studio/mileage") : "Schedule C Line 4";
+    $("et-r-prof").textContent = usd(netProfit);
+    $("et-k-prof").className = "kpi " + (netProfit < 0 ? "bad" : "good");
+    $("et-r-se").textContent = "Est. SE tax: " + usd(seTax);
+    $("et-msg").textContent = gross > 0
+      ? ("Reporting 1099-K gross without deducting fees, labels & refunds would overstate profit by " + usd(totalWithheldGap) + ".")
+      : "Enter your Etsy figures above.";
+
+    lastState = {
+      gross: gross, txn: txn, pay: pay, ads: ads, lbl: lbl, ref: ref,
+      cogs: cogs, opex: opex, feesAndLabels: feesAndLabels, netBank: netBank,
+      netProfit: netProfit, seTax: seTax
+    };
+  }
+
+  fields.forEach(function(id){ $(id).addEventListener("input", runEtsy); });
+
+  function loadPreset(g, t, p, a, l, r, c, o){
+    $("et-gross").value = g.toFixed(2); $("et-txn").value = t.toFixed(2);
+    $("et-pay").value = p.toFixed(2); $("et-ads").value = a.toFixed(2);
+    $("et-lbl").value = l.toFixed(2); $("et-ref").value = r.toFixed(2);
+    $("et-cogs").value = c.toFixed(2); $("et-opex").value = o.toFixed(2);
+    runEtsy();
+  }
+  $("et-p-shop").addEventListener("click", function(){ loadPreset(68070, 4759.78, 2426.60, 2627.85, 5137.60, 1064, 11620.90, 0); });
+  $("et-p-full").addEventListener("click", function(){ loadPreset(68070, 4759.78, 2426.60, 2627.85, 5137.60, 1064, 11620.90, 5715.66); });
+  $("et-p-small").addEventListener("click", function(){ loadPreset(14200, 998.40, 512.10, 340.00, 1180.50, 185.00, 2840.00, 620.00); });
+
+  $("et-copy").addEventListener("click", function(){
+    var s = lastState;
+    var lines = [
+      "ETSY 1099-K TO BANK DEPOSIT & SCHEDULE C RECONCILIATION",
+      "-------------------------------------------------------",
+      "Schedule C Line 1 (Gross Etsy Order Total):  " + usd(s.gross),
+      "Schedule C Line 2 (Refunds & Returns):      -" + usd(s.ref),
+      "Line 10 Listing & 6.5% Transaction Fees:    -" + usd(s.txn),
+      "Line 10 Etsy Payments Processing Fees:      -" + usd(s.pay),
+      "Line 8 Etsy Ads & 15% Offsite Ads:          -" + usd(s.ads),
+      "Line 27b Etsy Shipping Labels Purchased:    -" + usd(s.lbl),
+      "Reconciled Net Etsy Bank Deposits:           " + usd(s.netBank),
+      "",
+      "Part III / Line 4 Materials COGS:           -" + usd(s.cogs),
+      "Off Platform Studio & Split Mileage:        -" + usd(s.opex),
+      "Estimated Net Schedule C Profit:             " + usd(s.netProfit),
+      "Estimated Federal SE Tax (15.3% x 92.35%):   " + usd(s.seTax),
+      "-------------------------------------------------------",
+      "Generated offline via Small Desk Tools (not tax advice)."
+    ];
+    copySummaryText(lines.join("\n"), "Etsy CPA reconciliation copied to clipboard.");
+  });
+
+  runEtsy();
+
+})();
+</script>
+</body>
+</html>

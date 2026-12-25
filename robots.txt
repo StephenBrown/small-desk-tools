@@ -1,0 +1,7 @@
+# Small Desk Tools robots.txt
+# https://StephenBrown.github.io/small-desk-tools is a placeholder. Run ops/configure_and_verify.py --domain <your-domain>
+# before deploy so the Sitemap line points at the live site.
+User-agent: *
+Allow: /
+
+Sitemap: https://StephenBrown.github.io/small-desk-tools/sitemap.xml

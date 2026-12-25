@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Desk Tools: Tax and Margin Worksheets for Sole Traders, 1099 Freelancers and Etsy Sellers</title>
+<meta name="description" content="An independent catalogue of free browser worksheets and spreadsheet workbooks: UK Self Assessment for 31 January 2027, US Schedule C and split mileage, rideshare driver deductions, Etsy 1099-K bookkeeping and the 2027 Etsy profit, fee and pricing calculator. No accounts, arithmetic shown.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="canonical" href="https://stephenbrown.github.io/small-desk-tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small Desk Tools: worksheets for people who do their own books">
+<meta property="og:description" content="UK Self Assessment for 31 January 2027, US Schedule C, rideshare mileage, Etsy 1099-K and 2027 Etsy pricing. Free worksheets, arithmetic shown, no accounts.">
+<meta property="og:image" content="https://stephenbrown.github.io/small-desk-tools/assets/uk-sa-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Small Desk Tools","url":"https://stephenbrown.github.io/small-desk-tools/","description":"Free browser worksheets and spreadsheet workbooks for UK sole traders, US 1099 freelancers, rideshare drivers and Etsy sellers."}
+</script>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}
+</style>
+<style>
+/* Page: catalogue */
+.intro{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}
+.intro h1{max-width:19ch}
+.specimen{background:var(--sheet);border-top:1px solid var(--ink);margin:4px 0 0}
+.specimen caption{font:13px/1.4 var(--mono);color:var(--graphite);text-align:left;padding:0 0 6px;caption-side:top}
+.specimen-note{font:13px/1.45 var(--sans);color:var(--graphite);margin:10px 0 0;padding-left:10px;border-left:1px solid var(--rule)}
+.cal td.when{white-space:nowrap;font-family:var(--mono);font-size:14.5px}
+.cal td.days{white-space:nowrap;text-align:right;font-family:var(--mono);font-size:14.5px}
+.cal tr.uk td{color:var(--crimson)}
+.cal tr.uk td a{color:var(--crimson)}
+.cal tr.past td{color:var(--graphite);text-decoration:line-through}
+
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:0 34px;align-items:start}
+.entry-no{font:13px/1 var(--mono);color:var(--graphite);margin:0 0 10px}
+.entry-no b{color:var(--ink);font-weight:600}
+.feature h2{font-size:clamp(26px,3vw,36px);max-width:20ch}
+.facts{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--rule);max-width:var(--measure)}
+.facts li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--rule-soft);font-size:15.5px}
+.facts li span:first-child{color:var(--graphite);font-size:14px}
+
+table.cat td.no{font:14px var(--mono);color:var(--graphite);width:3.4em}
+table.cat td.title b{font:600 17px/1.3 var(--serif);display:block;margin:0 0 3px}
+table.cat td.title span{font-size:14.5px;color:var(--graphite);display:block;max-width:52ch}
+table.cat td.where{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.cat td.links{white-space:nowrap;font-size:14.5px}
+table.cat td.links a{display:block;margin:0 0 4px}
+table.cat .was{font-size:13px;color:var(--graphite);font-style:italic}
+
+.principles{counter-reset:p;list-style:none;margin:0;padding:0;max-width:var(--measure);border-top:1px solid var(--rule)}
+.principles li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule-soft)}
+.principles li::before{counter-increment:p;content:counter(p, upper-roman) ".";font:14px/1.6 var(--mono);color:var(--graphite)}
+.principles b{font-family:var(--serif);font-size:17px}
+
+@media (max-width:980px){ .intro{grid-template-columns:minmax(0,1fr)} .feature{grid-template-columns:minmax(0,1fr)} .feature .specimen{margin-top:22px} }
+@media (max-width:720px){
+  table.cat thead,table.cal thead{display:none}
+  table.cat tr{display:grid;grid-template-columns:3em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+  table.cat td{border:0;padding:6px 6px}
+  table.cat td.where,table.cat td.links{grid-column:2}
+  table.cal tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;border-bottom:1px solid var(--rule);padding:8px 0}
+  table.cal td{border:0;padding:2px 0}
+  table.cal td.when{grid-column:1;grid-row:1;font-weight:600}
+  table.cal td.days{grid-column:2;grid-row:1}
+  table.cal td.what{grid-column:1/3;grid-row:2}
+  table.cal td:nth-child(3){grid-column:1/3;grid-row:3;font-size:14.5px}
+  .facts li{grid-template-columns:1fr;gap:2px}
+  .cal td.what span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="./" aria-current="page">Small Desk Tools</a>
+    <span class="folio">Catalogue of worksheets and workbooks · winter 2026/27</span>
+    <nav aria-label="Primary">
+      <a href="#calendar">January dates</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#guides">Guides</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+<section class="row intro" aria-labelledby="h1">
+  <div class="main">
+    <p class="kicker">An independent tax and margin ledger catalogue</p>
+    <h1 id="h1">Worksheets for people who do their own books.</h1>
+    <p class="lead">Free browser worksheets and plain spreadsheet workbooks for UK sole traders, US 1099 freelancers, rideshare drivers and Etsy sellers. Each one does one job, shows every line of its arithmetic and runs locally in your browser or spreadsheet.</p>
+    <div class="acts">
+      <a class="btn" href="uk-self-assessment/">UK Self Assessment worksheet →</a>
+      <a class="btn ghost" href="#catalogue">The full catalogue</a>
+    </div>
+  </div>
+  <div class="margin">
+    <table class="ledger specimen" aria-label="Worked SA103S accounting specimen">
+      <caption>Worked specimen · SA103S 2025/26 (£42,500 turnover)</caption>
+      <tbody>
+        <tr><td class="box">Box 9</td><td>Turnover</td><td class="amt">£42,500.00</td></tr>
+        <tr class="quiet"><td class="box">Box 20</td><td>Allowable costs</td><td class="amt">(£6,580.00)</td></tr>
+        <tr class="sub"><td class="box">Box 31</td><td>Taxable profit</td><td class="amt">£35,920.00</td></tr>
+        <tr><td class="box">IT</td><td>Income Tax (20%)</td><td class="amt">£4,670.00</td></tr>
+        <tr><td class="box">NIC 4</td><td>Class 4 NIC (6%)</td><td class="amt">£1,401.00</td></tr>
+        <tr class="sub"><td class="box">Bal.</td><td>Balancing payment</td><td class="amt">£6,071.00</td></tr>
+        <tr><td class="box">POA 1</td><td>First payment on account</td><td class="amt">£3,035.50</td></tr>
+        <tr class="total due"><td class="box">31 Jan</td><td>Due 31 January 2027</td><td class="amt">£9,106.50</td></tr>
+        <tr class="quiet"><td class="box">31 Jul</td><td>Due 31 July 2027</td><td class="amt">£3,035.50</td></tr>
+      </tbody>
+    </table>
+    <p class="specimen-note">Calculated directly in the browser on <a href="uk-self-assessment/">Entry 01</a>. Excel and Google Sheets workbooks are sold through Etsy with unlocked formulas.</p>
+  </div>
+</section>
+
+<section class="row" id="calendar" aria-labelledby="cal-h">
+  <div class="main">
+    <h2 id="cal-h">The January calendar</h2>
+    <p class="prose muted">Four dates that decide most of our readers' month. Days are counted from today on your device.</p>
+    <table class="ledger cal">
+      <thead><tr><th scope="col">Date</th><th scope="col">What happens</th><th scope="col">Worksheet</th><th scope="col" class="amt">Days</th></tr></thead>
+      <tbody>
+        <tr data-date="2027-01-15"><td class="when">Fri 15 Jan 2027</td><td class="what">US fourth quarter estimated tax payment <span class="muted">(Form 1040-ES, 2026 tax year)</span></td><td><a href="schedule-c/free-calculator.html">Q4 estimate</a></td><td class="days">.</td></tr>
+        <tr data-date="2027-01-17"><td class="when">Sun 17 Jan 2027</td><td class="what">USPS shipping prices change <span class="muted">(Ground Advantage and Priority Mail)</span></td><td><a href="margin-rescue/free-calculator.html">Etsy pricing</a></td><td class="days">.</td></tr>
+        <tr data-date="2027-01-31" class="uk"><td class="when">Sun 31 Jan 2027</td><td class="what">UK Self Assessment: file the 2025/26 return and pay by 23:59 <span>(balancing payment plus first payment on account)</span></td><td><a href="uk-self-assessment/">What you owe</a></td><td class="days">.</td></tr>
+        <tr data-date="2027-02-01"><td class="when">Mon 1 Feb 2027</td><td class="what">Forms 1099-NEC due to contractors and the IRS <span class="muted">(31 January falls on a Sunday)</span></td><td><a href="guides/1099-schedule-c-cpa-handoff-checklist.html">Checklist</a></td><td class="days">.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>UK:</b> the 31 January deadline covers both filing and paying. The paper deadline passed on 31 October 2026. <cite>TMA 1970 s.8, s.59B</cite></p>
+    <p class="sn"><b>US:</b> estimated payments and 1099 deadlines move to the next business day when they land on a weekend. <cite>IRC s.7503</cite></p>
+    <p class="sn"><b>USPS:</b> new domestic prices from 17 January 2027 per the Postal Regulatory Commission filing. <cite>USPS price change notice</cite></p>
+  </div>
+</section>
+
+<section class="row" id="uk" aria-labelledby="uk-h">
+  <div class="main feature">
+    <div>
+      <p class="entry-no"><b>Entry 01</b> · UK · deadline 31 January 2027</p>
+      <h2 id="uk-h">UK Self Assessment for sole traders, 2025/26</h2>
+      <p class="prose">The free worksheet works out the figure most people only see when they press submit: the balancing payment for 2025/26 <em>plus</em> the first payment on account for 2026/27, due on the same day. It also tests the £1,000 trading allowance against your real costs and maps each figure to its SA103S or SA103F box.</p>
+      <ul class="facts">
+        <li><span>Income Tax</span><span>England, Wales and NI bands or the six Scottish bands, with the taper above £100,000</span></li>
+        <li><span>National Insurance</span><span>Class 4 at 6% and 2%; voluntary Class 2 below £6,845</span></li>
+        <li><span>Costs</span><span>Expenses, 45p and 25p mileage, use of home flat rates</span></li>
+        <li><span>Cash table</span><span>31 January 2027 total and the 31 July 2027 payment</span></li>
+        <li><span>Next year</span><span>Making Tax Digital note for turnover over £30,000</span></li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="uk-self-assessment/">Open the free worksheet →</a>
+        <a class="btn ghost" href="https://www.etsy.com/listing/4647438271/uk-self-assessment-spreadsheet-2025-2026">The workbook on Etsy</a>
+      </div>
+    </div>
+    <table class="ledger specimen" aria-label="Trading allowance comparison specimen">
+      <caption>Allowance test on £42,500 turnover (2025/26)</caption>
+      <tbody>
+        <tr><td>Actual costs (Box 20)</td><td class="amt">£6,580.00</td></tr>
+        <tr><td>Tax &amp; NIC with actual costs</td><td class="amt">£6,071.00</td></tr>
+        <tr class="quiet"><td>Trading allowance (Box 10.1)</td><td class="amt">£1,000.00</td></tr>
+        <tr class="quiet"><td>Tax &amp; NIC with allowance</td><td class="amt">£7,521.80</td></tr>
+        <tr class="total"><td>Actual costs save</td><td class="amt">£1,450.80</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Why 150%?</b> In the first year nothing has been paid in advance, so January holds the full year plus half of it again. <cite>TMA 1970 s.59A</cite></p>
+    <p class="sn"><b>Rates</b> are the published 2025/26 figures. Box numbers are read from HMRC's <cite>SA103S 2026</cite> and <cite>SA103F 2026</cite> pages.</p>
+  </div>
+</section>
+
+<section class="row" id="catalogue" aria-labelledby="cat-h">
+  <div class="main">
+    <h2 id="cat-h">The catalogue</h2>
+    <p class="prose muted">Every workbook comes with a free worksheet or guide so you can check the arithmetic before you buy. Workbooks are sold and delivered through Etsy.</p>
+    <table class="ledger cat">
+      <thead><tr><th scope="col">No.</th><th scope="col">Title and who it is for</th><th scope="col">Rules</th><th scope="col">Free · paid</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="no">01</td>
+          <td class="title"><b>UK Sole Trader Self Assessment &amp; MTD Workbook</b><span>Income, expenses, mileage and use of home logs feeding an SA103 summary, the tax and Class 4 computation and quarterly totals for MTD bridging software.</span></td>
+          <td class="where">HMRC 2025/26<br>and 2026/27</td>
+          <td class="links"><a href="uk-self-assessment/">Free worksheet</a><a href="https://www.etsy.com/listing/4647438271/uk-self-assessment-spreadsheet-2025-2026">Workbook on Etsy</a></td>
+        </tr>
+        <tr>
+          <td class="no">02</td>
+          <td class="title"><b>2026/2027 Schedule C Tax Organizer</b><span>For US 1099 freelancers and sole proprietors. Sort bank and payout exports to Schedule C lines, log trips at the split 2026 mileage rate, and print a packet for your preparer.</span></td>
+          <td class="where">IRS 2026<br>Schedule C</td>
+          <td class="links"><a href="schedule-c/free-calculator.html">Free Q4 worksheet</a><a href="schedule-c/">About the organizer</a><a href="https://www.etsy.com/listing/4647415120/2026-schedule-c-tax-spreadsheet-1099">Workbook on Etsy</a></td>
+        </tr>
+        <tr>
+          <td class="no">03</td>
+          <td class="title"><b>Rideshare and Delivery Driver Split Mileage Workbook</b><span>For Uber, Lyft, DoorDash and Instacart drivers. Dates each trip to 72.5¢ (to 30 June) or 76¢ (from 1 July), and lists the costs that still stack on top of standard mileage.</span></td>
+          <td class="where">IRS 2026<br>mileage</td>
+          <td class="links"><a href="guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Free driver worksheet</a><a href="https://www.etsy.com/listing/4647415630/rideshare-driver-mileage-log-2026-split">Workbook on Etsy</a></td>
+        </tr>
+        <tr>
+          <td class="no">04</td>
+          <td class="title"><b>Etsy Seller Bookkeeping and 1099-K Reconciler</b><span>Explains why Form 1099-K Box 1a is larger than your bank deposits, line by line, and carries fees, labels and cost of goods to the right Schedule C lines.</span></td>
+          <td class="where">IRS 2026<br>1099-K</td>
+          <td class="links"><a href="guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Free reconciler</a><a href="https://www.etsy.com/listing/4647429534/etsy-seller-bookkeeping-spreadsheet-2026">Workbook on Etsy</a></td>
+        </tr>
+        <tr>
+          <td class="no">05</td>
+          <td class="title"><b>2027 Etsy Profit, Fee &amp; Pricing Calculator</b><span>Profit per order after Etsy fees, Offsite Ads and the 2027 UPS, FedEx and USPS increases, with the price that restores your margin for every product. <span class="was">Formerly Margin Rescue 2027.</span></span></td>
+          <td class="where">Etsy fees<br>2027 carriers</td>
+          <td class="links"><a href="margin-rescue/free-calculator.html">Free single item worksheet</a><a href="margin-rescue/">About the calculator</a><a href="https://www.etsy.com/listing/4647425061/etsy-shipping-increase-profit-calculator">Workbook on Etsy</a></td>
+        </tr>
+        <tr>
+          <td class="no">06</td>
+          <td class="title"><b>2027 Etsy Seller Profit and Tax Bundle</b><span>Entries 04 and 05 together: the bookkeeping and 1099-K workbook plus the pricing calculator.</span></td>
+          <td class="where">Bundle</td>
+          <td class="links"><a href="https://www.etsy.com/listing/4647429966/2027-etsy-seller-profit-and-tax-bundle">Bundle on Etsy</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="margin">
+    <p class="sn"><b>Prices</b> are set on Etsy and shown on each listing, including any January sale. We do not print them here so they cannot go stale.</p>
+    <p class="sn"><b>Formula guarantee:</b> if you find a broken formula, tell us and we fix it within 48 hours or refund you.</p>
+  </div>
+</section>
+
+<section class="row" id="guides" aria-labelledby="g-h">
+  <div class="main">
+    <h2 id="g-h">Reading room</h2>
+    <p class="prose muted">Worked guides, each with the sums written out and a worksheet at the end.</p>
+    <ol class="leaders">
+      <li><a class="t" href="guides/uk-making-tax-digital-2026-2027-sole-trader-guide.html">UK Making Tax Digital 2026 and 2027 for sole traders</a><span class="dots"></span><span class="r">UK</span></li>
+      <li><a class="t" href="guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html">Etsy 1099-K against bank deposits, reconciled</a><span class="dots"></span><span class="r">US</span></li>
+      <li><a class="t" href="guides/rideshare-delivery-driver-2026-tax-deductions-guide.html">Rideshare and delivery driver deductions for 2026</a><span class="dots"></span><span class="r">US</span></li>
+      <li><a class="t" href="guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html">The 2026 split mileage rate on 18,000 miles</a><span class="dots"></span><span class="r">US</span></li>
+      <li><a class="t" href="guides/2026-irs-split-mileage-rate.html">The 2026 split mileage rate: the short formula</a><span class="dots"></span><span class="r">US</span></li>
+      <li><a class="t" href="guides/2027-usps-ups-fedex-rate-increase.html">2027 USPS, UPS and FedEx increases</a><span class="dots"></span><span class="r">US</span></li>
+      <li><a class="t" href="guides/1099-schedule-c-cpa-handoff-checklist.html">What to hand your preparer: the Schedule C checklist</a><span class="dots"></span><span class="r">US</span></li>
+    </ol>
+  </div>
+  <div class="margin">
+    <p class="sn">Guides cite their sources in the margin. If a figure changes, the date at the top of the guide changes with it.</p>
+  </div>
+</section>
+
+<section class="row" id="about" aria-labelledby="ab-h">
+  <div class="main">
+    <h2 id="ab-h">How these are made</h2>
+    <ol class="principles">
+      <li><span><b>One job each.</b> A worksheet answers one question, such as what is due on 31 January, and stops there.</span></li>
+      <li><span><b>Arithmetic on the page.</b> Every result is shown as numbered lines you can follow with a calculator.</span></li>
+      <li><span><b>Local figures only.</b> You type or paste the totals you choose; the worksheets never connect to bank feeds or store accounts.</span></li>
+      <li><span><b>Primary sources.</b> Rates and box numbers come from HMRC and IRS publications, named in the margin.</span></li>
+      <li><span><b>Pay once.</b> Workbooks are one purchase with no renewal, and stay yours next year.</span></li>
+    </ol>
+  </div>
+  <div class="margin">
+    <p class="sn">Made by Stephen Brown. Small Desk Tools is not an accountancy firm and does not give tax advice. Check figures with HMRC, the IRS or a qualified adviser.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b>. Bookkeeping, record keeping and business arithmetic tools. Not tax, legal, accounting or financial advice, and not carrier quotes. Not affiliated with HMRC, the IRS, Etsy, Shopify, UPS, FedEx or USPS.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally in your browser without cookies, tracking scripts, or external web fonts. © <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Rideshare driver deductions</a>
+      <a href="guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>Product pages</h4>
+      <a href="schedule-c/">Schedule C Tax Organizer</a>
+      <a href="margin-rescue/">2027 Etsy Profit, Fee &amp; Pricing Calculator</a>
+      <a href="https://www.etsy.com/listing/4647438271/uk-self-assessment-spreadsheet-2025-2026">UK workbook on Etsy</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var now = new Date(); now.setHours(0,0,0,0);
+  Array.prototype.forEach.call(document.querySelectorAll("tr[data-date]"), function(tr){
+    var p = tr.getAttribute("data-date").split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var n = Math.round((d - now) / 86400000), cell = tr.querySelector(".days");
+    cell.textContent = n > 1 ? n + " days" : n === 1 ? "tomorrow" : n === 0 ? "today" : "passed";
+    if (n < 0) tr.classList.add("past");
+  });
+  document.getElementById("yr").textContent = String(Math.max(2026, now.getFullYear()));
+})();
+</script>
+</body>
+</html>

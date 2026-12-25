@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 2026 Split Mileage &amp; Q4 1099 Estimated Tax Calculator (72.5¢ / 76¢) | No Signup</title>
+<meta name="description" content="Free calculator for freelancers and 1099 workers: 2026 split IRS mileage deduction (72.5¢ Jan to Jun, 76¢ Jul to Dec), net Schedule C profit, self employment tax, 50% SE deduction and your Q4 estimated payment due Jan 15, 2027. Runs in your browser. Nothing is sent anywhere.">
+<meta name="theme-color" content="#FAF8F3">
+<!-- DEPLOY: https://StephenBrown.github.io/small-desk-tools is replaced by ops/configure_and_verify.py --domain -->
+<link rel="canonical" href="https://StephenBrown.github.io/small-desk-tools/schedule-c/free-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free 2026 Split Mileage &amp; Q4 1099 Tax Calculator">
+<meta property="og:description" content="The IRS changed the 2026 mileage rate on July 1. Get your correct deduction, SE tax and Jan 15 Q4 payment in 30 seconds. No signup, 100% in your browser.">
+<meta property="og:image" content="https://StephenBrown.github.io/small-desk-tools/assets/schedule-c-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Free 2026 Split Mileage & Q4 1099 Estimated Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any (runs in browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates the 2026 split IRS business mileage deduction (72.5 cents Jan to Jun, 76 cents Jul to Dec), net Schedule C profit, self employment tax and the Q4 2026 estimated tax payment due Jan 15, 2027."}
+</script>
+<style>
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#fff; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#CFCAC0;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --red:#8B261D;
+  --serif:"Iowan Old Style","Charter","Georgia",ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Menlo","Consolas",monospace;
+  --shadow:0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.55;font-size:16.5px;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{color:var(--navy-2)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid #1B4D3E;outline-offset:2px}
+
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px}
+.brand-mark{width:28px;height:28px;border-radius:0;background:var(--navy);display:grid;place-items:center}
+.top-r{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.top-r .note{color:var(--emerald);font-weight:600;white-space:nowrap}
+
+.intro{padding:44px 0 26px;text-align:left}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--emerald)}
+.intro h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:12px 0 14px;max-width:860px;letter-spacing:-.02em}
+.intro p{color:var(--slate);font-size:18px;max-width:720px;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:0;padding:8px 12px;font-size:14px;color:var(--slate)}
+.fact b{color:var(--navy);font-family:var(--mono);font-weight:700}
+
+.calc{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:start;padding-bottom:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:none}
+.card-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-h h2{font-size:19px}
+.card-h .note{font-size:12.5px;color:var(--muted)}
+.card-b{padding:18px 20px 20px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:block;margin-bottom:12px}
+.field .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.field .lab small{font-weight:500;color:var(--muted);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.inp{position:relative}
+.inp input,.inp select{width:100%;height:46px;border:1px solid var(--line-2);border-radius:0;padding:0 12px;background:#fff;color:var(--ink);font-family:var(--mono);font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .12s, box-shadow .12s}
+.inp select{font-family:var(--sans);font-size:15px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.inp.money input{padding-left:26px}
+.inp.money::before{content:"$";position:absolute;left:12px;top:50%;transform:none;color:var(--muted);font-family:var(--mono)}
+.inp.mi input{padding-right:40px}
+.inp.mi::after{content:"mi";position:absolute;right:12px;top:50%;transform:none;color:var(--muted);font-size:13px}
+.inp input:hover,.inp select:hover{border-color:var(--faint)}
+.inp input:focus,.inp select:focus{outline:none;border-color:var(--emerald);box-shadow:none}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--slate);cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--emerald);flex:none}
+.actions-l{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--navy-2);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+
+/* Results */
+.res{position:sticky;top:16px}
+.q4{padding:22px 22px 20px;background:var(--navy);color:#dbe4f0;border-radius:0}
+.q4 .l{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B4D3E}
+.q4 .v{font:700 clamp(40px,6vw,56px)/1.05 var(--serif);color:#fff;margin:8px 0 6px;letter-spacing:-.02em}
+.q4 .s{font-size:14px;color:#b6c4d8}
+.q4 .s b{color:#fff}
+.q4 .due{display:inline-block;margin-top:12px;font-size:12.5px;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.35);color:#CFCAC0;padding:5px 10px;border-radius:0}
+.lines{padding:6px 22px 4px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ln:last-child{border-bottom:0}
+.ln .k{font-size:14.5px;color:var(--slate)}
+.ln .k small{display:block;font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.ln .v{font:600 16px var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
+.ln.hl .v{color:var(--emerald)}
+.ln.big .k{font-weight:700;color:var(--ink)}
+.ln.big .v{font-size:18px;font-weight:700;color:var(--navy)}
+.ln.neg .v{color:var(--red)}
+.split-bar{display:flex;height:8px;border-radius:0;overflow:hidden;background:var(--tint);margin-top:8px}
+.split-bar span{display:block;height:100%}
+.split-bar .a{background:#4A4843}
+.split-bar .b{background:var(--emerald)}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 22px 20px;border-top:1px solid var(--line);background:#FAF8F3;border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--sans);padding:13px 16px;border-radius:0;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:#1B4D3E}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.res-actions .btn-primary{flex:1 1 220px}
+.alert{margin:0 22px 14px;padding:10px 12px;border-radius:0;font-size:13.5px;background:var(--amber-soft);border:1px solid #CFCAC0;color:#92400e;display:none}
+.alert.on{display:block}
+
+/* Upgrade banner (single CTA) */
+.upgrade{margin:8px 0 40px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--emerald);border-radius:0;padding:22px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;box-shadow:none}
+.upgrade .ic{width:48px;height:48px;border-radius:0;background:var(--emerald-soft);border:1px solid var(--emerald-line);display:grid;place-items:center}
+.upgrade h3{font-size:20px;margin-bottom:4px}
+.upgrade p{margin:0;color:var(--slate);font-size:15px}
+.upgrade .price{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:6px}
+
+/* Method */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:40px}
+.calc > *,.method > *{min-width:0}
+.method .card-b h3{font-size:18px;margin:4px 0 10px}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--tint);border:1px solid var(--line);border-radius:0;padding:14px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+.method ul{padding-left:18px;margin:8px 0 0;color:var(--slate);font-size:14.5px}
+.method li{margin-bottom:7px}
+.dates{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.dates td{padding:9px 0;border-bottom:1px solid var(--line);color:var(--slate)}
+.dates td:last-child{text-align:right;font-family:var(--mono);color:var(--ink)}
+.dates tr.now td{color:var(--emerald);font-weight:700}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.disclaimer{background:var(--amber-soft);border:1px solid #CFCAC0;border-radius:0;padding:16px 18px;font-size:13.5px;color:#78350f;margin-bottom:40px}
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--slate)}
+
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--navy);color:#dbe4f0;font-size:13.5px;box-shadow:none;transform:translateY(0);transition:transform .2s}
+.mbar b{display:block;font:700 22px/1.1 var(--serif);color:#fff}
+.mbar a{color:#141413;background:#1B4D3E;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:0;white-space:nowrap}
+.mbar.hide{transform:translateY(110%)}
+@media (max-width:920px){.mbar{display:flex}body{padding-bottom:76px}}
+@media print{.mbar{display:none!important}}
+.toast{position:fixed;left:50%;bottom:22px;transform:none;opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:0;font-size:14px;transition:all .2s;z-index:50;pointer-events:none;max-width:92vw}
+.toast.on{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .calc,.method{grid-template-columns:1fr}
+  .res{position:static}
+  .upgrade{grid-template-columns:1fr;text-align:left}
+  .upgrade .ic{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .brand{font-size:14px}
+  .row2{grid-template-columns:1fr}
+  .top-r .t{display:none}
+  .intro{padding:30px 0 20px}
+  .intro p{font-size:16.5px}
+  .card-b,.lines{padding-left:16px;padding-right:16px}
+  .q4{padding:20px 16px}
+  .res-actions{padding:14px 16px 16px}
+  .res-actions .btn{flex:1 1 100%}
+}
+@media print{
+  header.top,.upgrade,.res-actions,.share,footer,.toast,.actions-l{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none}
+  .q4{background:#fff;color:#000;border-bottom:2px solid #000}
+  .q4 .v{color:#000}
+}
+
+.paid{margin:8px 0 40px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center;background:#141413;color:#dbe4f0;border:1px solid #141413;border-radius:0;padding:22px}
+.paid img{display:block;width:100%;height:auto;border-radius:0;border:1px solid rgba(255,255,255,.16)}
+.paid .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B4D3E}
+.paid h3{font-family:"Iowan Old Style","Charter","Georgia",ui-serif,serif;color:#fff;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:8px 0 10px}
+.paid p{margin:0 0 18px;color:#c3cfe0;font-size:15.5px;max-width:620px}
+.paid a.buy{display:inline-flex;align-items:center;gap:8px;background:#1B4D3E;color:#06281d;font-weight:700;font-size:16.5px;padding:15px 22px;border-radius:0;text-decoration:none}
+.paid a.buy:hover{background:#1B4D3E}
+.paid .fine{display:block;margin-top:10px;font-size:13px;color:#93a5bf}
+@media (max-width:720px){.paid{grid-template-columns:1fr;padding:18px}}
+@media print{.paid{display:none!important}}
+</style>
+<style id="sdt-core">/* Small Desk Tools ledger core. Source of truth: storefront/DESIGN-SDT.md */
+:root{
+  --paper:#FAF8F3; --sheet:#FFFFFF; --ink:#141413; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --measure:66ch; --margin:16rem;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-kerning:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0;margin:0}
+p{margin:0 0 1em}
+.num,td.amt,th.amt,.amt,code,kbd{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.sc{font-variant:small-caps;letter-spacing:.04em;text-transform:lowercase}
+.muted{color:var(--graphite)}
+.page{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* Masthead: printed register heading with a double rule */
+.mast{background:var(--paper);border-bottom:3px double var(--ink)}
+.mast-in{max-width:1180px;margin:0 auto;padding:18px 28px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 28px;align-items:baseline}
+.mark{font:600 21px/1.1 var(--serif);color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.05em}
+.mark:hover{color:var(--ink)}
+.folio{font:13px/1.3 var(--mono);color:var(--graphite)}
+.mast nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.mast nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.mast nav a:hover,.mast nav a[aria-current]{border-bottom-color:var(--ink)}
+
+/* Folio grid: main column plus right margin for sidenotes */
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--margin);gap:0 44px;padding:40px 0;border-bottom:1px solid var(--rule)}
+.row > .main{min-width:0}
+.row > .margin{min-width:0;padding-top:4px}
+.row:last-child{border-bottom:0}
+.sn{font:13.5px/1.5 var(--sans);color:var(--graphite);margin:0 0 18px;padding-left:10px;border-left:1px solid var(--rule)}
+.sn b,.sn strong{color:var(--ink);font-weight:600}
+.sn cite{font-style:normal;font-variant:small-caps;letter-spacing:.03em;color:var(--ink)}
+.prose{max-width:var(--measure)}
+.kicker{font:13px/1.3 var(--mono);color:var(--graphite);margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:var(--measure);color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 12px}
+h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+
+/* Buttons: square, ink */
+.btn{display:inline-block;font:600 16px/1 var(--sans);padding:14px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;border-radius:0;cursor:pointer}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Stamp: crimson, only for statutory dates and money owed */
+.stamp{display:inline-block;border:1px solid var(--crimson);color:var(--crimson);font:600 13px/1.2 var(--mono);padding:5px 8px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.2deg)}
+.warn{color:var(--crimson)}
+
+/* Ledger tables */
+table.ledger{width:100%;border-collapse:collapse;background:var(--sheet);font-size:15.5px;border-top:1px solid var(--ink)}
+table.ledger caption{caption-side:top;text-align:left;font:600 17px/1.3 var(--serif);padding:0 0 8px}
+table.ledger th,table.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);text-align:left;vertical-align:top}
+table.ledger thead th{font:600 12.5px/1.3 var(--sans);color:var(--graphite);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);background:var(--wash)}
+table.ledger td.amt,table.ledger th.amt{text-align:right;white-space:nowrap}
+table.ledger td.ln{font:13px var(--mono);color:var(--graphite);width:3.2em}
+table.ledger td.box{font:13px var(--mono);color:var(--graphite);white-space:nowrap}
+table.ledger tr.sub td{border-top:1px solid var(--ink)}
+table.ledger tr.total td{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700}
+table.ledger tr.due td{color:var(--crimson)}
+table.ledger tr.quiet td{color:var(--graphite)}
+
+/* Dotted leaders list (tables of contents) */
+.leaders{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.leaders li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.leaders li .t{flex:0 1 auto}
+.leaders li .dots{flex:1 1 auto;border-bottom:1px dotted var(--graphite);transform:translateY(-4px);min-width:24px}
+.leaders li .r{flex:0 0 auto;font:13px var(--mono);color:var(--graphite)}
+
+/* Footer: colophon */
+.colophon{border-top:3px double var(--ink);margin-top:0;padding:28px 0 44px;font-size:14px;color:var(--graphite)}
+.colophon .cols{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:32px}
+.colophon h4{font:600 13px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:0 0 8px}
+.colophon a{color:var(--graphite);display:block;margin:0 0 5px}
+.colophon a:hover{color:var(--ink)}
+.colophon p{margin:0 0 10px;max-width:60ch}
+
+@media (max-width:980px){
+  .row{grid-template-columns:minmax(0,1fr);padding:32px 0}
+  .row > .margin{padding-top:18px}
+  .colophon .cols{grid-template-columns:1fr 1fr}
+  .colophon .cols > div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page,.mast-in{padding-left:18px;padding-right:18px}
+  .mast-in{grid-template-columns:1fr}
+  .colophon .cols{grid-template-columns:1fr}
+  table.ledger{font-size:14.5px}
+  table.ledger th,table.ledger td{padding:8px 6px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .mast nav,.acts,.noprint{display:none!important}
+  .row{grid-template-columns:minmax(0,1fr) 12rem;padding:14px 0}
+}</style>
+<style id="sdt-ledger">/* Small Desk Tools ledger overrides for subpages and guides (DESIGN-SDT.md) */
+:root{
+  --navy:#141413; --navy-2:#1B4D3E; --ink:#141413; --slate:#4A4843; --muted:#4A4843; --faint:#4A4843;
+  --line:#CFCAC0; --line-2:#CFCAC0; --bg:#FAF8F3; --paper:#FAF8F3; --sheet:#FFFFFF; --tint:#F2EFE6;
+  --emerald:#1B4D3E; --emerald-2:#1B4D3E; --emerald-soft:#F2EFE6; --emerald-line:#1B4D3E;
+  --amber:#8B261D; --amber-soft:#F2EFE6; --red:#8B261D; --red-soft:#F2EFE6;
+  --green:#1B4D3E; --crimson:#8B261D; --wash:#F2EFE6; --graphite:#4A4843; --rule:#CFCAC0; --rule-soft:#E6E2D8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r:0px; --shadow:none;
+}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:0}
+a{color:var(--green)}
+a:hover{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:44px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+section.card{padding:0;border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.eyebrow,.kicker{font:600 12.5px/1.3 var(--mono);color:var(--graphite);text-transform:none;font-variant:small-caps;letter-spacing:.05em}
+.lrow .k,.lines .ln .k,.ltotal .k{font-family:var(--sans);font-variant:normal;letter-spacing:0;font-size:15px;color:var(--ink)}
+.lrow .k small,.lines .ln .k small{font-family:var(--mono);font-size:12px;color:var(--graphite)}
+.lede,.lead{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:66ch}
+p{max-width:66ch}
+.hero{background:var(--paper);padding:42px 0 38px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:0;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lede{max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+.fact{background:transparent;border:0;border-left:2px solid var(--rule);padding:2px 0 2px 10px;border-radius:0;font-size:14.5px;color:var(--graphite)}
+.fact b{font-family:var(--mono);color:var(--ink)}
+.crumbs{font:13.5px/1.4 var(--mono);color:var(--graphite);margin:0 0 12px}
+.crumbs a{color:var(--graphite);text-decoration:none;border-bottom:1px solid var(--rule)}
+.crumbs a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* Square ink buttons everywhere */
+.btn,.buy,.pbtn,.copy,.seg button,.tab{border-radius:0;box-shadow:none;transition:none}
+.btn,.buy{display:inline-block;font:600 15.5px/1.1 var(--sans);padding:13px 20px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer}
+.btn:hover,.buy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-primary,.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-primary:hover,.btn.primary:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-navy{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-navy:hover{background:var(--green);border-color:var(--green);color:var(--paper)}
+.btn-ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn-ghost:hover,.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:none}
+
+/* Inputs: 2px max radius, ledger paper field */
+input[type=text],input[type=number],input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  border-radius:2px;border:1px solid var(--rule);border-bottom:1px solid var(--ink);background:var(--sheet);color:var(--ink)
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;border-color:var(--green)}
+.inp.money::before,.inp.mi::after,.inp.pct::after,.inp.usd::before{
+  top:0;bottom:0;display:flex;align-items:center;transform:none
+}
+
+/* Cards, sheets, panels: hairline rules, zero shadows, zero corners */
+.card,.box,.ledger,.window,.step,.plan,.trust,.netproof,.paid,.cta,.cta-box,.callout,.compare-wrap,.dl-grid,.proof,.kcard,.kpi,.faq details,.toc,.side-card,.side-box,.code,.formula,.calc-card,.alert,.disclaimer{
+  border-radius:0;box-shadow:none;background:var(--sheet);border-color:var(--rule)
+}
+.ledger,.compare-wrap,.card,.calc-card,.window{border:1px solid var(--rule);border-top:2px solid var(--ink)}
+.ledger-top,.chrome,.fbar,.sheet-tabs,.card-h,.box-h{background:var(--wash);border-color:var(--rule)}
+.chrome i{display:none}
+.chrome .file{margin-left:0}
+.seg{background:var(--wash);border:1px solid var(--rule);border-radius:0;padding:3px}
+.seg button{color:var(--graphite)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.ltotal{background:var(--wash);border:0;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);border-radius:0}
+.ltotal .k,.ltotal .v{color:var(--ink)}
+.ledger.is-bad .ltotal{background:var(--wash);border-top:1px solid var(--crimson);border-bottom:3px double var(--crimson)}
+.ledger.is-bad .ltotal .k,.ledger.is-bad .ltotal .v{color:var(--crimson)}
+.lwarn,.alert{background:var(--wash);border:0;border-left:3px solid var(--crimson);color:var(--crimson);border-radius:0}
+.lok{background:var(--wash);border:0;border-left:3px solid var(--green);color:var(--ink);border-radius:0}
+.sq-mark{display:inline-block;width:7px;height:7px;background:var(--green);flex:none;margin-top:7px}
+.assure li{align-items:flex-start}
+.assure .sq-mark{margin-top:8px}
+
+/* Deadlines strip: flat ruled table-like row, no negative float */
+.deadlines{padding:28px 0;margin-top:0;border-bottom:1px solid var(--rule)}
+.dl-grid{transform:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--sheet)}
+.dl{border-right:1px solid var(--rule-soft);padding:16px 18px}
+.dl .date{font-family:var(--mono);color:var(--crimson);letter-spacing:.04em}
+.dl .what{font-family:var(--serif);color:var(--ink);font-size:17.5px}
+.dl .count{font-family:var(--mono);color:var(--graphite);font-weight:600}
+.dl .count.soon{color:var(--crimson)}
+
+/* Tabs */
+.tab{border:1px solid var(--rule);background:var(--sheet);color:var(--graphite);padding:11px 16px}
+.tab .n{border-radius:0;border-color:var(--rule);color:var(--graphite)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"] .n{color:var(--paper);border-color:var(--rule)}
+.side{background:var(--wash)}
+.side div{border-radius:0}
+.side div.on{background:var(--sheet);border-left:3px solid var(--green);color:var(--ink);box-shadow:none}
+.chip,.line,.pbtn{border-radius:0;background:var(--wash);color:var(--ink);border:1px solid var(--rule)}
+.chip.ok,.line.m{background:var(--wash);color:var(--green);border-color:var(--green)}
+.pbtn:hover,.pbtn[aria-pressed="true"],.pbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Sheet & paper previews */
+.paper-stage{background:var(--wash);border:1px solid var(--rule)}
+.paper{border:1px solid var(--ink);background:var(--sheet)}
+.paper .ph{border-bottom:3px double var(--ink)}
+table.grid tr.hdr td{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.grid tr.split td{background:var(--wash);color:var(--crimson)}
+table.grid tr.tot td{background:var(--wash);color:var(--ink);border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+table.grid td.sel{outline:2px solid var(--green);background:var(--paper)}
+
+/* Comparison table: plain ledger columns, text indicators instead of emoji circles */
+table.cmp{border-collapse:collapse}
+table.cmp thead th{background:var(--wash);border-bottom:1px solid var(--ink);color:var(--graphite)}
+table.cmp .us{background:var(--paper);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+table.cmp thead .us{border-top:2px solid var(--green)}
+table.cmp tbody tr:last-child .us{border-bottom:2px solid var(--green)}
+table.cmp .y::before,table.cmp .n::before,table.cmp .w::before,
+.y::before,.n::before,.w::before{
+  width:auto;height:auto;border-radius:0;padding:2px 5px;font:600 11px/1.1 var(--mono);
+  text-transform:uppercase;letter-spacing:.05em;background:transparent;margin-top:2px
+}
+table.cmp .y::before,.y::before{content:"Yes";color:var(--green);border:1px solid var(--green)}
+table.cmp .n::before,.n::before{content:"No";color:var(--crimson);border:1px solid var(--crimson)}
+table.cmp .w::before,.w::before{content:"Note";color:var(--graphite);border:1px solid var(--rule)}
+
+/* Pricing plans & CTA bands: warm paper ledger panels instead of dark navy slabs */
+.pricing{background:var(--paper)}
+.plan{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:28px}
+.plan.pro{border:1px solid var(--ink);border-top:3px solid var(--green)}
+.plan .tag{border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);letter-spacing:.06em;top:-12px}
+.price .amt{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.plan .once{color:var(--green)}
+.calc-band{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:34px}
+.calc-band h2,.calc-band p{color:var(--ink)}
+.calc-band .eyebrow{color:var(--graphite)}
+.calc-band .mini{background:var(--sheet);border:1px solid var(--ink);color:var(--ink);border-radius:0}
+.calc-band .mini div{border-bottom:1px solid var(--rule-soft)}
+.calc-band .mini div:last-of-type{color:var(--green)}
+.trust .ic{display:none}
+.trust,.step{border:0;border-top:2px solid var(--ink);background:var(--sheet);padding:20px 22px}
+.step .k{background:var(--wash);color:var(--ink);border:1px solid var(--rule);border-radius:0}
+.netproof{border:1px solid var(--rule);border-left:3px solid var(--green);background:var(--sheet)}
+.netproof code{background:var(--wash);border-radius:0}
+
+/* Calculators: Q4 header & Margin Rescue outputs in ledger style */
+.q4{background:var(--wash);color:var(--ink);border-bottom:3px double var(--ink);padding:22px}
+.q4 .l{color:var(--graphite);font-family:var(--mono)}
+.q4 .v{color:var(--crimson);font-family:var(--mono)}
+.q4 .s{color:var(--graphite)}
+.q4 .s b,.q4 b{color:var(--ink);font-family:var(--mono)}
+.q4 .due{display:inline-block;margin-top:10px;border:1px solid var(--crimson);color:var(--crimson);background:transparent;padding:4px 8px;border-radius:0;font:600 12.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.lines .ln{border-bottom:1px solid var(--rule-soft)}
+.lines .ln.hl{background:var(--wash)}
+.lines .ln.big{border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+.split-bar{border-radius:0;background:var(--rule-soft)}
+.split-bar .a{background:var(--graphite)}
+.split-bar .b{background:var(--green)}
+.paid{border:1px solid var(--ink);border-left:4px solid var(--green);background:var(--sheet);padding:22px}
+.paid img{border:1px solid var(--rule);border-radius:0}
+.disclaimer{border:1px solid var(--rule);border-left:3px solid var(--crimson);background:var(--wash);color:var(--graphite);padding:16px 18px}
+.faq details{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;margin-bottom:-1px}
+.faq .disclaim{background:var(--wash);border-left:3px solid var(--crimson)}
+.final{text-align:left;padding:48px 0}
+.final h2,.final p{margin-left:0;margin-right:0}
+.toast{border-radius:0;background:var(--ink);color:var(--paper)}
+
+/* Guides & embedded interactive worksheets */
+.guide-grid,.layout,.shell,.article-grid{gap:36px}
+article table,.t-wrap table,.tbl table,table.data,table.ledger-t,table.rates{border-collapse:collapse;background:var(--sheet);border-top:1px solid var(--ink)}
+article th,article td{border-bottom:1px solid var(--rule-soft)}
+article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px solid var(--ink);font:600 12.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em}
+.callout,.note-box,.warn-box,.tip-box{background:var(--wash);border:0;border-left:3px solid var(--green);padding:14px 16px}
+.callout.warn,.warn-box{border-left-color:var(--crimson)}
+.cta,.cta-box{background:var(--wash);border:1px solid var(--ink);border-top:3px double var(--ink);padding:24px}
+.code{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--ink)}
+.code pre,.formula{background:var(--wash);color:var(--ink);border:1px solid var(--rule);font-family:var(--mono)}
+.mbar{background:var(--ink);color:var(--paper);border-top:2px solid var(--ink);border-radius:0;box-shadow:none}
+.mbar a{color:var(--paper)}
+.usps{background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:20px}
+.proof{border:1px solid var(--rule);padding:14px}
+.proof.ok{border-left:3px solid var(--green)}
+.proof.bad{border-left:3px solid var(--crimson)}
+.proof .pv{font-family:var(--mono);color:var(--ink)}
+.proof.ok .pv{color:var(--green)}
+.proof.bad .pv{color:var(--crimson)}
+.kcard{border:1px solid var(--rule);border-top:2px solid var(--ink);padding:14px}
+.kcard.ok,.kcard.good{border-top-color:var(--green)}
+.kcard.bad,.kcard.warn{border-top-color:var(--crimson)}
+.kcard .kv,.kcard .val{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.status-loss,.neg,.bad-v{color:var(--crimson)}
+.status-keep,.pos,.good-v{color:var(--green)}
+.status-reprice{color:var(--graphite)}
+.badge,.pill,.tag{border-radius:0}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:32px 0}
+}</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="mark" href="../">Small Desk Tools</a>
+    <span class="folio">Worksheet No. 02 · 2026 US split mileage and Q4 estimate</span>
+    <nav aria-label="Primary">
+      <a href="index.html">Full workbook</a>
+      <a href="../guides/2026-split-mileage-rate-72-5-and-76-cents-guide.html">Mileage guide</a>
+      <a href="../guides/1099-schedule-c-cpa-handoff-checklist.html">CPA checklist</a>
+      <a href="../">Catalogue</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow">Free tool · Updated for IRS Announcement 2026-11</div>
+    <h1>Free 2026 Split Mileage &amp; Q4 1099 Estimated Tax Calculator</h1>
+    <p>The IRS raised the business mileage rate on July 1, 2026. Enter your miles for each half of the year, your 1099 income and expenses, and see your correct deduction, self employment tax and Jan 15 payment instantly. Nothing you type leaves this page.</p>
+    <div class="facts">
+      <span class="fact">Jan 1 to Jun 30: <b>72.5¢</b>/mi</span>
+      <span class="fact">Jul 1 to Dec 31: <b>76.0¢</b>/mi</span>
+      <span class="fact">SE tax: <b>15.3%</b> × <b>92.35%</b></span>
+      <span class="fact">Q4 due: <b>Jan 15, 2027</b> <span id="q4-days"></span></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap calc">
+    <!-- INPUTS -->
+    <form class="card" id="form" autocomplete="off" onsubmit="return false" novalidate>
+      <div class="card-h"><h2>Your 2026 numbers</h2><span class="note">Example values shown. Replace with yours.</span></div>
+      <div class="card-b">
+        <fieldset>
+          <legend>Business miles driven</legend>
+          <div class="row2">
+            <label class="field"><span class="lab">Jan 1 to Jun 30 <small>× $0.725</small></span><span class="inp mi"><input id="h1" inputmode="decimal" value="4,210" aria-describedby="h1h"></span><span class="hint" id="h1h">First half of 2026</span></label>
+            <label class="field"><span class="lab">Jul 1 to Dec 31 <small>× $0.760</small></span><span class="inp mi"><input id="h2" inputmode="decimal" value="3,880" aria-describedby="h2h"></span><span class="hint" id="h2h">Include trips planned through Dec 31</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Income and expenses</legend>
+          <label class="field"><span class="lab">Gross 1099 and self employment income</span><span class="inp money"><input id="gross" inputmode="decimal" value="86,400"></span><span class="hint">All 2026 income: 1099-NEC, 1099-K, and client payments with no form</span></label>
+          <label class="field"><span class="lab">Other business expenses</span><span class="inp money"><input id="exp" inputmode="decimal" value="8,254.90"></span><span class="hint">Software, fees, supplies, travel, 50% of meals, etc. Do not include mileage here.</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Q4 estimate settings</legend>
+          <div class="row2">
+            <label class="field"><span class="lab">Federal income tax bracket</span><span class="inp"><select id="rate">
+              <option value="0">0% (SE tax only)</option>
+              <option value="0.10">10%</option>
+              <option value="0.12" selected>12%</option>
+              <option value="0.22">22%</option>
+              <option value="0.24">24%</option>
+              <option value="0.32">32%</option>
+              <option value="0.35">35%</option>
+              <option value="0.37">37%</option>
+            </select></span><span class="hint">Your top bracket, applied to this income</span></label>
+            <label class="field"><span class="lab">2026 estimates already paid</span><span class="inp money"><input id="paid" inputmode="decimal" value="0"></span><span class="hint">Total of your Apr, Jun and Sep payments</span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="qbi"><span>Apply a simplified 20% QBI deduction to the income tax estimate <span style="color:var(--muted)">(only if your taxable income is below the QBI threshold; leave off to estimate conservatively)</span></span></label>
+        </fieldset>
+        <div class="actions-l"><span>Values are saved only in this browser.</span><button type="button" class="linkbtn" id="clear">Clear all</button></div>
+      </div>
+    </form>
+
+    <!-- RESULTS -->
+    <div class="card res" id="results" aria-live="polite">
+      <div class="q4">
+        <div class="l">Estimated Q4 payment due Jan 15, 2027</div>
+        <div class="v num" id="o-q4">$0</div>
+        <div class="s" id="o-q4s"></div>
+        <span class="due">IRS Direct Pay is free from a bank account (ACH) · Form 1040-ES</span>
+      </div>
+      <div class="lines">
+        <div class="ln hl"><div class="k">Split mileage deduction <small id="o-mi-s"></small><div class="split-bar" aria-hidden="true"><span class="a" id="bar-a"></span><span class="b" id="bar-b"></span></div></div><div class="v num" id="o-mi"></div></div>
+        <div class="ln big" id="ln-profit"><div class="k">Net Schedule C profit <small>gross − expenses − mileage</small></div><div class="v num" id="o-profit"></div></div>
+        <div class="ln"><div class="k">Net earnings from self employment <small>profit × 92.35%</small></div><div class="v num" id="o-nese"></div></div>
+        <div class="ln"><div class="k">Self employment tax <small id="o-se-s">12.4% Social Security + 2.9% Medicare</small></div><div class="v num" id="o-se"></div></div>
+        <div class="ln hl"><div class="k">50% SE tax deduction <small>reduces income tax, not SE tax</small></div><div class="v num" id="o-half"></div></div>
+        <div class="ln"><div class="k">Estimated federal income tax on this income <small id="o-it-s"></small></div><div class="v num" id="o-it"></div></div>
+        <div class="ln big"><div class="k">Estimated 2026 federal tax from this business</div><div class="v num" id="o-total"></div></div>
+      </div>
+      <div class="alert" id="alert"></div>
+      <div class="res-actions">
+        <button type="button" class="btn btn-primary" id="copy">Copy summary for CPA</button>
+        <button type="button" class="btn btn-ghost" id="print">Print</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAID OUTCOME UPGRADE (single CTA) -->
+<section>
+  <div class="wrap">
+    <aside class="paid" aria-label="Upgrade to the full tool">
+  <a href="index.html#pricing" tabindex="-1" aria-hidden="true"><picture><source srcset="../assets/etsy-01-hero-cover-900.webp" type="image/webp"><img src="../assets/etsy-01-hero-cover.png" width="900" height="720" alt="" loading="lazy"></picture></a>
+  <div>
+    <div class="k">Full Schedule C Tax Organizer</div>
+    <h3>Turn these figures into a complete CPA packet. £12.95 on Etsy.</h3>
+    <p>Import your bank, PayPal, Stripe and Etsy CSVs, sort every expense to its Schedule C line, log each trip with the right 2026 rate, and print a packet your accountant can work from. Offline app plus a formula audited Excel and Google Sheets workbook.</p>
+    <a class="buy" href="index.html#pricing">View the workbook on Etsy (£12.95) →</a>
+    <span class="fine">One time payment · no subscription · no bank login</span>
+  </div>
+</aside>
+  </div>
+</section>
+
+<section>
+  <div class="wrap method">
+    <div class="card"><div class="card-b">
+      <div class="eyebrow">Show the math</div>
+      <h3>Exactly how this is calculated</h3>
+      <div class="formula">mileage   = H1 mi × 0.725 + H2 mi × 0.760
+profit    = gross − expenses − mileage
+NESE      = profit × 0.9235       (0 if under $400)
+SE tax    = 12.4% × min(NESE, $184,500)
+          + 2.9% × NESE
+SE deduct = SE tax × 50%
+income tx = bracket × (profit − SE deduct [− QBI])
+annual    = SE tax + income tx
+Q4 due    = annual − estimates already paid</div>
+      <ul>
+        <li>Mileage rates: IRS Notice 2026-10 as modified by Announcement 2026-11. See <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="noopener">IRS standard mileage rates</a>.</li>
+        <li>SE tax and the $184,500 Social Security wage base for 2026: <a href="https://www.irs.gov/taxtopics/tc554" rel="noopener">IRS Topic 554</a>.</li>
+        <li>Paying estimates: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">IRS estimated taxes</a> and <a href="https://www.irs.gov/payments/direct-pay" rel="noopener">IRS Direct Pay</a> (free from a bank account via ACH).</li>
+      </ul>
+    </div></div>
+    <div class="card"><div class="card-b">
+      <div class="eyebrow">Know the limits</div>
+      <h3>What this quick estimate leaves out</h3>
+      <ul>
+        <li><b>Prior year rule.</b> The IRS generally waives the underpayment penalty if your 2026 payments cover 100% of your 2025 total tax (110% if 2025 AGI was over $150,000). This tool does not check that.</li>
+        <li><b>Earlier quarters.</b> Catching up in Q4 reduces the balance, but penalties can still apply to underpaid Apr, Jun and Sep installments. Form 2210 has the details.</li>
+        <li><b>W-2 wages</b> also count toward the Social Security wage base, which can lower your SE tax. The 0.9% Additional Medicare Tax and state taxes are not included.</li>
+        <li><b>Standard mileage vs actual costs.</b> Business parking and tolls are deductible on top of mileage, but you cannot combine the standard rate with actual gas and repairs for the same vehicle.</li>
+        <li><b>Your bracket</b> is applied to all of this income without the standard deduction, so the income tax figure leans high for many filers.</li>
+      </ul>
+      <table class="dates">
+        <tr><td>Dec 31, 2026 · last day to pay 2026 deductible expenses (cash method)</td><td id="d1"></td></tr>
+        <tr class="now"><td>Jan 15, 2027 · Q4 2026 estimated payment</td><td id="d2"></td></tr>
+        <tr><td>Feb 1, 2027 · 1099-NEC due ($2,000 threshold for 2026; $2,100 for 2027)</td><td id="d3"></td></tr>
+      </table>
+      <div class="share">
+        <button type="button" class="btn btn-ghost" id="share">Share this calculator</button>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="disclaimer"><b>Not tax advice.</b> This free calculator is an educational estimate, not tax, legal or accounting advice, and we are not CPAs. Results are simplified and may differ from your actual liability. Confirm figures with a qualified tax professional or official IRS guidance before filing or paying. Not affiliated with the Internal Revenue Service.</div>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="page cols">
+    <div>
+      <p><b>Small Desk Tools</b>. Bookkeeping, record keeping and business arithmetic tools built by Stephen Brown. Formula guarantee: broken formulas fixed within 48 hours or full refund. Not tax, legal, accounting or financial advice, and not carrier quotes. Not affiliated with HMRC, the IRS, Etsy, Shopify, UPS, FedEx or USPS.</p>
+      <p>Colophon: set in Iowan Old Style, Seravek and the system monospace. Runs locally without cookies, tracking scripts, or external web fonts. &copy; <span id="yr">2026</span> Small Desk Tools. <a href="mailto:browns.store@gmail.com" style="display:inline">browns.store@gmail.com</a></p>
+    </div>
+    <div>
+      <h4>Free worksheets</h4>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../schedule-c/free-calculator.html">US split mileage and Q4 estimate</a>
+      <a href="../margin-rescue/free-calculator.html">2027 Etsy profit and pricing</a>
+      <a href="../guides/rideshare-delivery-driver-2026-tax-deductions-guide.html#calculator">Rideshare driver deductions</a>
+      <a href="../guides/etsy-1099-k-vs-bank-deposits-schedule-c-guide.html#reconciler">Etsy 1099-K reconciler</a>
+    </div>
+    <div>
+      <h4>Product pages</h4>
+      <a href="../schedule-c/">Schedule C Tax Organizer</a>
+      <a href="../margin-rescue/">2027 Etsy Profit, Fee &amp; Pricing Calculator</a>
+      <a href="../uk-self-assessment/">UK Self Assessment 2025/26</a>
+      <a href="../">Full catalogue</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true"><div>Estimated Q4 payment<b class="num" id="mbar-v">$0</b></div><a href="#results" tabindex="-1">See breakdown ↓</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- 2026 constants (verify before each new tax year) ----
+  var RATE_H1 = 0.725;          // Jan 1 to Jun 30, 2026 (Notice 2026-10)
+  var RATE_H2 = 0.76;           // Jul 1 to Dec 31, 2026 (Announcement 2026-11)
+  var NESE_FACTOR = 0.9235;
+  var SS_RATE = 0.124, MED_RATE = 0.029;
+  var SS_WAGE_BASE = 184500;    // 2026 Social Security wage base
+  var STORE_KEY = "scc-free-calc-v1";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+  var usd0 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var r2 = function(n){ return Math.round((n + Number.EPSILON) * 100) / 100; };
+  var fields = ["h1","h2","gross","exp","paid"];
+
+  function parse(v){
+    var n = parseFloat(String(v).replace(/[$,\s]/g,""));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+
+  // Pure calculation (exposed for testing as window.SCC_calc)
+  function calc(i){
+    var miH1 = r2(i.h1 * RATE_H1), miH2 = r2(i.h2 * RATE_H2);
+    var mileage = r2(miH1 + miH2);
+    var profit = r2(i.gross - i.exp - mileage);
+    var nese = profit > 0 ? r2(profit * NESE_FACTOR) : 0;
+    if (nese < 400) nese = 0;
+    var ss = r2(SS_RATE * Math.min(nese, SS_WAGE_BASE));
+    var med = r2(MED_RATE * nese);
+    var se = r2(ss + med);
+    var half = r2(se / 2);
+    var base = Math.max(0, profit - half);
+    var qbi = i.qbi ? r2(base * 0.20) : 0;
+    var taxable = Math.max(0, r2(base - qbi));
+    var incomeTax = r2(taxable * i.rate);
+    var annual = r2(se + incomeTax);
+    var q4 = Math.max(0, r2(annual - i.paid));
+    var quarter = r2(annual / 4);
+    return {miH1:miH1, miH2:miH2, mileage:mileage, profit:profit, nese:nese, ss:ss, med:med, se:se,
+      half:half, qbi:qbi, taxable:taxable, incomeTax:incomeTax, annual:annual, q4:q4, quarter:quarter,
+      capped: nese > SS_WAGE_BASE};
+  }
+  window.SCC_calc = calc;
+
+  function read(){
+    return { h1:parse($("h1").value), h2:parse($("h2").value), gross:parse($("gross").value),
+      exp:parse($("exp").value), paid:parse($("paid").value), rate:parseFloat($("rate").value)||0, qbi:$("qbi").checked };
+  }
+
+  var last, lastIn;
+  function render(){
+    var i = read(), o = calc(i); last = o; lastIn = i;
+    $("o-q4").textContent = usd0.format(Math.round(o.q4));
+    $("mbar-v").textContent = usd0.format(Math.round(o.q4));
+    $("o-q4s").innerHTML = i.paid > 0
+      ? "Remaining balance after <b>" + usd0.format(i.paid) + "</b> already paid. Equal quarterly installment: <b>" + usd0.format(o.quarter) + "</b>."
+      : "Full year balance if you have paid nothing yet. Equal quarterly installment: <b>" + usd0.format(o.quarter) + "</b>.";
+    $("o-mi").textContent = usd.format(o.mileage);
+    $("o-mi-s").textContent = i.h1.toLocaleString("en-US") + " mi × $0.725 = " + usd.format(o.miH1) + "  +  " + i.h2.toLocaleString("en-US") + " mi × $0.760 = " + usd.format(o.miH2);
+    var tm = o.miH1 + o.miH2 || 1;
+    $("bar-a").style.width = (o.miH1/tm*100) + "%";
+    $("bar-b").style.width = (o.miH2/tm*100) + "%";
+    $("o-profit").textContent = usd.format(o.profit);
+    $("ln-profit").classList.toggle("neg", o.profit < 0);
+    $("o-nese").textContent = usd.format(o.nese);
+    $("o-se").textContent = usd.format(o.se);
+    $("o-se-s").textContent = o.capped
+      ? "Social Security part capped at the $184,500 wage base"
+      : "12.4% Social Security + 2.9% Medicare";
+    $("o-half").textContent = usd.format(o.half);
+    $("o-it").textContent = usd.format(o.incomeTax);
+    $("o-it-s").textContent = (i.rate*100).toFixed(0) + "% × " + usd.format(o.taxable) + (i.qbi ? " (after 20% QBI)" : "");
+    $("o-total").textContent = usd.format(o.annual);
+
+    // Single rate comparison nudge
+    var flat = r2((i.h1 + i.h2) * RATE_H1), gap = r2(o.mileage - flat);
+    var a = $("alert");
+    if (o.profit < 0) { a.textContent = "This shows a net loss, so no SE tax is due on this business. A Schedule C loss may offset other income; ask your tax professional."; a.classList.add("on"); }
+    else if (gap >= 1) { a.textContent = "A spreadsheet using one 72.5¢ rate for the whole year would understate your mileage deduction by " + usd.format(gap) + "."; a.classList.add("on"); }
+    else { a.classList.remove("on"); }
+
+    try { var s = {}; fields.forEach(function(f){ s[f] = $(f).value; }); s.rate = $("rate").value; s.qbi = $("qbi").checked; localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch(e){}
+  }
+
+  // Restore saved values (this device only)
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved) { fields.forEach(function(f){ if (saved[f] != null) $(f).value = saved[f]; }); if (saved.rate) $("rate").value = saved.rate; $("qbi").checked = !!saved.qbi; }
+  } catch(e){}
+
+  fields.forEach(function(f){
+    var el = $(f);
+    el.addEventListener("input", render);
+    el.addEventListener("blur", function(){
+      var n = parse(el.value);
+      el.value = n ? n.toLocaleString("en-US",{maximumFractionDigits:2}) : (el.value.trim()==="" ? "" : "0");
+      render();
+    });
+    el.addEventListener("focus", function(){ el.select(); });
+  });
+  $("rate").addEventListener("change", render);
+  $("qbi").addEventListener("change", render);
+  $("clear").addEventListener("click", function(){
+    fields.forEach(function(f){ $(f).value = ""; });
+    $("qbi").checked = false; $("rate").value = "0.12";
+    try { localStorage.removeItem(STORE_KEY); } catch(e){}
+    render(); $("h1").focus();
+  });
+
+  // Toast
+  var tt;
+  function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove("on"); }, 3200); }
+
+  function copyText(text, ok){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(ok); } catch(e){ toast("Copy failed. Select and copy manually."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ toast(ok); }, fallback);
+    else fallback();
+  }
+
+  $("copy").addEventListener("click", function(){
+    var o = last, i = lastIn;
+    var lines = [
+      "2026 SCHEDULE C AND Q4 ESTIMATE SUMMARY (prepared for CPA review)",
+      "Generated " + new Date().toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}),
+      "",
+      "INPUTS",
+      "  Business miles Jan 1 to Jun 30, 2026: " + i.h1.toLocaleString("en-US") + " mi",
+      "  Business miles Jul 1 to Dec 31, 2026: " + i.h2.toLocaleString("en-US") + " mi",
+      "  Gross 1099 / self employment income:  " + usd.format(i.gross),
+      "  Other business expenses:              " + usd.format(i.exp),
+      "  2026 estimated payments made:          " + usd.format(i.paid),
+      "  Federal bracket assumed:               " + (i.rate*100).toFixed(0) + "%" + (i.qbi ? " (simplified 20% QBI applied)" : " (no QBI applied)"),
+      "",
+      "RESULTS",
+      "  Split mileage deduction:   " + usd.format(o.mileage),
+      "    H1: " + i.h1.toLocaleString("en-US") + " mi x $0.725 = " + usd.format(o.miH1),
+      "    H2: " + i.h2.toLocaleString("en-US") + " mi x $0.760 = " + usd.format(o.miH2),
+      "  Net Schedule C profit:     " + usd.format(o.profit),
+      "  Net earnings from SE:      " + usd.format(o.nese) + " (profit x 92.35%)",
+      "  Self employment tax:       " + usd.format(o.se) + " (SS " + usd.format(o.ss) + " + Medicare " + usd.format(o.med) + ")",
+      "  50% SE tax deduction:      " + usd.format(o.half),
+      "  Est. federal income tax:   " + usd.format(o.incomeTax),
+      "  Est. 2026 federal total:   " + usd.format(o.annual),
+      "  Est. Q4 payment (Jan 15, 2027): " + usd.format(o.q4),
+      "",
+      "Rates: IRS Notice 2026-10 as modified by Announcement 2026-11 (72.5c Jan to Jun, 76.0c Jul to Dec).",
+      "SE tax: 12.4% up to the $184,500 2026 wage base + 2.9% Medicare. Excludes Additional Medicare Tax, state tax, W-2 wage interaction and the prior year penalty rule.",
+      "Educational estimate only, not tax advice. Please review.",
+      "",
+      "Calculated with the free 2026 Split Mileage & Q4 Calculator: " + location.href.split("#")[0].split("?")[0]
+    ];
+    copyText(lines.join("\n"), "Summary copied. Paste it into an email to your CPA.");
+  });
+
+  $("print").addEventListener("click", function(){ window.print(); });
+
+  $("share").addEventListener("click", function(){
+    var url = location.href.split("#")[0].split("?")[0];
+    var data = { title: "Free 2026 Split Mileage & Q4 1099 Tax Calculator", text: "The IRS changed the 2026 mileage rate on July 1 (72.5¢ then 76¢). Free calculator for your deduction and Jan 15 payment, runs in your browser:", url: url };
+    if (navigator.share) navigator.share(data).catch(function(){});
+    else copyText(url, "Link copied. Your numbers are not included.");
+  });
+
+  // Deadline countdowns
+  function daysUntil(y,m,d){ var t=new Date(); t.setHours(0,0,0,0); return Math.round((new Date(y,m-1,d)-t)/86400000); }
+  function label(n){ return n < 0 ? "passed" : n === 0 ? "today" : n + (n===1?" day":" days"); }
+  $("d1").textContent = label(daysUntil(2026,12,31));
+  $("d2").textContent = label(daysUntil(2027,1,15));
+  $("d3").textContent = label(daysUntil(2027,2,1));
+  var q = daysUntil(2027,1,15); $("q4-days").textContent = q > 0 ? "(" + q + " days)" : "";
+  $("yr").textContent = String(Math.max(2026, new Date().getFullYear()));
+
+  // Hide mobile bar once the results card is on screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ $("mbar").classList.toggle("hide", e.isIntersecting); }); }, {threshold:0.15}).observe($("results"));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
