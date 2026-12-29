@@ -6,12 +6,11 @@
 <title>2026/2027 Schedule C Tax Organizer for Freelancers and 1099 Workers | £12.95 on Etsy</title>
 <meta name="description" content="Organize your entire 2026 Schedule C offline in about 15 minutes. Built for the IRS midyear mileage split (72.5¢ Jan to Jun, 76.0¢ Jul to Dec). Offline app, formula audited Excel and Google Sheets workbook, and a printable CPA packet. One time purchase; runs locally in Excel, Google Sheets, or your browser without bank connections or recurring fees.">
 <meta name="theme-color" content="#FAF8F3">
-<!-- DEPLOY: https://StephenBrown.github.io/small-desk-tools is replaced by ops/configure_and_verify.py --domain -->
-<link rel="canonical" href="https://StephenBrown.github.io/small-desk-tools/schedule-c/">
+<link rel="canonical" href="https://stephenbrown.github.io/small-desk-tools/schedule-c/">
 <meta property="og:type" content="product">
 <meta property="og:title" content="2026/2027 Schedule C Tax Organizer: built for the IRS midyear mileage split">
 <meta property="og:description" content="Offline app + formula audited Excel/Google Sheets + printable CPA packet. 72.5¢ / 76.0¢ split mileage handled automatically. £12.95 on Etsy.">
-<meta property="og:image" content="https://StephenBrown.github.io/small-desk-tools/assets/schedule-c-og.png">
+<meta property="og:image" content="https://stephenbrown.github.io/small-desk-tools/assets/schedule-c-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Cpath d='M6 22h20M6 26h20' stroke='%23141413' stroke-width='1.6'/%3E%3Cpath d='M9 6v13' stroke='%231B4D3E' stroke-width='2.4'/%3E%3C/svg%3E">
 <style>
@@ -562,7 +561,7 @@ table.cmp .w::before,.w::before{content:"Note";color:var(--graphite);border:1px 
 .netproof{border:1px solid var(--rule);border-left:3px solid var(--green);background:var(--sheet)}
 .netproof code{background:var(--wash);border-radius:0}
 
-/* Calculators: Q4 header & Margin Rescue outputs in ledger style */
+/* Calculators: worksheet header and ledger outputs */
 .q4{background:var(--wash);color:var(--ink);border-bottom:3px double var(--ink);padding:22px}
 .q4 .l{color:var(--graphite);font-family:var(--mono)}
 .q4 .v{color:var(--crimson);font-family:var(--mono)}
@@ -900,22 +899,9 @@ article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px 
           <li><span class="sq-mark" aria-hidden="true"></span><span>Formula audited Excel workbook (Google Sheets ready)</span></li>
           <li><span class="sq-mark" aria-hidden="true"></span><span>START HERE quickstart PDF</span></li>
         </ul>
-        <!--
-          ================================================================
-          CONFIGURE POLAR.SH CHECKOUT URL (STANDARD, £12.95)
-          1. Polar dashboard > Products > create "Standard Edition" (£12.95, one time).
-          2. Products > Checkout Links > create link > copy URL
-             (looks like https://buy.polar.sh/polar_cl_XXXXXXXXXXXX).
-          3. Paste it into the href below, replacing the REPLACE_WITH_... value
-             (or run ops/configure_and_verify.py --polar-sc-std <url>).
-          Optional embedded overlay checkout: uncomment the Polar embed
-          <script> near the bottom of this file. The data-polar-checkout
-          attribute below is what Polar's embed script looks for.
-          ================================================================
-        -->
         <a class="btn btn-ghost" style="border-color:var(--navy)"
-           href="https://www.etsy.com/listing/4647415120/2026-schedule-c-tax-spreadsheet-1099"
-           data-polar-checkout data-polar-checkout-theme="light" data-tier="standard">View the workbook on Etsy (£12.95)</a>
+           href="https://www.etsy.com/listing/4647415120/"
+           rel="noopener" data-tier="standard">View the workbook on Etsy (£12.95)</a>
         <p class="after">Instant digital download on Etsy</p>
       </div>
 
@@ -932,17 +918,9 @@ article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px 
           <li><span class="sq-mark" aria-hidden="true"></span><span>Multiple business and side hustle profiles, each with its own Schedule C</span></li>
           <li><span class="sq-mark" aria-hidden="true"></span><span>2027 client invoice and payment tracker</span></li>
         </ul>
-        <!--
-          ================================================================
-          CONFIGURE POLAR.SH CHECKOUT URL (PRO, £12.95)
-          Same steps as Standard, using your "Pro Edition" (£12.95) product.
-          Replace the REPLACE_WITH_... value in the href below
-          (or run ops/configure_and_verify.py --polar-sc-pro <url>).
-          ================================================================
-        -->
         <a class="btn btn-primary"
-           href="https://www.etsy.com/listing/4647415120/2026-schedule-c-tax-spreadsheet-1099"
-           data-polar-checkout data-polar-checkout-theme="light" data-tier="pro">View the workbook on Etsy (£12.95)</a>
+           href="https://www.etsy.com/listing/4647415120/"
+           rel="noopener" data-tier="pro">View the workbook on Etsy (£12.95)</a>
         <p class="after">Instant digital download on Etsy</p>
       </div>
     </div>
@@ -1026,7 +1004,7 @@ article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px 
       </details>
       <details>
         <summary>How do I get my files after paying?</summary>
-        <div><p>Checkout is handled by Polar.sh. You get a download link immediately on the confirmation page and by email. There is no account to create with us.</p></div>
+        <div><p>Checkout and instant digital download delivery are handled on Etsy. Your files are available to download immediately from your Etsy Purchases page and confirmation email.</p></div>
       </details>
     </div>
   </div>
@@ -1071,11 +1049,6 @@ article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!--
-  OPTIONAL: Polar embedded overlay checkout. Uncomment AFTER pasting real
-  checkout links above. Without it, buttons open Polar's hosted checkout page.
-
--->
 <script>
 (function(){
   "use strict";
@@ -1160,22 +1133,6 @@ article thead th{background:var(--wash);color:var(--graphite);border-bottom:1px 
       if (k==="End") j = tabs.length-1;
       if (j!==null){ e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
     });
-  });
-
-  /* ---- Toast + unconfigured checkout guard ---- */
-  var toastT;
-  function toast(msg){
-    var t = $("toast"); t.textContent = msg; t.classList.add("on");
-    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 4200);
-  }
-  document.querySelectorAll("[data-polar-checkout]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      if ((a.getAttribute("href")||"").indexOf("REPLACE_WITH") !== -1) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        toast("Checkout opens soon. (Site owner: paste the Polar.sh checkout link for the " + a.getAttribute("data-tier") + " tier in index.html.)");
-        if (window.console) console.warn("[storefront] Polar checkout URL not configured for tier:", a.getAttribute("data-tier"));
-      }
-    }, true);
   });
 
   $("yr").textContent = String(Math.max(2026, new Date().getFullYear()));
